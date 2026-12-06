@@ -1,0 +1,15 @@
+lista de componentes p/ Comprar: 
+	
+1 - YLPTEC B0505D-1W
+
+16 - 4.7MΩ *
+16 - 6.8 MΩ
+16 - 10 MΩ
+16 - 10 pF
+16 - 470 nF
+8 - 100 nF
+2 - 10 µF
+
+16 - Zener 3.3V / 500mW (BZX55C3V3)
+16 - 1N4148
+

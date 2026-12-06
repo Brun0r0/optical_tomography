@@ -1,0 +1,45 @@
+- Eai mano, do que teu TCC se trata?
+
+- Fala vei, vou fazer um tomógrafo óptico.
+
+- Um o que?
+
+- Um tomógrafo óptico, sabe o que é tomógrafo?
+
+- Não faço a mínima ideia. O que é?
+
+- Tomógrafo é o aparelho utilizado para fazer tomografias, com esse aparelho a gente pode enxergar partes internas de objetos opacos sem ser invasivo.
+
+- Cara, não entendi alguns termos, o que seria opaco?
+
+- opaco é estrutura que bloqueia a visão do que há atrás, por exemplo, o vidro não é opaco, pois permite ver o que tem do outro lado. Pode pensar também como uma estrutura que não deixa passar luz, é uma estrutura opaca, já que é a luz que nos permite ver as coisas.
+
+- Legal, mas como funciona isso, tu vai fazer um aparelho tipo raio-x?
+
+- Queria kkk, mas não é bem assim, para uma pessoa comum ter acesso a esses aparelho não é tão fácil, agora presta atenção no que te falei inicialmente, vou fazer um tomógrafo óptico, a parte do "óptico" quer dizer que vou utilizar um espectro das ondas eletromagnéticas onde é possível visualizar essas ondas, a luz, ou seja, vou usar a luz como onda eletromagnética.
+
+- Pera, mas teu TCC não era sobre ver o que tem dentro de coisas opacas? a luz não passa por coisas opacas, como tu vai ver? e o que carambas são ondas eletromagnéticas, explica uma coisa por vez.
+
+- Kkkk, pô cara, é um pouco complexo, mas vamos dar pequenos passos. Ondas eletromagnéticas são componentes físicas que são emitidas de diferentes formas, pode na geração de calor, também em componentes elétricos, estes atuam em diferentes frequências, chamamos uma faixa de frequência de espectro, para classificar melhor, por exemplo, espectro da luz, é a faixa de frequência que podemos enxergar as ondas eletromagnéticas como luz. Também tem o espectro da radiofrequência, onde é utilizado mais para trafego de dados e comunicação. Entendeu?
+
+- Entendi ondas eletromagnéticas, mas e as outras coisas?
+
+- Blz, tu pediu como vou ver coisas internas, a resposta é que eu não vou kkk, meu projeto não vai permitir ver estruturas opacas internamente, até porque um dos propósitos do meu projeto é ser acessível, para que possa ser replicado. Barato, pois assim o custo não se torna um limitador e por fim, interativo, logo a luz visível deixa o projeto bem interativo.
+
+- Entendi, mas se não vai dar pra ver a parte interna de algo, para que serve?
+
+- Meu projeto é mais tendencioso ao entendimento de como funciona um tomógrafo, e não sobre ver um tomógrafo funcionando. Tem um fundo bem educacional nisso tudo, assim é possível entender bem melhor um tomógrafo daqueles caros de hospitais, ou das áreas de segurança, mesmo sem ter um desses para brincar.
+
+- Ok, é só pra educação. Mas o tomógrafo de verdade, tipo os computadorizados de hospitais, no fim eles te dão uma imagem do corpo humano. O seu vai ter algo assim?
+
+- Sim, claro que não vai dar uma imagem interna do corpo humano, mas vai gerar uma imagem da estrutura externa do corpo, seja ele humano ou não.
+
+- Então tu vai gerar como se fosse um desenho 2D do objeto que colocar.
+
+- Mais ou menos, aqui vai uma aulinha kkk, a palavra tomografia significa "escrever cortes". Então minha imagem embora mostrada numa tela 2D, não vai ser 2D, vai ser 3D, porque vou pegar fatias do objeto e montar parte por parte até se tornar algo, ou também não kkk.
+
+- Nossa, é mais complexo que imaginei, mas tu consegue replicar um objeto 3d bem certinho? 
+
+- É mais essa a ideia. Porém, mesmo nesse projeto não é possível ter um nível de precisão nos objetos reconstruídos pelo tomógrafo, mas vamos ter uma ideia base do como é aquele objeto que está sendo lido, sem todos detalhes de sua superfície.
+
+- Top, pra um trabalho educativo achei bem interessante, fora que vai ser muito legal de ver as imagens se formando.

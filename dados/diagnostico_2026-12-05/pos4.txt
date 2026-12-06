@@ -1,0 +1,63 @@
+﻿>> x
+18:38:57 L6         0     -1     -0      0     20     19      3     22      2      9    190    175     99     24      5     15
+>> l
+18:39:00 L7         0     -1     -0      0    114    110      1      0     -0     -4    206    182    108     26      5     17
+18:39:02 L8         0     -0     -0      1    146    147      1      1      0     25    228    204    113     26      5     12
+18:39:05 L9         0     -1      0      1    173    183      1      1      1      9    268    265    143     35      7     14
+>> q 60
+18:39:07 L10       -0     -0      0      1    122    122      1      0      0      7    136    229    147     31      6      9
+18:39:09 L11       -0      1      0      1     85     83      1      0      3     10     12    280    187     43      9     24
+18:39:12 L12       -0     -1      0      0    114    110      1      2      1     45      2     62    155     34      7     36
+18:39:14 L13        0     -1     -0      1    108    107      1      0      3     40    204     29     10      5      2     47
+18:39:17 L14       -0     -1      0      1    108    107      0     -0      1     18    266    164     12      8      3     50
+18:39:19 L15       -0     -1      0      1    114    111      1      0     -0      5    222    227    127     31      7     39
+18:39:22 L16        0     -0      0      1    114    113      0     -0     -1    -23    223    231    168     39      8      5
+18:39:22 === FIM ===
+18:39:22 
+18:39:22 === Teste com luz (mV, media de 256 leituras) ===
+18:39:22 brilho  G1     G2     G4     G5     G6     G7     G8     G9     G10    G11    G12    G13    G14    G15    G16    G17    G18
+18:39:22      0     60     63     47      0     17      0    336      1      0      0     26      6     46      1      2     16    525
+18:39:23     30   1709   1153    103      0     14     30    555    501    602   1936   1860   1971   1969    124    879   1767   1448
+18:39:24     80   1947   1946    940     58     51   1565    800   1164    808   1944   1969   1972   1968    635   1942   1968   1596
+18:39:25    160   1951   1948   1921    900    289   1933   1957   1746   1933   1989   1973   1972   1966   1075   1956   1975   2134
+18:39:26    255   1944   1942   1934   1907    650   1945   1956   1922   1933   1970   1965   1967   1960   1959   1974   1971   2129
+18:39:27      0    508    514     68     11      0     21    473    494     41     69    241    264    292     15    139     29    570
+18:39:27 
+18:39:27 canal  escuro  max(255)  volta_escuro  diagnostico
+18:39:27 G1         60      1944           508   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G2         63      1942           514   RESPONDE, satura nos brilhos altos
+18:39:27 G4         47      1934            68   RESPONDE, satura nos brilhos altos
+18:39:27 G5          0      1907            11   RESPONDE, satura nos brilhos altos
+18:39:27 G6         17       650             0   RESPONDE a luz
+18:39:27 G7          0      1945            21   RESPONDE, satura nos brilhos altos
+18:39:27 G8        336      1956           473   RESPONDE, satura nos brilhos altos
+18:39:27 G9          1      1922           494   RESPONDE, satura nos brilhos altos
+18:39:27 G10         0      1933            41   RESPONDE, satura nos brilhos altos
+18:39:27 G11         0      1970            69   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G12        26      1965           241   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G13         6      1967           264   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G14        46      1960           292   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G15         1      1959            15   RESPONDE, satura nos brilhos altos
+18:39:27 G16         2      1974           139   RESPONDE, satura nos brilhos altos
+18:39:27 G17        16      1971            29   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+18:39:27 G18       525      2129           570   RESPONDE, satura nos brilhos altos
+18:39:27 === FIM ===
+18:39:27 (ordem de leitura NORMAL)
+18:39:27 
+18:39:27 === Mapa diferencial (mV aceso-escuro, brilho 60, media 60 ms, '*'=saturado) ===
+18:39:27 FD_k fica entre LED_k e LED_k+1; de frente para LED_k+8 e LED_k+9.
+18:39:27 LED       FD1    FD2    FD3    FD4    FD5    FD6    FD7    FD8    FD9   FD10   FD11   FD12   FD13   FD14   FD15   FD16
+18:39:27            G7     G6     G5     G4     G2     G1    G15    G16    G17     G8    G13    G14    G12    G11    G10     G9
+18:39:29 L1         0      2     -0     -0    114    109      0     -2      1     -7    353    371    295     49      7      4
+18:39:31 L2        -0     -0      0      2    137    137      1     -0      0     -4    322    407    275     40     11     38
+>> q 20
+18:39:34 L3         0     -1     -0      2    158    150      1     -0     -0     18    307    396    237     33      6     -8
+18:39:36 L4        -0     -1      0      2    117    116      0     -0      6     16    318    451    241     36     14     69
+18:39:39 L5         0     -1      0     -0      8     10      0      3     39     80    367    433    217     34     14     79
+18:39:41 L6         0     -1     -0     -1      7      7      0      3     43     25    418    460    222     37     14     81
+18:39:44 L7        -0      8     -0      7    146    146      2      3     26      9    499    495    230     39     15     49
+18:39:46 L8        -0      3     -0      7    185    184      2      1      1     25    620    551    241     48     16     63
+18:39:48 L9        -0      2      0      4    186    185      2      1      1      7    736    680    295     59     17     56
+18:39:51 L10       -0     -1      0      3    181    182      1     -0      2     30    400    607    310     52     16     34
+18:39:53 L11       -0     -1      0      2    155    154      1     -0      0     -2     10    707    365     55     18     46
+18:39:56 L12        0     -0     -0      2    178    179      5     28    232     51     -7    157    310     49     17     64

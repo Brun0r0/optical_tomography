@@ -1,0 +1,60 @@
+>> l
+23:10:23 
+23:10:23 === Teste com luz (mV, media de 256 leituras) ===
+23:10:23 brilho  G1     G2     G4     G5     G6     G7     G8     G9     G10    G11    G12    G13    G14    G15    G16    G17    G18
+23:10:24      0      0      0     23      0      0      0     77      0      0     11      1     88     17      3    107     75    116
+23:10:25     30    494    531    936   1047   1071   1906    650      0      4     52     84   1301   1060    567    607   1916   1598
+23:10:25     80   1533   1227   1930   1916    650   1895   1947     23      5     57     85   1316   1614    598    625   1944   1948
+23:10:26    160   1922   1913   1932   1905    644   1889   1936     32     13     65     81   1302   1610    588    633   1933   1935
+23:10:27    255   1862   1861   1870   1847    628   1823   1873     38     18     69     92   1251   1548    535    626   1866   1887
+23:10:28      0    576    479    761    278     95    978   1911      9      0      6      0    145    143     83     66    620   1211
+23:10:28 
+23:10:28 canal  escuro  max(255)  volta_escuro  diagnostico
+23:10:28 G1          0      1862           576   RESPONDE, satura nos brilhos altos
+23:10:28 G2          0      1861           479   RESPONDE, satura nos brilhos altos
+23:10:28 G4         23      1870           761   RESPONDE, satura nos brilhos altos
+23:10:28 G5          0      1847           278   RESPONDE, satura nos brilhos altos
+23:10:28 G6          0       628            95   RESPONDE a luz
+23:10:28 G7          0      1823           978   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:28 G8         77      1873          1911   RESPONDE, satura nos brilhos altos
+23:10:28 G9          0        38             9   RESPONDE a luz
+23:10:28 G10         0        18             0   NAO RESPONDE (curto c/ GND, fotodiodo/amp-op com defeito ou fora da luz)
+23:10:28 G11        11        69             6   RESPONDE a luz
+23:10:28 G12         1        92             0   RESPONDE a luz
+23:10:28 G13        88      1251           145   RESPONDE a luz
+23:10:28 G14        17      1548           143   RESPONDE, satura nos brilhos altos
+23:10:28 G15         3       535            83   RESPONDE a luz
+23:10:28 G16       107       626            66   RESPONDE a luz
+23:10:28 G17        75      1866           620   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:28 G18       116      1887          1211   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:28 === FIM ===
+>> l
+23:10:32 
+23:10:32 === Teste com luz (mV, media de 256 leituras) ===
+23:10:32 brilho  G1     G2     G4     G5     G6     G7     G8     G9     G10    G11    G12    G13    G14    G15    G16    G17    G18
+23:10:33      0    231    342    691    164      0    302   1802      5      0     12      0    109    108     28     18    268    824
+23:10:33     30    648    801   1372   1002    625   1880    654      0      2     51     84   1320   1623    534    612   1914   1596
+23:10:34     80   1776   1409   1950   1911    643   1899   1948     21      4     58     85   1322   1622    517    626   1943   1971
+23:10:35    160   1921   1910   1937   1902    642   1888   1937     28     12     66     87   1311   1612    481    632   1932   1961
+23:10:36    255   1854   1858   1883   1836    623   1842   1873     36     20     70     94   1267   1549    419    623   1879   1905
+23:10:37      0   1018    634    771    241    116   1096   1920      7      0      4      0    149    147     81     59    517   1064
+23:10:37 
+23:10:37 canal  escuro  max(255)  volta_escuro  diagnostico
+23:10:37 G1        231      1854          1018   RESPONDE, satura nos brilhos altos
+23:10:37 G2        342      1858           634   RESPONDE, satura nos brilhos altos
+23:10:37 G4        691      1883           771   RESPONDE, satura nos brilhos altos
+23:10:37 G5        164      1836           241   RESPONDE, satura nos brilhos altos
+23:10:37 G6          0       623           116   RESPONDE a luz
+23:10:37 G7        302      1842          1096   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:37 G8       1802      1873          1920   RESPONDE, satura nos brilhos altos
+23:10:37 G9          5        36             7   RESPONDE a luz
+23:10:37 G10         0        20             0   NAO RESPONDE (curto c/ GND, fotodiodo/amp-op com defeito ou fora da luz)
+23:10:37 G11        12        70             4   RESPONDE a luz
+23:10:37 G12         0        94             0   RESPONDE a luz
+23:10:37 G13       109      1267           149   RESPONDE a luz
+23:10:37 G14       108      1549           147   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:37 G15        28       419            81   RESPONDE a luz
+23:10:37 G16        18       623            59   RESPONDE a luz
+23:10:37 G17       268      1879           517   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:37 G18       824      1905          1064   RESPONDE, mas SATURA ja no brilho 30 (Rf grande demais)
+23:10:37 === FIM ===

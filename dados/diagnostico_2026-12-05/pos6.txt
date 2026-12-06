@@ -1,0 +1,2333 @@
+﻿>> l
+19:31:13 
+19:31:13 === Teste com luz (mV, media de 256 leituras) ===
+19:31:13 brilho  G1     G2     G4     G5     G6     G7     G8     G9     G10    G11    G12    G13    G14    G15    G16    G17    G18
+19:31:14      0     20     21     42     46     47      0      0      0      1      0     67    117     16      0      0      1    133
+19:31:15     30   1814   1461    637     51     51   1329     96   1076    382    685   1922   1981   1984    539   1436   1969   1192
+19:31:15     80   1960   1960   1940    166     55   1945   1967   1934    593    689   1925   1982   1984    649   1958   1988   1963
+19:31:16    160   1960   1958   1958   1418    423   1953   1966   1953   1874    710   1922   1979   1983   1431   1977   1988   1965
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x8 (TG1WDT_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403743c0
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:18 ESP-ROM:esp32s3-20210327
+19:31:18 Build:Mar 27 2021
+19:31:18 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:18 Saved PC:0x403cd0e9
+19:31:18 SPIWP:0xee
+19:31:18 mode:DIO, clock div:1
+19:31:18 load:0x3fce2820,len:0x10cc
+19:31:18 load:0x403c8700,len:0xc2c
+19:31:18 load:0x403cb700,len:0x30b0
+19:31:18 entry 0x403c88b8
+19:31:18 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:18 E (24) boot: Failed to verify partition table
+19:31:18 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:19 ESP-ROM:esp32s3-20210327
+19:31:19 Build:Mar 27 2021
+19:31:19 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:19 Saved PC:0x403cd0e9
+19:31:19 SPIWP:0xee
+19:31:19 mode:DIO, clock div:1
+19:31:19 load:0x3fce2820,len:0x10cc
+19:31:19 load:0x403c8700,len:0xc2c
+19:31:19 load:0x403cb700,len:0x30b0
+19:31:19 entry 0x403c88b8
+19:31:19 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:19 E (24) boot: Failed to verify partition table
+19:31:19 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:20 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:20 Saved PC:0x403cd0e9
+19:31:20 SPIWP:0xee
+19:31:20 mode:DIO, clock div:1
+19:31:20 load:0x3fce2820,len:0x10cc
+19:31:20 load:0x403c8700,len:0xc2c
+19:31:20 load:0x403cb700,len:0x30b0
+19:31:20 entry 0x403c88b8
+19:31:20 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:20 E (24) boot: Failed to verify partition table
+19:31:20 E (25) boot: load partition table error!
+19:31:20 ESP-ROM:esp32s3-20210327
+19:31:20 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:21 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:21 Saved PC:0x403cd0e9
+19:31:21 SPIWP:0xee
+19:31:21 mode:DIO, clock div:1
+19:31:21 load:0x3fce2820,len:0x10cc
+19:31:21 load:0x403c8700,len:0xc2c
+19:31:21 load:0x403cb700,len:0x30b0
+19:31:21 entry 0x403c88b8
+19:31:21 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:21 E (24) boot: Failed to verify partition table
+19:31:21 E (25) boot: load partition table error!
+19:31:21 ESP-ROM:esp32s3-20210327
+19:31:21 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+>> q 60
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:22 SPIWP:0xee
+19:31:22 mode:DIO, clock div:1
+19:31:22 load:0x3fce2820,len:0x10cc
+19:31:22 load:0x403c8700,len:0xc2c
+19:31:22 load:0x403cb700,len:0x30b0
+19:31:22 entry 0x403c88b8
+19:31:22 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:22 E (24) boot: Failed to verify partition table
+19:31:22 E (25) boot: load partition table error!
+19:31:22 ESP-ROM:esp32s3-20210327
+19:31:22 Build:Mar 27 2021
+19:31:22 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:22 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:23 load:0x3fce2820,len:0x10cc
+19:31:23 load:0x403c8700,len:0xc2c
+19:31:23 load:0x403cb700,len:0x30b0
+19:31:23 entry 0x403c88b8
+19:31:23 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:23 E (24) boot: Failed to verify partition table
+19:31:23 E (25) boot: load partition table error!
+19:31:23 ESP-ROM:esp32s3-20210327
+19:31:23 Build:Mar 27 2021
+19:31:23 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:23 Saved PC:0x403cd0e9
+19:31:23 SPIWP:0xee
+19:31:23 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 0 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (24) flash_parts: partition 2 invalid magic number 0x3e9
+19:31:24 E (24) boot: Failed to verify partition table
+19:31:24 E (25) boot: load partition table error!
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:24 E (197) esp_image: Checksum failed. Calculated 0x14 read 0xed
+19:31:24 E (197) boot: OTA app partition slot 0 is not bootable
+19:31:24 E (198) esp_image: image at 0x340000 has invalid magic byte (nothing flashed here?)
+19:31:24 E (204) boot: OTA app partition slot 1 is not bootable
+19:31:24 E (208) boot: No bootable app partitions in the partition table
+19:31:24 ESP-ROM:esp32s3-20210327
+19:31:24 Build:Mar 27 2021
+19:31:24 rst:0x3 (RTC_SW_SYS_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+19:31:24 Saved PC:0x403cd0e9
+19:31:24 SPIWP:0xee
+19:31:24 mode:DIO, clock div:1
+19:31:24 load:0x3fce2820,len:0x10cc
+19:31:24 load:0x403c8700,len:0xc2c
+19:31:24 load:0x403cb700,len:0x30b0
+19:31:24 entry 0x403c88b8
+19:31:25 PRONTO teste_pinos (t = teste completo, r = leitura rapida)
+19:31:25 (ordem de leitura NORMAL)
+19:31:25 
+19:31:25 === Mapa diferencial (mV aceso-escuro, brilho 60, media 60 ms, '*'=saturado) ===
+19:31:25 FD_k fica entre LED_k e LED_k+1; de frente para LED_k+8 e LED_k+9.
+19:31:25 LED       FD1    FD2    FD3    FD4    FD5    FD6    FD7    FD8    FD9   FD10   FD11   FD12   FD13   FD14   FD15   FD16
+19:31:25            G7     G6     G5     G4     G2     G1    G15    G16    G17     G8    G13    G14    G12    G11    G10     G9
+19:31:27 L1        -5      0    -15     67    125    258   -206    241    225   -612    226    605    606    461    193    -49
+19:31:30 L2        -2     -0     -1     42    185    348    -98    211    268   -608    285    578    567    168     95     73
+19:31:32 L3         1      2     -1      9    244    530     24    137    299   -700    289    535    494     84     62    109
+19:31:34 L4         1     -0      0      9    245    552     29    167    358   -547    322    570    506     95     66    137
+19:31:37 L5         2      0     -1      3    114    194     35    232    425   -444    332    541    446     60     47    108
+19:31:39 L6         2      0     -2      4     13     13     33    221    447   -335    364    570    446     61     43    107
+19:31:42 L7        -0     -0     -2     30    141    133     13     52    428   -254    413    608    472     74     43    111
+19:31:44 L8        -0     -1     -2     14    197    210     11     38    286   -150    465    662    498     90     43    104
+19:31:47 L9         0     -0     -1      7    268    525      4      1     -3   -110    525    835    595    157     49     85
+19:31:49 L10        0     -7     -9      6    272    569     13     84     11    -97    209    757    581    152     32    130
+19:31:51 L11       -0     -2     -6      4    231    348      6     29      3    -44   -224    871    788    259     56    134
+19:31:54 L12       -0     -0     -1      5    235    420     13     65    499     -6   -117    191    617    136     39    141
+19:31:56 L13        0    -22    -38     -0    203    329     12     62    499    897    515     98     22      0     14    170
+19:31:59 L14       -0     -0     -0      3    205    328     12     61    504     31    685    550     33      0     17    179
+19:32:01 L15        0     -3     -2      2    200    309      7     36    281     -3    566    736    543    114     35    171
+19:32:03 L16       -0     -0     -1      3    211    357      8     34    270    -14    577    715    667    190     38    109
+19:32:03 === FIM ===
