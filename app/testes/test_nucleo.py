@@ -20,7 +20,8 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 from nucleo import reconstrucao as rc  # noqa: E402
 from nucleo.anel import Anel  # noqa: E402
 from nucleo.calibracao import (Referencia, comparar_referencias, construir_mascara,  # noqa: E402
-                               incerteza, transmissao)
+                               incerteza, transmissao, verificar_leds)
+from nucleo.dados import Ambiente  # noqa: E402
 from nucleo.dados import Varredura  # noqa: E402
 from nucleo.formas import Circulo, Retangulo, Triangulo, ajustar, descritores, transmissao_formas  # noqa: E402
 from nucleo.serial_io import decodificar, soma_verificacao  # noqa: E402
@@ -107,6 +108,44 @@ class TestCalibracao(unittest.TestCase):
         m = construir_mascara(self.ref, ANEL, excluir_fd=[4], excluir_raios=[(1, 9)])
         self.assertFalse(m.valido[:, 3].any())
         self.assertFalse(m.valido[0, 8])
+
+
+class TestVerificarLeds(unittest.TestCase):
+    """Falha real de 06/12/2026: fita sem dados a partir do LED 5 e um LED travado aceso."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ref = referencia_real()
+        cls.masc = construir_mascara(cls.ref, ANEL)
+
+    def medida(self, mortos_desde=None, luz_extra=0.0):
+        sim = Simulador(ANEL, self.ref, self.masc, semente=3)
+        if mortos_desde is not None:
+            sim.ganho[mortos_desde - 1:] = 0.0
+            sim.ruido[mortos_desde - 1:] = 1.0   # LED apagado: aceso = escuro, quase sem variacao
+        v = sim.varredura([Circulo(0, 0, 10)], n=1)
+        v.ambiente = Ambiente(np.full(16, 10.0) + luz_extra * (np.arange(16) == 10), np.ones(16), 200, 100)
+        return v
+
+    def test_sem_falha(self):
+        ref = Referencia(self.ref.dif, self.ref.ruido, self.ref.aceso_max, self.ref.escuro, self.ref.n,
+                         ambiente=np.full(16, 10.0))
+        self.assertEqual(verificar_leds(self.medida(), ref, self.masc), [])
+
+    def test_fita_sem_dados_a_partir_do_led_5(self):
+        avisos = verificar_leds(self.medida(mortos_desde=5), self.ref, self.masc)
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("LEDs 5 a 16", avisos[0])
+        self.assertIn("LED 4 e o LED 5", avisos[0])
+        # tambem sem referencia (primeira medida da sessao)
+        self.assertIn("LEDs 5 a 16", verificar_leds(self.medida(mortos_desde=5))[0])
+
+    def test_led_travado_aceso(self):
+        ref = Referencia(self.ref.dif, self.ref.ruido, self.ref.aceso_max, self.ref.escuro, self.ref.n,
+                         ambiente=np.full(16, 10.0))
+        avisos = verificar_leds(self.medida(luz_extra=300), ref, self.masc)
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("fotodíodo 11", avisos[0])
 
 
 class TestDados(unittest.TestCase):

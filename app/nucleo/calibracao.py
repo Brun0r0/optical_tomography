@@ -34,6 +34,7 @@ class Referencia:
     escuro: np.ndarray       # (16, 16) mediana do escuro, mV
     n: int                   # varreduras usadas
     momento: str = ""
+    ambiente: np.ndarray | None = None   # (16,) leitura com tudo apagado (comando AMB), mV
 
     @classmethod
     def de_varreduras(cls, *varreduras: Varredura) -> "Referencia":
@@ -42,8 +43,10 @@ class Referencia:
         escuro = np.concatenate([v.escuro for v in varreduras])
         n = dif.shape[0]
         ruido = np.nanstd(dif, axis=0, ddof=1) if n > 1 else np.full((N, N), np.nan)
+        ambs = [v.ambiente.media for v in varreduras if v.ambiente is not None]
         return cls(dif=np.nanmedian(dif, axis=0), ruido=ruido, aceso_max=np.nanmax(aceso, axis=0),
-                   escuro=np.nanmedian(escuro, axis=0), n=n, momento=varreduras[0].momento)
+                   escuro=np.nanmedian(escuro, axis=0), n=n, momento=varreduras[0].momento,
+                   ambiente=np.nanmedian(np.stack(ambs), axis=0) if ambs else None)
 
 
 @dataclass
@@ -190,3 +193,45 @@ def incerteza(ref: Referencia, n_medida: int = 1, padrao: float = 0.03, minimo: 
         rel = np.abs(ref.ruido / ref.dif)
     rel = np.where(np.isfinite(rel), rel, padrao)
     return np.maximum(rel * np.sqrt(1 / n_medida + 1 / ref.n), minimo)
+
+
+def verificar_leds(medida: Varredura, ref: Referencia | None = None, mascara: Mascara | None = None,
+                   fracao: float = 0.1, luz_mv: float = 50.0) -> list[str]:
+    """Procura falhas da fita de LEDs numa medida; devolve avisos em texto (vazio se tudo bem).
+
+    - LED sem resposta: o maior sinal do LED nos fotodiodos usaveis ficou abaixo
+      de 'fracao' do esperado (a referencia ou, sem ela, o LED mais forte).
+      Um objeto nao apaga todos os raios de um LED, entao isso indica falha.
+      LEDs mortos do k ate o 16 indicam a fita sem dados a partir do LED k
+      (falha observada em 06/12/2026: LEDs 5 a 16).
+    - Luz com tudo apagado: a leitura AMB subiu mais de luz_mv em relacao a
+      referencia (LED travado aceso ou luz externa).
+    """
+    usaveis = mascara.valido.any(axis=0) if mascara is not None else np.ones(N, bool)
+    if not usaveis.any():
+        return []
+    dif = np.nanmedian(medida.diferenca, axis=0)[:, usaveis]
+    medidos = ~np.isnan(dif).all(axis=1)
+    with np.errstate(all="ignore"):
+        sinal = np.where(medidos, np.nanmax(np.where(np.isnan(dif), -np.inf, dif), axis=1), np.nan)
+        if ref is not None:
+            esperado = np.nanmax(ref.dif[:, usaveis], axis=1)
+        else:
+            esperado = np.full(N, np.nanmax(sinal))   # sem referencia: o LED mais forte
+    mortos = [i + 1 for i in range(N) if medidos[i] and esperado[i] > 30 and sinal[i] < fracao * esperado[i]]
+    avisos = []
+    if mortos:
+        k = mortos[0]
+        if k > 1 and mortos == list(range(k, N + 1)):
+            avisos.append(f"Os LEDs {k} a {N} não responderam. A fita provavelmente deixou de receber dados "
+                          f"(ou alimentação) entre o LED {k - 1} e o LED {k}: verifique a solda ou o fio "
+                          f"nesse trecho, ou se o LED {k} está danificado.")
+        else:
+            avisos.append("LEDs sem resposta: " + ", ".join(map(str, mortos)) + ".")
+    if medida.ambiente is not None and ref is not None and ref.ambiente is not None:
+        delta = np.where(usaveis, medida.ambiente.media - ref.ambiente, -np.inf)
+        j = int(np.argmax(delta))
+        if delta[j] > luz_mv:
+            avisos.append(f"Com todos os LEDs apagados, o fotodíodo {j + 1} leu {delta[j]:.0f} mV a mais que na "
+                          f"referência: algum LED pode estar travado aceso, ou entrou luz externa.")
+    return avisos

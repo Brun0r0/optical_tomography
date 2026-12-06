@@ -6,6 +6,7 @@ linha $L da placa ({'v', 'led', 'a', 'e'}), para a tela acompanhar ao vivo.
 """
 from __future__ import annotations
 
+import threading
 import time
 from pathlib import Path
 
@@ -104,10 +105,21 @@ class FonteSimulador:
 
 
 class FontePlaca:
+    """Placa real. Todo acesso a serial passa por uma trava, um por vez.
+
+    Os pedidos de LED guardam so o estado desejado; quem pega a trava aplica o
+    pedido mais recente. Assim, cliques rapidos nunca deixam a placa num
+    estado antigo (ex.: clicar duas vezes no mesmo LED sempre termina apagado).
+    """
+
     nome = "Placa"
+    _DESCONHECIDO = object()
 
     def __init__(self, placa: Placa):
         self.placa = placa
+        self._trava = threading.Lock()
+        self._led_desejado = None              # None = tudo apagado
+        self._led_atual = self._DESCONHECIDO
 
     @staticmethod
     def conectar(avisar, porta: str | None) -> "FontePlaca":
@@ -120,20 +132,45 @@ class FontePlaca:
         return FontePlaca(placa)
 
     def medir(self, avisar, n: int, parametros: dict, com_objeto: bool = True) -> Varredura:
-        self.placa.configurar(**parametros)
-        amb = self.placa.ambiente()
-        v = self.placa.varrer(n, ao_receber=avisar)
+        with self._trava:
+            self._led_atual = self._DESCONHECIDO
+            self.placa.configurar(**parametros)
+            amb = self.placa.ambiente()          # o firmware apaga tudo antes de ler
+            v = self.placa.varrer(n, ao_receber=avisar)
+            self._led_atual = self._led_desejado = None   # o SCAN termina com tudo apagado
         v.ambiente = amb
         return v
 
+    def _aplicar_led(self):
+        with self._trava:
+            alvo = self._led_desejado
+            if self._led_atual is not self._DESCONHECIDO and alvo == self._led_atual:
+                return
+            if alvo is None:
+                self.placa.apagar()
+            else:
+                self.placa.led(alvo + 1)
+            self._led_atual = alvo
+
     def led(self, i: int):
-        self.placa.led(i + 1)
+        self._led_desejado = i
+        self._aplicar_led()
 
     def apagar(self):
-        self.placa.apagar()
+        self._led_desejado = None
+        self._led_atual = self._DESCONHECIDO   # o botao Apagar sempre envia OFF
+        self._aplicar_led()
 
     def parar(self):
-        self.placa.parar()
+        self.placa.parar()   # sem trava: precisa chegar durante a varredura
 
     def fechar(self):
+        """Apaga os LEDs antes de soltar a porta (senao o ultimo LED aceso fica aceso)."""
+        if self._trava.acquire(timeout=3):
+            try:
+                self.placa.apagar()
+            except Exception:
+                pass
+            finally:
+                self._trava.release()
         self.placa.fechar()

@@ -18,7 +18,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from nucleo import reconstrucao as rc
 from nucleo.anel import N, Anel
 from nucleo.calibracao import (Referencia, comparar_referencias, construir_mascara, incerteza,
-                               transmissao)
+                               transmissao, verificar_leds)
 from nucleo.dados import Varredura, pasta_sessao, proximo_arquivo
 from nucleo.formas import Circulo, Elipse, Retangulo, Triangulo, ajustar, descritores
 
@@ -33,6 +33,7 @@ METODOS = [("LBP (retroprojeção linear)", "lbp"), ("SART (algébrica)", "sart"
            ("Escultura (raios livres)", "escultura")]
 MODOS_RAIOS = [("Todos os raios válidos", "todos"), ("Só o LED escolhido", "led"), ("Sem raios", "nenhum")]
 FORMAS_SIM = ["Círculo", "Quadrado", "Retângulo", "Elipse", "Triângulo"]
+MIN_RAIOS = 40   # abaixo disso a reconstrucao nao tem sentido (normal: ~100 a 140)
 
 
 def _spin(minimo, maximo, valor, passo=1, sufixo="", decimais=None):
@@ -436,6 +437,12 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
             caminho = v.salvar(proximo_arquivo(self.pasta, v.objeto))
         self._adicionar_historico(v, caminho, self.fonte.nome if self.fonte else "")
         self._mostrar_ambiente(v)
+        # a nova referencia e comparada com a anterior (se houver); objetos, com a atual
+        avisos = verificar_leds(v, self.ref, self.mascara if self.ref is not None else None)
+        if avisos:
+            for a in avisos:
+                self.log("Atenção: " + a)
+            QtWidgets.QMessageBox.warning(self, "Problema nos LEDs", "\n\n".join(avisos))
         estado = " (interrompida)" if v.abortado else ""
         self.log(f"Medida “{v.objeto}” pronta{estado}: {v.tempo_total_ms / 1000:.1f} s"
                  + (f", gravada em {caminho.name}" if caminho else ""))
@@ -573,12 +580,18 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
 
     # ================================================================ processamento
     def processar(self):
-        if self.ref is None or self.atual is None or self.mascara is None:
+        poucos = self.mascara is not None and self.mascara.valido.sum() < MIN_RAIOS
+        if self.ref is None or self.atual is None or self.mascara is None or poucos:
             self.T = None
             self._desenhar_raios()
             self.matriz_T.mostrar(None, 0, 1)
             self.vista_img.limpar()
-            self.lb_rotulo.setText("Meça a referência e depois o objeto." if self.ref is None else "Meça um objeto.")
+            if poucos:
+                texto = (f"Só {int(self.mascara.valido.sum())} raios válidos: meça a referência de novo "
+                         "(verifique se os LEDs estão funcionando).")
+            else:
+                texto = "Meça a referência e depois o objeto." if self.ref is None else "Meça um objeto."
+            self.lb_rotulo.setText(texto)
             self.lb_modelos.setText("")
             self.lb_desc.setText("")
             return

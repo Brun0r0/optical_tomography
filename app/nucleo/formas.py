@@ -263,6 +263,8 @@ def ajustar(anel: Anel, T: np.ndarray, validos: np.ndarray | None = None, modelo
     """
     validos = ~np.isnan(T) if validos is None else (validos & ~np.isnan(T))
     m = int(validos.sum())
+    if m < 20:
+        raise ValueError(f"so {m} raios validos: poucos para ajustar uma forma")
     peso = 1.0 / sigma[validos] if sigma is not None else 1.0
     cx, cy, r = _busca_circulo(anel, T, validos, suavidade)
     P, n = _linhas(anel)
