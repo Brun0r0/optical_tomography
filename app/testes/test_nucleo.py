@@ -192,6 +192,23 @@ class TestFormas(unittest.TestCase):
             ANEL.grade(32).pixel_mm)  # dentro de um pixel
 
 
+    def test_fotodiodo_inconsistente(self):
+        """Canal que le a luz de outro (diafonia): o circulo continua circulo e o canal e descartado."""
+        rng = np.random.default_rng(5)
+        for forma, esperado in ((Circulo(3, 2, 9), "circulo"), (Retangulo(2, -1, 26, 11, 0.7), "retangulo")):
+            T = transmissao_formas(ANEL, [forma])
+            T[:, 6] = 1.0 - 0.9 * (1.0 - T[:, 10])          # fotodiodo 7 repete o 11, quase sem sombra
+            T = T + rng.normal(0, 0.02, T.shape)
+            aj = ajustar(ANEL, T, ~ANEL.cegos(), sigma=np.full((16, 16), 0.03))[0]
+            with self.subTest(forma=esperado):
+                self.assertEqual(aj.classe, esperado, aj.rotulo)
+                self.assertIn(7, aj.descartados)
+
+    def test_sem_descarte_em_dados_bons(self):
+        aj = ajustar(ANEL, transmissao_formas(ANEL, [Circulo(0, 0, 10)]))[0]
+        self.assertEqual(aj.descartados, ())
+
+
 class TestDescrever(unittest.TestCase):
     """A frase unica do resultado."""
 

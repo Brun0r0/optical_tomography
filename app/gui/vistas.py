@@ -11,6 +11,7 @@ COR_LED = (225, 60, 60)
 COR_LED_ACESO = (255, 205, 0)
 COR_FD = (40, 110, 220)
 COR_FD_SEM_RAIOS = (175, 175, 175)
+COR_FD_INCONSISTENTE = (240, 140, 20)   # nao concorda com nenhuma forma nesta medida
 COR_CONTORNO = (190, 0, 190)
 
 
@@ -164,6 +165,7 @@ class VistaAnel(pg.PlotWidget):
         self._aceso = None
         self._fd_ok = np.ones(N, bool)
         self._fd_usuario: set[int] = set()
+        self._fd_inconsistente: set[int] = set()
 
     # ---- raios ----
     def mostrar_raios(self, T: np.ndarray | None, valido: np.ndarray | None, modo: str, led: int | None):
@@ -196,10 +198,16 @@ class VistaAnel(pg.PlotWidget):
         self._fd_usuario = set(excluidos_usuario)
         self._pintar()
 
+    def marcar_inconsistentes(self, fotodiodos):
+        """Fotodiodos (0..15) ignorados no ajuste desta medida, em laranja."""
+        self._fd_inconsistente = set(fotodiodos)
+        self._pintar()
+
     def _pintar(self):
         self.leds.setBrush([pg.mkBrush(COR_LED_ACESO if i == self._aceso else COR_LED) for i in range(N)])
         self.leds.setSize([21 if i == self._aceso else 15 for i in range(N)])
-        self.fds.setBrush([pg.mkBrush(COR_FD if self._fd_ok[j] else COR_FD_SEM_RAIOS) for j in range(N)])
+        self.fds.setBrush([pg.mkBrush(COR_FD_INCONSISTENTE if j in self._fd_inconsistente else
+                                      COR_FD if self._fd_ok[j] else COR_FD_SEM_RAIOS) for j in range(N)])
         self.fds.setSymbol(["x" if j in self._fd_usuario else "s" for j in range(N)])
 
     # ---- formas ----

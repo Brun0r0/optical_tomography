@@ -184,6 +184,7 @@ class Ajuste:
     rms: float          # residuo medio quadratico em T, sem ponderacao
     bic: float          # criterio de informacao bayesiano (menor = melhor)
     rotulo: str
+    descartados: tuple[int, ...] = ()   # fotodiodos (1..16) ignorados por nao concordarem com nenhuma forma
 
 
 PROPORCAO_IGUAL = 1.15   # lados (ou eixos) dentro de 15%: quadrado (ou redondo)
@@ -191,6 +192,18 @@ SUAVIDADE_GROSSA = 2.0   # mm, primeira etapa do ajuste
 # Perda robusta: residuos acima de ~2 sigma pesam menos (raios ruidosos que
 # passaram pela mascara). Em simulacao com referencia medida: 14/18 -> 16/18.
 PERDA_ESCALA = 2.0
+# Parcimonia: outro modelo so vence o circulo se o BIC for menor por mais que
+# isto ("evidencia muito forte", Kass e Raftery, 1995). Com 16 direcoes, um
+# objeto redondo no centro e um quadrado do mesmo tamanho dao dados quase iguais.
+PREFERENCIA_CIRCULO = 10.0
+# Fotodiodo inconsistente: erro medio em T acima de max(limiar, fator x mediana
+# dos fotodiodos) mesmo no modelo que melhor o explica. Sao canais que passam na
+# calibracao (anel vazio) mas, com objeto, nao seguem a geometria (ex.: diafonia
+# entre canais analogicos). Os modelos com mais parametros absorvem esse erro e
+# um objeto redondo vira retangulo; por isso o ajuste e refeito sem eles.
+INCONSISTENTE_LIMIAR = 0.08
+INCONSISTENTE_FATOR = 3.0
+MAX_DESCARTADOS = 3
 
 
 ADJETIVO = {"circulo": "redondo", "quadrado": "quadrado", "retangulo": "retangular",
@@ -293,17 +306,53 @@ def _inicios(modelo: str, cx, cy, r, anteriores: dict) -> list[list[float]]:
     return [[cx, cy, 2.6 * r, a] for a in graus(0, 20, 40, 60, 80, 100)]   # triangulo (simetria de 120)
 
 
+MIN_RAIOS_AJUSTE = 20
+
+
 def ajustar(anel: Anel, T: np.ndarray, validos: np.ndarray | None = None, modelos=None,
             sigma: np.ndarray | None = None, suavidade: float = 0.5) -> list[Ajuste]:
     """Ajusta cada modelo de forma a transmissao medida T (16, 16).
 
     sigma (16, 16): incerteza de T em cada raio (calibracao.incerteza); raios
-    mais ruidosos pesam menos. Devolve a lista ordenada pelo BIC (o primeiro e
-    o modelo escolhido; sua 'classe' e a forma reconhecida).
+    mais ruidosos pesam menos. Fotodiodos que nenhum modelo explica sao
+    descartados e o ajuste e refeito sem eles (Ajuste.descartados).
+    Devolve a lista ordenada pelo BIC, com preferencia pelo circulo (o primeiro
+    e o modelo escolhido; sua 'classe' e a forma reconhecida).
     """
     validos = ~np.isnan(T) if validos is None else (validos & ~np.isnan(T))
+    resultados = _ajustar_modelos(anel, T, validos, modelos, sigma, suavidade)
+    ruins = fotodiodos_inconsistentes(anel, T, validos, resultados)
+    if ruins:
+        sem = validos.copy()
+        sem[:, ruins] = False
+        if sem.sum() >= MIN_RAIOS_AJUSTE:
+            resultados = _ajustar_modelos(anel, T, sem, modelos, sigma, suavidade)
+            descartados = tuple(sorted(j + 1 for j in ruins))
+            for a in resultados:
+                a.descartados = descartados
+    return sorted(resultados, key=lambda a: a.bic - (PREFERENCIA_CIRCULO if a.modelo == "circulo" else 0.0))
+
+
+def fotodiodos_inconsistentes(anel: Anel, T: np.ndarray, validos: np.ndarray,
+                              resultados: list[Ajuste]) -> list[int]:
+    """Indices (0..15) dos fotodiodos que nenhum modelo ajustado explica, do pior ao melhor."""
+    n_raios = validos.sum(axis=0)
+    com_raios = np.flatnonzero(n_raios)
+    if not resultados or com_raios.size == 0:
+        return []
+    T0 = np.nan_to_num(T)
+    # erro medio em T de cada fotodiodo, em cada modelo: (modelos, fotodiodos com raios)
+    erro = np.array([(np.abs(T0 - transmissao_formas(anel, [a.forma])) * validos).sum(axis=0)[com_raios]
+                     / n_raios[com_raios] for a in resultados])
+    melhor = erro.min(axis=0)                 # no modelo que melhor explica cada fotodiodo
+    limite = max(INCONSISTENTE_LIMIAR, INCONSISTENTE_FATOR * float(np.median(melhor)))
+    ordem = np.argsort(-melhor)
+    return [int(com_raios[k]) for k in ordem if melhor[k] > limite][:MAX_DESCARTADOS]
+
+
+def _ajustar_modelos(anel: Anel, T: np.ndarray, validos: np.ndarray, modelos, sigma, suavidade) -> list[Ajuste]:
     m = int(validos.sum())
-    if m < 20:
+    if m < MIN_RAIOS_AJUSTE:
         raise ValueError(f"so {m} raios validos: poucos para ajustar uma forma")
     peso = 1.0 / sigma[validos] if sigma is not None else 1.0
     cx, cy, r = _busca_circulo(anel, T, validos, suavidade)
@@ -336,7 +385,7 @@ def ajustar(anel: Anel, T: np.ndarray, validos: np.ndarray | None = None, modelo
         rms = float(np.sqrt(np.mean((melhor.fun / peso) ** 2)))
         classe, rotulo = _classe_rotulo(nome, par)
         resultados.append(Ajuste(nome, classe, construir(melhor.x), par, rss, rms, float(bic), rotulo))
-    return sorted(resultados, key=lambda a: a.bic)
+    return resultados
 
 
 # ---------------------------------------------------------------- descritores

@@ -20,7 +20,8 @@ from nucleo.anel import N, Anel
 from nucleo.calibracao import (Referencia, comparar_referencias, construir_mascara, incerteza,
                                transmissao, verificar_leds)
 from nucleo.dados import Varredura, pasta_sessao, proximo_arquivo
-from nucleo.formas import Circulo, Elipse, Retangulo, Triangulo, ajustar, descrever, descritores
+from nucleo.formas import (PREFERENCIA_CIRCULO, Circulo, Elipse, Retangulo, Triangulo, ajustar, descrever,
+                           descritores)
 
 from .fontes import FontePlaca, FonteSimulador, Tarefa, leds_da_lista
 from .vistas import CORES_PRONTAS, SeletorCor, VistaAnel, VistaImagem, VistaMatriz, cor_na_tela, nome_cor
@@ -87,6 +88,7 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         self._k_animacao = 0
         self._k_retro = 0
         self._componentes = 1
+        self.descartados: tuple[int, ...] = ()   # fotodiodos (0..15) inconsistentes na medida atual
         self._desc_texto = ""
         self.cor_ref: tuple | None = None          # cor em que a calibracao atual foi medida
         self.refs_cor: dict[tuple, Referencia] = {}   # aba Cores: calibracao de cada cor
@@ -135,7 +137,8 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         la = QtWidgets.QVBoxLayout(caixa_anel)
         linha = QtWidgets.QHBoxLayout()
         la.addLayout(linha)
-        linha.addWidget(QtWidgets.QLabel("<b>Anel</b> (clique: LED escolhe/acende, fotodíodo exclui)"))
+        linha.addWidget(QtWidgets.QLabel("<b>Anel</b> (clique: LED escolhe/acende, fotodíodo exclui; "
+                                         "laranja: fotodíodo ignorado nesta medida)"))
         linha.addStretch()
         self.cb_raios = _combo(MODOS_RAIOS)
         self.cb_raios.currentIndexChanged.connect(lambda *_: self._desenhar_raios())
@@ -698,6 +701,7 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
     # ================================================================ processamento
     def processar(self):
         self._parar_animacoes()
+        self._definir_descartados(())
         poucos = self.mascara is not None and self.mascara.valido.sum() < MIN_RAIOS
         if self.ref is None or self.atual is None or self.mascara is None or poucos:
             self.T = None
@@ -720,8 +724,18 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         self.lb_rotulo.setText("Ajustando a forma…")
         self._timer_ajuste.start()
 
+    def _valido(self) -> np.ndarray:
+        """Raios validos da medida atual: a mascara da calibracao sem os fotodiodos inconsistentes."""
+        v = self.mascara.valido.copy()
+        v[:, list(self.descartados)] = False
+        return v
+
+    def _definir_descartados(self, descartados: tuple[int, ...]):
+        self.descartados = descartados
+        self.vista_anel.marcar_inconsistentes(descartados)
+
     def _desenhar_raios(self):
-        valido = self.mascara.valido if self.mascara is not None else None
+        valido = self._valido() if self.mascara is not None else None
         self.vista_anel.mostrar_raios(self.T, valido, self.cb_raios.currentData(), self.led_sel)
 
     def atualizar_reconstrucao(self, iteracoes: int | None = None):
@@ -729,7 +743,7 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
             return
         g = self.anel.grade(int(self.cb_res.currentText()))
         metodo = self.cb_metodo.currentData()
-        valido = self.mascara.valido
+        valido = self._valido()
         if metodo == "lbp":
             img = rc.lbp(g, self.T, valido)
             sil = rc.limiarizar(img, self.sp_limiar.value())
@@ -799,14 +813,14 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
             self.statusBar().showMessage("Retroprojeção completa: a imagem é a média das sombras dos 16 LEDs.", 10000)
             return
         g = self.anel.grade(int(self.cb_res.currentText()))
-        ate_i = self.mascara.valido.copy()
+        ate_i = self._valido()
         ate_i[i + 1:] = False
         img = rc.lbp(g, self.T, ate_i)
         self.vista_img.mostrar(img, g.extensao(), (0.0, max(float(img.max()), 1e-6)))
         self.vista_anel.acender(i)
-        self.vista_anel.mostrar_raios(self.T, self.mascara.valido, "led", i)
+        self.vista_anel.mostrar_raios(self.T, self._valido(), "led", i)
         self.vista_sino.destacar_linha(i)
-        n_raios = int(self.mascara.valido[i].sum())
+        n_raios = int(self._valido()[i].sum())
         self.statusBar().showMessage(f"Retroprojeção: LED {i + 1} de {N} ({n_raios} raios válidos). A sombra de "
                                      "cada raio é espalhada ao longo dele; onde as sombras se cruzam está o objeto.")
 
@@ -824,13 +838,23 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         if k != self._id_ajuste:
             return  # chegou um ajuste mais novo
         self.ajuste = melhor = resultados[0]
+        descartados = tuple(j - 1 for j in melhor.descartados)
+        if descartados != self.descartados:
+            self._definir_descartados(descartados)
+            self._desenhar_raios()
+            self.atualizar_reconstrucao()   # imagens e contagem de objetos sem esses fotodiodos
+            nomes = ", ".join(map(str, melhor.descartados))
+            self.log(f"Fotodíodo(s) {nomes} não concorda(m) com os demais nesta medida (nenhuma forma explica "
+                     "suas leituras) e foi(ram) ignorado(s) no ajuste e nas imagens. Sinais analógicos "
+                     "são sensíveis a interferências; o anel mostra esses fotodíodos em laranja.")
         frase = descrever(melhor, self._componentes)
         self.lb_rotulo.setText(frase)
-        outros = ", ".join(f"{a.modelo} +{a.bic - melhor.bic:.0f}" for a in resultados[1:])
+        outros = ", ".join(f"{a.modelo} {a.bic - melhor.bic:+.0f}" for a in resultados[1:])
         p = melhor.parametros
         self.log(f"Resultado: {frase} Detalhes: ajuste {melhor.rotulo}, centro ({p['cx']:+.1f}; {p['cy']:+.1f}) mm, "
                  f"opacidade {p['opacidade']:.2f}, erro médio em T {melhor.rms:.3f}; outros modelos "
-                 f"(ΔBIC, maior = pior): {outros}; {self._desc_texto}.")
+                 f"(ΔBIC, maior = pior; o círculo é preferido se nenhum for melhor por mais de "
+                 f"{PREFERENCIA_CIRCULO:.0f}): {outros}; {self._desc_texto}.")
         if not self._timer_retro.isActive():
             self._desenhar_ajuste()
 
