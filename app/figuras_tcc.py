@@ -71,6 +71,7 @@ def compor(anel: QtGui.QPixmap, imagem: QtGui.QPixmap, frase: str) -> QtGui.QIma
 def main(saida: Path) -> None:
     pg.setConfigOptions(imageAxisOrder="row-major", antialias=True, background="w", foreground="k")
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    app.setFont(QtGui.QFont("Segoe UI", 9))   # sem isso o modo offscreen escolhe uma fonte condensada
     from gui.principal import JanelaPrincipal
 
     # avisos (ex.: "a calibracao mudou") vao para o terminal em vez de abrir janela
