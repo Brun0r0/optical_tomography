@@ -60,8 +60,12 @@ n_1 \; \cdot \; \sin{\theta_1} = n_2 \; \cdot \; \sin{\theta_2}
 \includegraphics[width=0.7\linewidth]{figuras/referencial/refracao_example.png}
 \label{fig:refracao_example}
 \fonte{Adaptado de \citeonline{walker_2018_fundamentals}}
-\addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Refração da luz ao incidir do meio (ar) para o meio sólido (vidro)}
+\addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Refração da luz ao incidir do meio (ar) para o meio líquido (água)}
 \end{figure}
+
+\begin{revisao}
+A refração é especialmente relevante para materiais translúcidos, como vidros e plásticos, que deixam a luz passar, mas não sem alterá-la. Parte da luz é desviada na entrada e na saída do material, de modo que o raio não segue em linha reta até o receptor, e outra parte é perdida por absorção e por espalhamento no seu interior. Em materiais coloridos, essa perda também depende do comprimento de onda, pois cada cor é absorvida em proporção diferente. Assim, um objeto translúcido não produz uma sombra completa, mas uma redução parcial da intensidade luminosa, que pode ser expressa pela fração da luz que chega ao receptor e que varia entre 0 (nenhuma luz) e 1 (nenhuma perda).
+\end{revisao}
 
 \subsubsection{Absorção}
 
@@ -135,7 +139,7 @@ Para detecção e medição de valores de intensidade luminosa há na eletrônic
 
 \subsection{Parâmetros relevantes em sensores ópticos}
 
-Alguns atributos que medem os parâmetros de um sensor óptico e indicam sua qualidade para o emprego são o espectro de sensibilidade, a responsividade, a corrente de escuro e a potência equivalente de ruído. As seções \ref{sec:espectro_sensibilidade} à \ref{sec:potencia_ruido} trazem breves definições de cada um desses parâmetros:
+Alguns atributos que medem os parâmetros de um sensor óptico e indicam sua qualidade para o emprego são o espectro de sensibilidade, a responsividade, a corrente de escuro e a potência equivalente de ruído. As seções \ref{sec:espectro_sensibilidade} a \ref{sec:potencia_ruido} trazem breves definições de cada um desses parâmetros:
 
 \subsubsection{Espectro de sensibilidade}
 
@@ -184,7 +188,7 @@ Sendo $v_R$ a tensão do ruído no sensor
 
 % Aqui tem-se mais uma introdução a tomografia: falo de forma vaga uma definição da tomografia e genericamente um fator histórico que com adequação da tomografia com computadores motivou esse trabalho
 
-A tomografia é uma técnica elaborada com intuito de reconstruir estruturas e fragmentos de estudo utilizando como fundamento a aquisição de múltiplas projeções, preferencialmente que a aquisição destas projeções ocorra com uma variação circular uniforme em torno do objeto analisado (\hyperref[fig:tomografia_example]{Figura \ref{fig:tomografia_example}}). O termo nasceu principalmente da vontade humana de utilizar o método para visualizar a corpo humano internamente em prol da medicina.
+A tomografia é uma técnica elaborada com intuito de reconstruir estruturas e fragmentos de estudo utilizando como fundamento a aquisição de múltiplas projeções, preferencialmente que a aquisição destas projeções ocorra com uma variação circular uniforme em torno do objeto analisado (\hyperref[fig:tomografia_example]{Figura \ref{fig:tomografia_example}}). O termo nasceu principalmente da vontade humana de utilizar o método para visualizar o corpo humano internamente em prol da medicina.
 
 \begin{figure}[!h]
     \centering
@@ -211,7 +215,7 @@ O físico e matemático Allan M. Cormack desenvolveu o embasamento matemático n
 
 % Ainda preciso melhorar essa parte, buscar melhor contexto histórico e embasar melhor os fatos
 
-Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnológico, especialmente o desenvolvimento de computadores capazes de realizar cálculos complexos, possibilitou a integração entre métodos radiológicos e processamento computacional. 0 engenheiro Godfrey N. Hounsfield identificou que o processo perdurava limitado na utilização de computadores na obtenção de imagens e em 1968 patenteou o dispositivo conhecido atualmente como tomógrafo computadorizado. Equipamento que combina a emissão de raios X com movimentos circulares e utiliza computadores para processar algoritmos matemáticos e gerar imagens em “fatias” do corpo humano. Atualmente, a tomografia computadorizada teve evoluções significativas comparadas aos da época, mas o princípio é o mesmo.
+Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnológico, especialmente o desenvolvimento de computadores capazes de realizar cálculos complexos, possibilitou a integração entre métodos radiológicos e processamento computacional. O engenheiro Godfrey N. Hounsfield identificou que o processo perdurava limitado na utilização de computadores na obtenção de imagens e em 1968 patenteou o dispositivo conhecido atualmente como tomógrafo computadorizado. Equipamento que combina a emissão de raios X com movimentos circulares e utiliza computadores para processar algoritmos matemáticos e gerar imagens em “fatias” do corpo humano. Atualmente, a tomografia computadorizada teve evoluções significativas comparadas aos da época, mas o princípio é o mesmo.
 
 \subsection{Tomografia computadorizada óptica}
 
@@ -224,9 +228,31 @@ A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compa
 \begin{figure}[!htb]
     \centering
     \caption{Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
-    \includegraphics[width=0.7\linewidth]{figuras/referencial/feixes_paralelos_distribuidos.png}
+    \begin{tikzpicture}[font=\small,
+        raio/.style={-{Stealth[length=3pt]}, red!80!black, line width=0.4pt},
+        objeto/.style={draw=black!70, fill=black!15, line width=0.6pt}]
+        % (a) feixes paralelos
+        \begin{scope}
+            \draw[objeto] plot[smooth cycle] coordinates {(1.4,-0.5) (1.3,0.4) (1.8,0.8) (2.3,0.4) (2.2,-0.3) (1.8,-0.7)};
+            \foreach \y in {-1.4,-1.05,...,1.45} \draw[raio] (0,\y) -- (3.6,\y);
+            \draw[line width=1.5pt] (3.7,-1.6) -- (3.7,1.6);
+            \node[above] at (3.7,1.6) {Detector};
+            \node[red!80!black, left] at (0,0) {Emissores};
+            \node at (1.85,-2.3) {(a)};
+        \end{scope}
+        % (b) emissor único e detectores distribuídos
+        \begin{scope}[xshift=6.2cm]
+            \draw[objeto] plot[smooth cycle] coordinates {(1.6,-0.5) (1.5,0.4) (2.0,0.8) (2.5,0.4) (2.4,-0.3) (2.0,-0.7)};
+            \foreach \a in {157,161,...,203} \draw[raio] (4,0) -- ++(\a:3.9);
+            \draw[line width=1.5pt] (4,0) ++(155:4) arc (155:205:4);
+            \path (4,0) ++(155:4) node[above] {Detector};
+            \fill[red!80!black] (4,0) circle (2pt);
+            \node[red!80!black, right] at (4,0) {Emissor};
+            \node at (2,-2.3) {(b)};
+        \end{scope}
+    \end{tikzpicture}
     \label{fig:feixes_distribuidos}
-    \fonte{\pendente{confirmar fonte: autoria própria ou referência}}
+    \fonte{\revisar{Autoria própria, baseado em \citeonline{kak_2001_principles}}}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
 \end{figure}
 
@@ -267,9 +293,9 @@ A transformada de Radon é a técnica matemática desenvolvida para gerar as pro
 
 \subsubsection{Projeções e sinograma}
 
-A projeção é o conjunto de valores obtidos no receptor após os raios-X atravessarem os objetos de estudo, ao final obtêm-se um vetor de dados brutos, onde quanto mais densa é a passagem do raio até o receptor, maior é o valor bruto daquele parâmetro. Isso é mais facilmente visível na \hyperref[fig:projecao_exemplo]{Figura \ref{fig:projecao_exemplo}}. Percebe-se que os raios que atravessam o quadrado de cor cinza (menor densidade) resultam em uma projeção com valores inferiores em relação ao circulo branco (maior densidade). 
+A projeção é o conjunto de valores obtidos no receptor após os raios-X atravessarem os objetos de estudo, ao final obtêm-se um vetor de dados brutos, onde quanto mais densa é a passagem do raio até o receptor, maior é o valor bruto daquele parâmetro. Isso é mais facilmente visível na \hyperref[fig:projecao_exemplo]{Figura \ref{fig:projecao_exemplo}}. Percebe-se que os raios que atravessam o quadrado de cor cinza (menor densidade) resultam em uma projeção com valores inferiores em relação ao circulo branco (maior densidade). \revisar{No tomógrafo óptico ocorre o inverso: quanto mais o objeto bloqueia a passagem da luz, menor é a leitura no receptor. Por isso, a projeção óptica é normalmente expressa pela sombra, isto é, pela parcela da luz que deixou de chegar ao receptor, o que a torna comparável à projeção de raios-X.}
 
-O software utilizado para realizar está projeção provêm da função da transformada de radon disponibilizada pela Math Works.
+O software utilizado para realizar esta projeção provém da função da transformada de Radon disponibilizada pela MathWorks.
 
 \begin{figure}[!htb]
     \centering
@@ -374,6 +400,56 @@ O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois de
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Reconstrução de objeto com retroprojeção filtrada por software MATLAB}
 \end{figure}
 
+\begin{revisao}
+A retroprojeção filtrada foi o método previsto na proposta deste trabalho. Ela, porém, parte de projeções completas e igualmente espaçadas, como as obtidas com feixes paralelos. Em um anel com poucos emissores e receptores fixos, os raios formam leques e o número total de raios é pequeno, o que favorece métodos que tratam cada raio individualmente. Esses métodos também tornam visível cada etapa do cálculo, o que se alinha ao objetivo educativo do projeto. As subseções a seguir apresentam os conceitos utilizados.
+
+\subsubsection{Geometria em leque e formulação algébrica}
+
+Na geometria em leque, um único emissor ilumina ao mesmo tempo vários receptores, como na \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} (b). Cada raio passa a ser definido pelo par emissor e receptor, e não mais por uma posição $s$ e um ângulo $\theta$ igualmente espaçados. Os raios em leque podem ser reorganizados em projeções paralelas, mas, com poucas posições de emissores, as projeções resultantes ficam incompletas \cite{kak_2001_principles}.
+
+Uma alternativa é dividir a seção transversal em uma grade de \textit{pixels} e considerar que cada raio $i$ atravessa o \textit{pixel} $j$ com um comprimento $a_{ij}$. O valor medido no raio passa a ser a soma das contribuições de cada \textit{pixel} atravessado, conforme a \hyperref[eq:sistema_algebrico]{Equação \ref{eq:sistema_algebrico}}, onde $x_j$ é o valor do \textit{pixel} $j$ e $p_i$ é a projeção do raio $i$. Os comprimentos $a_{ij}$ formam a matriz do sistema $A$, que guarda toda a geometria do anel, e o conjunto de raios forma o sistema $p = Ax$ \cite{kak_2001_principles}. Nessa forma, a retroprojeção da \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}} corresponde a $A^T p$.
+
+\begin{equation}
+    p_i = \sum_{j} a_{ij} \, x_j
+    \label{eq:sistema_algebrico}
+\end{equation}
+
+\subsubsection{Retroprojeção linear}
+
+A retroprojeção linear (\textit{Linear Back Projection}, LBP) é o método mais simples sobre essa formulação e é bastante utilizado em tomografia de processos industriais. O valor de cada raio é distribuído pelos \textit{pixels} que ele atravessa, proporcionalmente ao comprimento $a_{ij}$, e o resultado de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). O cálculo é rápido e mostra de forma direta onde as sombras se cruzam, porém a imagem resultante é borrada, pelo mesmo motivo já discutido para a retroprojeção sem filtro.
+
+\begin{equation}
+    x_j = \frac{\sum_{i} a_{ij} \, p_i}{\sum_{i} a_{ij}}
+    \label{eq:lbp}
+\end{equation}
+
+\subsubsection{Técnica algébrica de reconstrução simultânea}
+
+O método algébrico procura os valores dos \textit{pixels} que satisfazem o sistema $p = Ax$. Como o sistema costuma ter mais incógnitas que equações e contém ruído, a solução é obtida de forma iterativa. Na técnica algébrica de reconstrução (\textit{Algebraic Reconstruction Technique}, ART), a imagem é corrigida raio a raio. Na técnica simultânea (\textit{Simultaneous Algebraic Reconstruction Technique}, SART), proposta por \citeonline{andersen_1984_sart}, as correções de todos os raios são calculadas e aplicadas de uma só vez, o que reduz o ruído da reconstrução. A \hyperref[eq:sart]{Equação \ref{eq:sart}} apresenta uma iteração do método, onde $k$ é o número da iteração e $\lambda$ é um fator de relaxação que controla o tamanho de cada correção.
+
+\begin{equation}
+    x_j^{(k+1)} = x_j^{(k)} + \frac{\lambda}{\sum_{i} a_{ij}} \sum_{i} a_{ij} \, \frac{p_i - \sum_{n} a_{in} \, x_n^{(k)}}{\sum_{n} a_{in}}
+    \label{eq:sart}
+\end{equation}
+
+Para que a soma da \hyperref[eq:sistema_algebrico]{Equação \ref{eq:sistema_algebrico}} tenha sentido físico, a projeção deve crescer de forma linear com o material atravessado. Pela lei de Beer-Lambert (\hyperref[eq:beer_lambert_xy]{Equação \ref{eq:beer_lambert_xy}}), isso ocorre com o logaritmo da fração de luz transmitida, $p_i = -\ln(I/I_0)$, e não com a fração em si. Nesse caso, os valores $x_j$ representam o coeficiente de atenuação $\mu$ de cada \textit{pixel}.
+
+\subsubsection{Reconstrução por silhueta}
+
+Quando o objeto é opaco, cada raio é praticamente bloqueado ou livre. Um raio que chega livre ao receptor indica que nenhum ponto do seu caminho pertence ao objeto. Ao apagar todos os \textit{pixels} atravessados por raios livres, o que resta é uma região que certamente contém o objeto, conhecida como casco visual (\textit{visual hull}) \cite{laurentini_1994_visual}. O casco visual é sempre maior ou igual ao objeto real, e uma concavidade só pode ser recuperada se algum raio conseguir passar por ela. Concavidades que nenhum raio alcança ficam preenchidas na reconstrução.
+
+\subsubsection{Seleção de modelos pelo critério BIC}
+
+Para estimar a forma do objeto, diferentes modelos geométricos podem ser ajustados às medidas, como um círculo ou um retângulo. Um modelo com mais parâmetros sempre se ajusta igual ou melhor aos dados, mesmo quando a melhora vem apenas do ruído. O critério de informação bayesiano (\textit{Bayesian Information Criterion}, BIC), proposto por \citeonline{schwarz_1978_estimating}, compensa esse efeito ao penalizar o número de parâmetros. Para erros com distribuição normal, ele pode ser calculado pela \hyperref[eq:bic]{Equação \ref{eq:bic}}, onde $n$ é o número de medidas, $k$ é o número de parâmetros do modelo e $RSS$ é a soma dos quadrados dos resíduos.
+
+\begin{equation}
+    BIC = n \ln\left(\frac{RSS}{n}\right) + k \ln n
+    \label{eq:bic}
+\end{equation}
+
+O modelo escolhido é o de menor BIC. Segundo \citeonline{kass_1995_bayes}, uma diferença de BIC acima de 10 entre dois modelos é considerada evidência muito forte a favor do modelo de menor valor.
+\end{revisao}
+
 
 
 \section{Trabalhos Relacionados}
@@ -381,3 +457,9 @@ O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois de
 O projeto “\textit{Tomography in School}” (\textit{Science on Stage Europe}) \cite{michalisorfanakis_2024_tomography} desenvolveu um tomógrafo óptico simples utilizando LEGO e Arduino para fins educacionais. O conceito de empregar luz visível para demonstrar os princípios da tomografia coincide com o objetivo deste trabalho. Entretanto, o sistema europeu utiliza a rotação manual da própria amostra como forma de variação angular, enquanto o protótipo aqui proposto realiza a variação na incidência da luz, por meio de múltiplos emissores distribuídos ao redor do objeto. Além disso, o projeto escolar não busca replicar a arquitetura mecânica de um tomógrafo computadorizado (CT), enquanto este trabalho adota uma estrutura impressa em 3D que se assemelha visualmente a um tomógrafo real, reforçando seu caráter didático.
 
 A tese de Vendruscolo \cite{vendruscolo2016} apresenta o desenvolvimento de um tomógrafo óptico operando na faixa do infravermelho próximo (NIR) para a análise de escoamentos multifásicos. Embora o foco seja industrial, o arranjo com múltiplos emissores e sensores ao redor da amostra é conceitualmente semelhante ao utilizado neste trabalho. No entanto, o sistema de Vendruscolo emprega equipamentos eletrônicos de maior desempenho, capazes de operar em altas frequências de amostragem, o que aumenta a complexidade e o custo da implementação. Um ponto de diferenciação importante é o método de emissão: enquanto o tomógrafo NIR utiliza fontes discretas controladas individualmente, o protótipo aqui apresentado faz uso de LEDs endereçáveis RGB, que permitem modulação de cor, intensidade e sequência de ativação de forma simplificada, mantendo o sistema de baixo custo e mais adequado ao contexto educacional.
+
+\begin{revisao}
+\citeonline{rahim_2004_optical} desenvolveram um sistema de tomografia óptica para a medição de processos industriais utilizando LEDs como fonte de luz e fotodiodos de silício como receptores, com o objetivo de mostrar que sensores ópticos de baixo custo são suficientes para monitorar materiais em escoamento. Em trabalho posterior, \citeonline{rahim_2008_fan} empregaram a projeção em leque com fibras ópticas, em que um emissor ilumina vários receptores de uma vez, o mesmo princípio adotado neste trabalho. Na tomografia de processos, a reconstrução costuma ser feita pela retroprojeção linear, que também é um dos métodos aqui implementados. A diferença está na finalidade: os trabalhos de Rahim priorizam a velocidade de aquisição para acompanhar processos industriais, enquanto este trabalho prioriza a visualização de cada etapa da reconstrução para o ensino.
+
+O projeto \textit{Kitchen-Based Light Tomography} \cite{larsson_2023_kitchen} propõe um kit de tomografia com luz visível, de baixo custo e código aberto, montado com uma câmera comum, lanternas de LED e uma tela de papel como detector, controlados por um Raspberry Pi. O objetivo é semelhante ao deste trabalho: permitir que estudantes e pesquisadores pratiquem os conceitos da tomografia antes de utilizarem equipamentos de raios-X, de custo muito mais elevado. Entretanto, assim como no projeto \textit{Tomography in School}, as projeções são obtidas pela rotação da amostra em uma base motorizada, enquanto o protótipo aqui proposto mantém a amostra parada e varia apenas o emissor aceso.
+\end{revisao}
