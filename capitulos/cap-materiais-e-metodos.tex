@@ -232,6 +232,23 @@ A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
 \end{figure}
 
+\begin{revisao}
+Com as tampas instaladas, a fiação e a eletrônica ficam ocultas, e apenas os LEDs e os fotodiodos permanecem visíveis na face interna do anel, como mostra a \hyperref[fig:prototipo_real]{Figura \ref{fig:prototipo_real}}.
+\end{revisao}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Protótipo montado com as tampas (a) vista frontal (b) vista traseira}
+    \begin{tabular}{cc}
+        \includegraphics[width=0.42\linewidth]{figuras/estrutura/tomografo_real_frente_montado.png} &
+        \includegraphics[width=0.42\linewidth]{figuras/estrutura/tomografo_real_montado_2.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:prototipo_real}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Protótipo montado com as tampas (a) vista frontal (b) vista traseira}
+\end{figure}
+
 \subsection{Eletrônica}\label{subsec:eletronica}
 
 O fotodiodo BPW34 fornece uma corrente elétrica muito baixa, na ordem de nanoamperes a microamperes. Para que o sinal seja lido pelo microcontrolador, essa corrente precisa ser convertida em uma tensão dentro da faixa de entrada do conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo, conforme a \hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}.
