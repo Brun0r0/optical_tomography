@@ -23,7 +23,8 @@ from nucleo.calibracao import (Referencia, comparar_referencias, construir_masca
                                incerteza, transmissao, verificar_leds)
 from nucleo.dados import Ambiente  # noqa: E402
 from nucleo.dados import Varredura  # noqa: E402
-from nucleo.formas import Circulo, Retangulo, Triangulo, ajustar, descritores, transmissao_formas  # noqa: E402
+from nucleo.formas import (Circulo, Retangulo, Triangulo, ajustar, descrever, descritores,  # noqa: E402
+                           transmissao_formas)
 from nucleo.serial_io import decodificar, soma_verificacao  # noqa: E402
 from nucleo.simulador import Simulador  # noqa: E402
 
@@ -189,6 +190,66 @@ class TestFormas(unittest.TestCase):
             ("circulo", Circulo(6, -4, 12)), ("quadrado", Retangulo(-4, 5, 20, 20, 0.3)),
             ("retangulo", Retangulo(2, 0, 28, 12, 1.0)), ("triangulo", Triangulo(0, -3, 26, 0.4))],
             ANEL.grade(32).pixel_mm)  # dentro de um pixel
+
+
+class TestDescrever(unittest.TestCase):
+    """A frase unica do resultado."""
+
+    def frase(self, forma):
+        return descrever(ajustar(ANEL, transmissao_formas(ANEL, [forma]))[0])
+
+    def test_centro_e_lado(self):
+        self.assertEqual(self.frase(Circulo(0, 0, 10.5)), "Objeto redondo de ~21 mm, no centro.")
+        self.assertEqual(self.frase(Retangulo(-15, 0, 28, 12)),
+                         "Objeto retangular de ~28 × 12 mm, a 15 mm do centro, para a esquerda.")
+        self.assertIn("para cima e à direita", self.frase(Circulo(10, 10, 8)))
+
+    def test_nenhum_e_varios(self):
+        aj = ajustar(ANEL, transmissao_formas(ANEL, [Circulo(0, 0, 8)]))[0]
+        self.assertEqual(descrever(aj, 0), "Nenhum objeto detectado.")
+        self.assertTrue(descrever(aj, 2).startswith("2 objetos detectados"))
+
+
+class TestSinograma(unittest.TestCase):
+    def test_centro_e_senoide(self):
+        s = rc.sinograma(ANEL, transmissao_formas(ANEL, [Circulo(0, 0, 6)]))
+        self.assertTrue(np.all(np.diff(s.ang_leque) > 0))                 # colunas em ordem de angulo
+        pico = np.argmax(np.nan_to_num(s.sombra), axis=1)
+        self.assertTrue(np.all(np.abs(s.ang_leque[pico]) < 10))          # no centro: faixa no meio do leque
+        s = rc.sinograma(ANEL, transmissao_formas(ANEL, [Circulo(15, 0, 5)]))
+        pico = s.ang_leque[np.argmax(np.nan_to_num(s.sombra), axis=1)]
+        self.assertGreater(pico.max() - pico.min(), 30)                   # fora do centro: oscila
+        self.assertGreater(pico.max(), 0)
+        self.assertLess(pico.min(), 0)
+        # cada celula aponta para o fotodiodo certo
+        T = np.arange(256.0).reshape(16, 16) / 256
+        s = rc.sinograma(ANEL, T)
+        np.testing.assert_allclose(s.sombra, 1 - T[np.arange(16)[:, None], s.fotodiodo])
+
+    def test_contar_objetos_ignora_lascas(self):
+        b = np.zeros((20, 20), bool)
+        b[2:10, 2:10] = True
+        b[15, 15:17] = True                                 # lasca de 2 pixels
+        self.assertEqual(rc.contar_objetos(b), 1)
+        b[12:18, 12:18] = True
+        self.assertEqual(rc.contar_objetos(b), 2)
+        self.assertEqual(rc.contar_objetos(np.zeros((5, 5), bool)), 0)
+
+
+class TestCores(unittest.TestCase):
+    def test_filtro_vermelho(self):
+        sim = Simulador(ANEL, semente=3)
+        filtro = Circulo(0, 0, 10)
+        filtro.transmissao_rgb = (0.85, 0.10, 0.05)
+        T = {}
+        for nome, cor in (("vermelho", (255, 0, 0)), ("verde", (0, 255, 0)), ("azul", (0, 0, 255)),
+                          ("amarelo", (255, 255, 0))):
+            T[nome] = sim.sinal([filtro], cor)[0, 7] / sim.sinal([], cor)[0, 7]   # raio pelo centro
+        self.assertAlmostEqual(T["vermelho"], 0.85, places=2)
+        self.assertAlmostEqual(T["azul"], 0.05, places=2)
+        self.assertTrue(T["verde"] < T["amarelo"] < T["vermelho"])
+        # sem filtro, todas as cores sao bloqueadas igual e o branco soma o ganho todo
+        np.testing.assert_allclose(sim.sinal([], (255, 255, 255)), sim.ganho)
 
 
 class TestReconstrucao(unittest.TestCase):

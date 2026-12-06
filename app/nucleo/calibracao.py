@@ -177,9 +177,9 @@ def comparar_referencias(nova: Referencia, antiga: Referencia, mascara: Mascara,
     mudaram = int(np.nansum(rel > limite_rel))
     aviso = None
     if mediana > limite_rel or mudaram > 0.2 * mascara.valido.sum():
-        aviso = (f"A referencia mudou bastante em relacao a anterior (variacao mediana "
+        aviso = (f"A calibração mudou bastante em relação à anterior (variação mediana "
                  f"{100 * mediana:.0f}%, {mudaram} raios acima de {100 * limite_rel:.0f}%). "
-                 f"Verifique se o anel esta vazio e sem luz externa.")
+                 f"Verifique se o anel está vazio e sem luz externa.")
     return {"variacao_mediana": mediana, "raios_mudaram": mudaram, "aviso": aviso}
 
 
@@ -233,5 +233,5 @@ def verificar_leds(medida: Varredura, ref: Referencia | None = None, mascara: Ma
         j = int(np.argmax(delta))
         if delta[j] > luz_mv:
             avisos.append(f"Com todos os LEDs apagados, o fotodíodo {j + 1} leu {delta[j]:.0f} mV a mais que na "
-                          f"referência: algum LED pode estar travado aceso, ou entrou luz externa.")
+                          f"calibração: algum LED pode estar travado aceso, ou entrou luz externa.")
     return avisos

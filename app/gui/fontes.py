@@ -17,7 +17,7 @@ from nucleo.anel import N, Anel
 from nucleo.calibracao import Referencia
 from nucleo.dados import Varredura
 from nucleo.serial_io import Placa
-from nucleo.simulador import Simulador
+from nucleo.simulador import BRANCO, Simulador
 
 SATURACAO_MV = 1900.0   # saida do LM324 alimentado com ~3,3 V
 BRILHO_REFERENCIA = 60  # brilho em que a referencia real foi medida
@@ -72,9 +72,9 @@ class FonteSimulador:
 
     def medir(self, avisar, n: int, parametros: dict, com_objeto: bool = True) -> Varredura:
         self._parar = False
-        # brilho muda o sinal mas nao o ruido; acima de ~1,9 V o amplificador satura
+        # brilho e cor mudam o sinal mas nao o ruido; acima de ~1,9 V o amplificador satura
         self.sim.ganho = self.ganho_base * parametros.get("brilho", BRILHO_REFERENCIA) / BRILHO_REFERENCIA
-        v = self.sim.varredura(self.formas if com_objeto else [], n=n)
+        v = self.sim.varredura(self.formas if com_objeto else [], n=n, cor=parametros.get("cor", BRANCO))
         v.aceso = np.minimum(v.aceso, SATURACAO_MV)
         usados = leds_da_lista(parametros.get("leds", "1-16"))
         fora = np.setdiff1d(np.arange(N), usados)

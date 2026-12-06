@@ -23,6 +23,10 @@ from .anel import Anel
 class Forma:
     nome = "forma"
     opacidade = 1.0
+    # Fracao da luz vermelha, verde e azul que atravessa o material (ex.: celofane
+    # vermelho ~ (0,85; 0,10; 0,05)). None = mesma opacidade para todas as cores.
+    # Usado so pelo simulador, na comparacao de cores.
+    transmissao_rgb: tuple[float, float, float] | None = None
 
     def extremos(self, P: np.ndarray, n: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Menor e maior distancia com sinal (ao longo de n) dos pontos da forma a reta por P."""
@@ -189,24 +193,60 @@ SUAVIDADE_GROSSA = 2.0   # mm, primeira etapa do ajuste
 PERDA_ESCALA = 2.0
 
 
-def _classe_rotulo(modelo: str, p: dict) -> tuple[str, str]:
+ADJETIVO = {"circulo": "redondo", "quadrado": "quadrado", "retangulo": "retangular",
+            "elipse": "oval", "triangulo": "triangular"}
+
+
+def _classe_tamanho(modelo: str, p: dict) -> tuple[str, str]:
+    """Forma reconhecida e tamanho em texto ('21 mm', '28 × 12 mm')."""
     if modelo == "circulo":
-        return modelo, f"Redondo, diâmetro ~{2 * p['r']:.0f} mm"
-    if modelo == "quadrado":
-        return modelo, f"Quadrado, lado ~{p['lado']:.0f} mm"
+        return modelo, f"{2 * p['r']:.0f} mm"
+    if modelo in ("quadrado", "triangulo"):
+        return modelo, f"{p['lado']:.0f} mm de lado"
     if modelo == "retangulo":
         a, b = sorted((p["larg"], p["alt"]), reverse=True)
         if a / b < PROPORCAO_IGUAL:
-            return "quadrado", f"Quadrado, lado ~{(a + b) / 2:.0f} mm"
-        return modelo, f"Retangular, ~{a:.0f} × {b:.0f} mm"
+            return "quadrado", f"{(a + b) / 2:.0f} mm de lado"
+        return modelo, f"{a:.0f} × {b:.0f} mm"
     if modelo == "elipse":
         a, b = sorted((p["a"], p["b"]), reverse=True)
         if a / b < PROPORCAO_IGUAL:
-            return "circulo", f"Redondo, diâmetro ~{a + b:.0f} mm"
-        return modelo, f"Oval, ~{2 * a:.0f} × {2 * b:.0f} mm"
-    if modelo == "triangulo":
-        return modelo, f"Triangular, lado ~{p['lado']:.0f} mm"
-    return modelo, modelo
+            return "circulo", f"{a + b:.0f} mm"
+        return modelo, f"{2 * a:.0f} × {2 * b:.0f} mm"
+    return modelo, ""
+
+
+def _classe_rotulo(modelo: str, p: dict) -> tuple[str, str]:
+    classe, tamanho = _classe_tamanho(modelo, p)
+    return classe, f"{ADJETIVO.get(classe, classe).capitalize()}, ~{tamanho}"
+
+
+DIRECOES = ["para a direita", "para cima e à direita", "para cima", "para cima e à esquerda",
+            "para a esquerda", "para baixo e à esquerda", "para baixo", "para baixo e à direita"]
+
+
+def descrever(ajuste: "Ajuste | None", componentes: int = 1, centro_mm: float = 5.0) -> str:
+    """O resultado da tomografia numa frase: forma, tamanho e posição.
+
+    componentes: objetos separados na silhueta (0 = nenhum raio bloqueado).
+    Até centro_mm do centro do anel conta como 'no centro'.
+    """
+    if componentes == 0 or ajuste is None:
+        return "Nenhum objeto detectado."
+    if componentes > 1:
+        return f"{componentes} objetos detectados (a estimativa de forma supõe um só)."
+    p = ajuste.parametros
+    _, tamanho = _classe_tamanho(ajuste.modelo, p)
+    adjetivo = ADJETIVO.get(ajuste.classe, ajuste.classe)
+    if p.get("opacidade", 1.0) < 0.6:
+        adjetivo += " e translúcido"
+    d = float(np.hypot(p["cx"], p["cy"]))
+    if d < centro_mm:
+        onde = "no centro"
+    else:
+        setor = int(np.round(np.degrees(np.arctan2(p["cy"], p["cx"])) / 45)) % 8
+        onde = f"a {d:.0f} mm do centro, {DIRECOES[setor]}"
+    return f"Objeto {adjetivo} de ~{tamanho}, {onde}."
 
 
 def _busca_circulo(anel: Anel, T: np.ndarray, validos: np.ndarray, suavidade: float):

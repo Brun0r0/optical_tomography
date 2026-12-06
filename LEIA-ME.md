@@ -9,9 +9,9 @@ Esta pasta guarda tudo o que é código e dado experimental. O texto do TCC (LaT
 | `firmware\tools\` | `serial_cmd.py` (envia comandos pela serial sem resetar a placa) e `monitor.py` (monitor de estabilidade). |
 | `firmware\Images\` | Fotos mapeadas da placa e da sequência LED/fotodíodo. |
 | `firmware\logs\` | Registros do monitor de estabilidade. |
-| `app\nucleo\` | Núcleo em Python (só numpy/scipy, sem interface): `serial_io.py` (protocolo com a placa), `dados.py` (varreduras e JSON), `anel.py` (geometria, raios e matriz do sistema), `calibracao.py` (referência com o anel vazio, máscara de raios e transmissão), `simulador.py` (varreduras sintéticas com os defeitos reais da placa), `reconstrucao.py` (LBP, SART e escultura por raios livres) e `formas.py` (ajuste de formas e descritores da silhueta). |
+| `app\nucleo\` | Núcleo em Python (só numpy/scipy, sem interface): `serial_io.py` (protocolo com a placa), `dados.py` (varreduras e JSON), `anel.py` (geometria, raios e matriz do sistema), `calibracao.py` (calibração com o anel vazio, máscara de raios e transmissão), `simulador.py` (varreduras sintéticas com os defeitos reais da placa, cores e filtros coloridos), `reconstrucao.py` (sinograma, LBP, SART e escultura por raios livres) e `formas.py` (ajuste de formas, frase do resultado e descritores da silhueta). |
 | `app\testes\` | Testes automáticos do núcleo (não precisam da placa). |
-| `app\tomografo.py` e `app\gui\` | Programa com interface (PySide6 + pyqtgraph): fontes Simulador, Placa e Arquivo; anel clicável; LBP, SART e escultura; forma ajustada; máscara e calibração. |
+| `app\tomografo.py` e `app\gui\` | Programa com interface (PySide6 + pyqtgraph): fontes Simulador, Placa e Arquivo; anel clicável; sinograma ao vivo; LBP (com retroprojeção LED a LED), SART e escultura; forma ajustada e resultado em uma frase; comparação de cores; máscara e calibração. |
 | `app\coletar.py` | Coleta pela linha de comando: ambiente + varreduras, gravadas em `dados\sessoes\`. |
 | `app\` (demais) | Rascunho antigo da interface (`interface.py`, `logica.py`, `main.py`), a ser substituído. |
 | `dados\diagnostico_2026-12-05\` | Resultados dos testes de diagnóstico dos canais (mapas, rampas, testes antes e depois das soldas). |
@@ -51,7 +51,7 @@ Na validação de 06/12/2026, a combinação padrão (brilho 60, janela 20 ms, e
 .venv\Scripts\python.exe app\tomografo.py --fonte Placa
 ```
 
-Roteiro: meça a referência com o anel vazio (8 varreduras por padrão), coloque o objeto e clique em "Medir objeto". No anel, clicar num LED mostra só os raios dele (na placa, acende o LED); clicar num fotodíodo o exclui da reconstrução. Medidas da placa são gravadas em `dados\sessoes\`; "Abrir medidas…" revê sessões antigas (as de objeto "vazio" viram referência).
+Roteiro: clique em "Calibrar (anel vazio)" (8 varreduras por padrão), coloque o objeto e clique em "Iniciar tomografia". O resultado aparece numa frase (forma, tamanho e posição); os detalhes ficam na aba Registro. O sinograma da aba Coleta se preenche enquanto os LEDs acendem, e "Retroprojeção LED a LED" mostra a imagem se formando a partir dele. Cada cor de LED tem sua calibração: ao trocar a cor, calibre de novo. A aba Cores repete calibração e tomografia em várias cores (prontas ou escolhidas no seletor) e compara o sinal e a luz que atravessa o objeto. No anel, clicar num LED mostra só os raios dele (na placa, acende o LED); clicar num fotodíodo o exclui da reconstrução. Medidas da placa são gravadas em `dados\sessoes\`; "Abrir medidas…" revê sessões antigas (as de anel "vazio" viram calibração).
 
 ## Testes do núcleo
 
@@ -59,7 +59,7 @@ Roteiro: meça a referência com o anel vazio (8 varreduras por padrão), coloqu
 .venv\Scripts\python.exe -m unittest discover -s app\testes -v
 ```
 
-Os testes usam a referência real de `dados\validacao_firmware` no simulador, para que os canais com defeito da placa entrem na conta.
+Os testes usam a calibração real de `dados\validacao_firmware` no simulador, para que os canais com defeito da placa entrem na conta.
 
 ## Enviar comandos à placa (firmware de diagnóstico)
 

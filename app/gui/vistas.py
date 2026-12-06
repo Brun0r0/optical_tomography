@@ -14,6 +14,80 @@ COR_FD_SEM_RAIOS = (175, 175, 175)
 COR_CONTORNO = (190, 0, 190)
 
 
+CORES_PRONTAS = {"Branco": (255, 255, 255), "Vermelho": (255, 0, 0), "Verde": (0, 255, 0),
+                 "Azul": (0, 0, 255), "Amarelo": (255, 255, 0), "Ciano": (0, 255, 255),
+                 "Magenta": (255, 0, 255), "Laranja": (255, 120, 0)}
+
+
+def nome_cor(cor) -> str:
+    """'Vermelho' para as cores prontas; 'RGB 255,120,40' para as demais."""
+    cor = tuple(int(round(c)) for c in cor)
+    for nome, c in CORES_PRONTAS.items():
+        if c == cor:
+            return nome
+    return "RGB " + ",".join(map(str, cor))
+
+
+def cor_na_tela(cor) -> QtGui.QColor:
+    """Cor para desenhar a serie: o branco (invisivel no fundo branco) vira cinza."""
+    r, g, b = (int(round(c)) for c in cor)
+    return QtGui.QColor(150, 150, 150) if min(r, g, b) > 200 else QtGui.QColor(r, g, b)
+
+
+class SeletorCor(QtWidgets.QWidget):
+    """Cores prontas + botao com amostra que abre o seletor completo do Qt.
+
+    O WS2812B tem so emissores vermelho, verde e azul: qualquer outra cor e
+    uma mistura deles, com cada canal de 0 a 255.
+    """
+
+    mudou = QtCore.Signal(tuple)
+
+    def __init__(self, cor=(255, 255, 255), parent=None):
+        super().__init__(parent)
+        lay = QtWidgets.QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.combo = QtWidgets.QComboBox()
+        for nome, c in CORES_PRONTAS.items():
+            self.combo.addItem(self._icone(c), nome, c)
+        self.combo.activated.connect(lambda k: self.definir(self.combo.itemData(k)))
+        self.botao = QtWidgets.QPushButton("Outra…", clicked=self._escolher)
+        self.botao.setToolTip("Escolher qualquer cor (mistura de vermelho, verde e azul)")
+        lay.addWidget(self.combo, 1)
+        lay.addWidget(self.botao)
+        self._cor = None
+        self.definir(cor)
+
+    @staticmethod
+    def _icone(cor) -> QtGui.QIcon:
+        px = QtGui.QPixmap(14, 14)
+        px.fill(QtGui.QColor(*cor))
+        p = QtGui.QPainter(px)
+        p.setPen(QtGui.QColor(110, 110, 110))   # borda: o branco aparece no fundo branco
+        p.drawRect(0, 0, 13, 13)
+        p.end()
+        return QtGui.QIcon(px)
+
+    def cor(self) -> tuple:
+        return self._cor
+
+    def definir(self, cor):
+        cor = tuple(int(round(c)) for c in cor)
+        k = self.combo.findData(cor)
+        if k < 0:
+            self.combo.addItem(self._icone(cor), nome_cor(cor), cor)
+            k = self.combo.count() - 1
+        self.combo.setCurrentIndex(k)
+        if cor != self._cor:
+            self._cor = cor
+            self.mudou.emit(cor)
+
+    def _escolher(self):
+        c = QtWidgets.QColorDialog.getColor(QtGui.QColor(*self._cor), self, "Cor dos LEDs")
+        if c.isValid():
+            self.definir((c.red(), c.green(), c.blue()))
+
+
 def mapa_cores(nome: str = "magma") -> pg.ColorMap:
     try:
         return pg.colormap.get(nome)
@@ -189,24 +263,40 @@ class VistaImagem(pg.PlotWidget):
 
 
 class VistaMatriz(pg.PlotWidget):
-    """Matriz 16 x 16: linhas = LED 1..16 (de cima para baixo), colunas = fotodiodo."""
+    """Matriz 16 x 16: linhas = LED 1..16 (de cima para baixo), colunas = fotodiodo.
 
-    def __init__(self, titulo: str, mapa: str = "viridis", parent=None):
+    Para o sinograma, as colunas recebem outro nome e outras marcas
+    (rotulo_x, marcas_x = [(coluna 1..16, texto), ...]).
+    """
+
+    def __init__(self, titulo: str, mapa: str = "viridis", rotulo_x: str = "fotodíodo",
+                 marcas_x=None, parent=None):
         super().__init__(parent)
         self.mapa = mapa_cores(mapa)
         pi = self.getPlotItem()
         pi.setTitle(titulo, size="9pt")
         pi.setLabel("left", "LED")
-        pi.setLabel("bottom", "fotodíodo")
-        marcas = [[(k, str(k)) for k in (1, 4, 8, 12, 16)]]
-        pi.getAxis("left").setTicks(marcas)
-        pi.getAxis("bottom").setTicks(marcas)
+        pi.setLabel("bottom", rotulo_x)
+        marcas = [(k, str(k)) for k in (1, 4, 8, 12, 16)]
+        pi.getAxis("left").setTicks([marcas])
+        pi.getAxis("bottom").setTicks([marcas_x or marcas])
         self.invertY(True)
         _sem_interacao(self)
         self.imagem = pg.ImageItem()
         self.addItem(self.imagem)
         self.imagem.setRect(QtCore.QRectF(0.5, 0.5, N, N))
+        self.destaque = pg.PlotCurveItem(pen=pg.mkPen(COR_LED_ACESO, width=3))
+        self.destaque.setZValue(5)
+        self.addItem(self.destaque)
         self.setRange(xRange=(0.5, N + 0.5), yRange=(0.5, N + 0.5), padding=0.02)
+
+    def destacar_linha(self, i: int | None):
+        """Moldura na linha i (0..15); None tira."""
+        if i is None:
+            self.destaque.setData([], [])
+            return
+        y0, y1 = i + 0.5, i + 1.5
+        self.destaque.setData([0.5, N + 0.5, N + 0.5, 0.5, 0.5], [y0, y0, y1, y1, y0])
 
     def mostrar(self, valores: np.ndarray | None, vmin: float, vmax: float):
         if valores is None:

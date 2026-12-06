@@ -18,7 +18,7 @@ from typing import Callable
 import numpy as np
 from scipy import ndimage
 
-from .anel import Grade
+from .anel import Anel, Grade
 
 
 def _selecao(grade: Grade, T: np.ndarray, validos: np.ndarray | None):
@@ -112,6 +112,48 @@ def escultura(grade: Grade, T: np.ndarray, validos: np.ndarray | None = None, t_
     ocupado = ndimage.binary_fill_holes(ocupado)
     return Escultura(ocupado=ocupado, livres=grade.imagem(livres),
                      bloqueados=grade.imagem(bloq), desconhecido=grade.imagem(~algum & dentro))
+
+
+@dataclass
+class Sinograma:
+    sombra: np.ndarray       # (16, 16): linha = LED, coluna = posicao no leque; NaN fora da mascara
+    ang_led: np.ndarray      # (16,) angulo de cada LED no anel (graus)
+    ang_leque: np.ndarray    # (16,) angulo de cada coluna no leque (graus, 0 = raio pelo centro)
+    fotodiodo: np.ndarray    # (16, 16) indice 0..15 do fotodiodo de cada celula
+
+
+def sinograma(anel: Anel, T: np.ndarray) -> Sinograma:
+    """Organiza T em leque: cada LED e uma projecao, cada coluna um angulo do leque.
+
+    O fotodiodo j visto pelo LED i fica na coluna da posicao relativa
+    k = (j - i) mod 16, ordenada pelo angulo entre o raio e a linha LED -> centro.
+    Pela simetria do anel esse angulo so depende de k. Um objeto fora do
+    centro desenha uma senoide ao longo das linhas.
+    """
+    n = len(anel.pos_led)
+    rel = np.arange(n)
+    para_centro = -anel.pos_led[0]
+    para_fd = anel.pos_fd[rel] - anel.pos_led[0]
+    gama = np.degrees(np.arctan2(para_centro[0] * para_fd[:, 1] - para_centro[1] * para_fd[:, 0],
+                                 para_centro @ para_fd.T))
+    ordem = np.argsort(gama)
+    fd = (np.arange(n)[:, None] + ordem[None, :]) % n
+    T = np.asarray(T, float)
+    return Sinograma(sombra=sombra(T[np.arange(n)[:, None], fd]),
+                     ang_led=np.degrees(anel.ang_led), ang_leque=gama[ordem], fotodiodo=fd)
+
+
+def contar_objetos(binaria: np.ndarray, fracao: float = 0.25) -> int:
+    """Quantos objetos separados ha na silhueta.
+
+    Pedacos com menos de 'fracao' da area do maior nao contam: sao lascas da
+    escultura nas bordas de um objeto (raios ruidosos), nao outro objeto.
+    """
+    rot, n = ndimage.label(binaria)
+    if n == 0:
+        return 0
+    tam = ndimage.sum(binaria, rot, index=np.arange(1, n + 1))
+    return int(np.sum(tam >= fracao * tam.max()))
 
 
 def limiarizar(imagem: np.ndarray, fracao: float = 0.5) -> np.ndarray:

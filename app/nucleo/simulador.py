@@ -8,6 +8,7 @@ Sem referencia, usa um anel ideal (ganho geometrico, todos os canais bons).
 """
 from __future__ import annotations
 
+import copy
 from datetime import datetime
 
 import numpy as np
@@ -16,6 +17,19 @@ from .anel import N, Anel
 from .calibracao import Mascara, Referencia, construir_mascara
 from .dados import Varredura
 from .formas import transmissao_formas
+
+
+# Sensibilidade relativa do BPW34 a cada emissor do WS2812B (vermelho ~625 nm,
+# verde ~520 nm, azul ~465 nm), normalizada para o branco (255, 255, 255) somar 1.
+# Valores aproximados da curva de resposta espectral do fotodiodo (pico em ~850 nm,
+# por isso o vermelho rende mais); servem para o simulador, nao para calibrar.
+SENSIBILIDADE_RGB = (0.45, 0.30, 0.25)
+BRANCO = (255, 255, 255)
+
+
+def pesos_cor(cor) -> np.ndarray:
+    """Peso de cada canal (R, G, B) no sinal do fotodiodo para a cor do LED."""
+    return np.asarray(cor, float)[:3] / 255.0 * np.asarray(SENSIBILIDADE_RGB)
 
 
 def ganho_geometrico(anel: Anel, pico_mv: float = 600.0) -> np.ndarray:
@@ -55,14 +69,32 @@ class Simulador:
             T[:, copia] = T[:, origem]
         return T
 
-    def varredura(self, formas=(), n: int = 1, objeto: str = "") -> Varredura:
-        T = self.transmissao(formas)
+    def sinal(self, formas=(), cor=BRANCO) -> np.ndarray:
+        """Sinal ideal (16, 16) em mV: soma, canal a canal, de ganho x peso da cor x T.
+
+        O ganho e o do branco; uma forma com transmissao_rgb deixa passar cada
+        canal numa fracao diferente (filtro colorido).
+        """
+        total = np.zeros((N, N))
+        for c, peso in enumerate(pesos_cor(cor)):
+            if peso <= 0:
+                continue
+            no_canal = []
+            for f in formas:
+                if f.transmissao_rgb is not None:
+                    f = copy.copy(f)
+                    f.opacidade = 1.0 - f.transmissao_rgb[c]
+                no_canal.append(f)
+            total += peso * self.transmissao(no_canal)
+        return self.ganho * total
+
+    def varredura(self, formas=(), n: int = 1, objeto: str = "", cor=BRANCO) -> Varredura:
         forma = (n, N, N)
         escuro = np.broadcast_to(self.escuro, forma) + self.rng.normal(0, 1.0, forma)
-        aceso = escuro + self.ganho * T + self.rng.normal(0, 1.0, forma) * self.ruido
+        aceso = escuro + self.sinal(formas, cor) + self.rng.normal(0, 1.0, forma) * self.ruido
         t_ms = np.tile(np.arange(N, dtype=float) * 55.0, (n, 1))
         return Varredura(
-            parametros={"brilho": 0, "cor": "simulado", "janela": 0, "espera": 0,
+            parametros={"brilho": 0, "cor": [float(x) for x in cor], "janela": 0, "espera": 0,
                         "escuro": "VARREDURA", "leitura": "SIMULADOR", "leds": "1-16"},
             aceso=aceso, escuro=escuro, desvio_aceso=np.broadcast_to(self.ruido, forma).copy(),
             desvio_escuro=np.ones(forma), t_ms=t_ms, amostras=0, tempo_total_ms=int(n * N * 55),
