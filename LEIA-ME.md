@@ -9,7 +9,8 @@ Esta pasta guarda tudo o que é código e dado experimental. O texto do TCC (LaT
 | `firmware\tools\` | `serial_cmd.py` (envia comandos pela serial sem resetar a placa) e `monitor.py` (monitor de estabilidade). |
 | `firmware\Images\` | Fotos mapeadas da placa e da sequência LED/fotodíodo. |
 | `firmware\logs\` | Registros do monitor de estabilidade. |
-| `app\nucleo\` | Núcleo em Python (só numpy/scipy): `serial_io.py` (protocolo com a placa) e `dados.py` (varreduras e JSON). |
+| `app\nucleo\` | Núcleo em Python (só numpy/scipy, sem interface): `serial_io.py` (protocolo com a placa), `dados.py` (varreduras e JSON), `anel.py` (geometria, raios e matriz do sistema), `calibracao.py` (referência com o anel vazio, máscara de raios e transmissão), `simulador.py` (varreduras sintéticas com os defeitos reais da placa), `reconstrucao.py` (LBP, SART e escultura por raios livres) e `formas.py` (ajuste de formas e descritores da silhueta). |
+| `app\testes\` | Testes automáticos do núcleo (não precisam da placa). |
 | `app\coletar.py` | Coleta pela linha de comando: ambiente + varreduras, gravadas em `dados\sessoes\`. |
 | `app\` (demais) | Rascunho antigo da interface (`interface.py`, `logica.py`, `main.py`), a ser substituído. |
 | `dados\diagnostico_2026-12-05\` | Resultados dos testes de diagnóstico dos canais (mapas, rampas, testes antes e depois das soldas). |
@@ -41,6 +42,14 @@ Comandos em texto, um por linha (115200): `INFO`, `CFG CHAVE=VALOR ...` (BRILHO,
 ```
 
 Na validação de 06/12/2026, a combinação padrão (brilho 60, janela 20 ms, espera 30 ms, escuro por varredura, leitura em rodízio) levou cerca de 0,9 s por varredura.
+
+## Testes do núcleo
+
+```
+.venv\Scripts\python.exe -m unittest discover -s app\testes -v
+```
+
+Os testes usam a referência real de `dados\validacao_firmware` no simulador, para que os canais com defeito da placa entrem na conta.
 
 ## Enviar comandos à placa (firmware de diagnóstico)
 
