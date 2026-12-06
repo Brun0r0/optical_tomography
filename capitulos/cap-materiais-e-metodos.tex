@@ -123,7 +123,7 @@ Informações importantes para a escolha do fotossensor incluem a faixa espectra
 
 \subsubsection{Amplificador operacional LM324}
 
-O LM324 é um circuito integrado com quatro amplificadores operacionais independentes, projetado para operar com fonte de alimentação simples, em uma faixa de 3~V a 32~V. A faixa de tensão de modo comum na entrada inclui o terra, e a saída pode variar de 0~V até aproximadamente $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}. O componente possui 14 pinos: 12 destinados aos quatro amplificadores, um para a alimentação positiva ($V_{CC}$) e um para o terra (GND), conforme o esquema da \hyperref[fig:pinos_lm324]{Figura \ref{fig:pinos_lm324}}.
+O LM324 é um circuito integrado com quatro amplificadores operacionais independentes, projetado para operar com fonte de alimentação simples, em uma faixa de 3~V a 32~V. A faixa de tensão de modo comum na entrada inclui o terra, e a saída pode variar de \revisar{aproximadamente} 0~V até aproximadamente $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}. O componente possui 14 pinos: 12 destinados aos quatro amplificadores, um para a alimentação positiva ($V_{CC}$) e um para o terra (GND), conforme o esquema da \hyperref[fig:pinos_lm324]{Figura \ref{fig:pinos_lm324}}. \revisar{Na figura, as entradas invertida e não-invertida correspondem às entradas inversora e não inversora, e o pino 11, indicado como alimentação negativa, é ligado ao terra, já que o circuito utiliza alimentação simples.}
 
 Cada fotodiodo utiliza um único amplificador operacional, configurado como amplificador de transimpedância (\hyperref[subsec:eletronica]{Seção \ref{subsec:eletronica}}). Dessa forma, os 16 canais são atendidos por quatro circuitos integrados LM324.
 
@@ -132,7 +132,7 @@ Cada fotodiodo utiliza um único amplificador operacional, configurado como ampl
     \caption{Esquema de pinos do amplificador operacional LM324}
     \includegraphics[width=0.6\linewidth]{figuras/componentes/lm324_esquema.png}
     \label{fig:pinos_lm324}
-    \fonte{\citeonline{PHILIPS_SEMICONDUCTORS_1995}}
+    \fonte{\revisar{Adaptado de} \citeonline{PHILIPS_SEMICONDUCTORS_1995}}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema de pinos do amplificador operacional LM324}
 \end{figure}
 
