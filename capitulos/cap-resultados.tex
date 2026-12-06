@@ -133,7 +133,30 @@ Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância 
 
 \section{Simulação}\label{sec:res_simulacao}
 
-\pendente{avaliação no simulador: acerto da forma, erro de posição e menor objeto detectável, com objetos de forma, tamanho e posição conhecidos}
+Para avaliar o processamento sem as incertezas da medição real, foram simulados objetos de forma, tamanho e posição conhecidos. Foram utilizados círculos, quadrados (girados de 20°) e retângulos com proporção de 2:1 (girados de 35°), com 10, 20 e 30~mm de diâmetro, lado ou largura, em três posições: no centro do anel, deslocados para $(10; -6)$~mm e próximos da borda, em $(-18; 8)$~mm. Objetos de 30~mm não foram simulados próximos da borda, por não caberem no anel com folga. Cada caso foi repetido três vezes, com ruídos diferentes, seguindo o mesmo procedimento dos ensaios reais: calibração com 8 varreduras e tomografia com 3 varreduras.
+
+Dois cenários foram considerados. No primeiro, o anel é ideal: todos os canais funcionam e o ruído é de 3~mV. No segundo, o simulador utiliza o sinal, o escuro, o ruído e os canais com leituras repetidas da calibração real dos ensaios, de modo que a máscara de raios válidos ficou entre 132 e 144 raios, próxima da obtida nos ensaios. A \hyperref[tab:res_simulacao]{Tabela \ref{tab:res_simulacao}} apresenta o número de objetos com a forma reconhecida corretamente.
+
+\begin{table}[!htb]
+\centering
+\caption{Formas reconhecidas corretamente no simulador}
+\begin{tabular}{lcc}
+\toprule
+Posição do objeto & Anel ideal & Com as características da placa real \\ \midrule
+Centro & 24 de 27 & 23 de 27 \\
+Deslocado, em $(10; -6)$~mm & 27 de 27 & 27 de 27 \\
+Próximo da borda, em $(-18; 8)$~mm & 18 de 18 & 18 de 18 \\ \midrule
+Total & 69 de 72 (96\%) & 68 de 72 (94\%) \\ \bottomrule
+\end{tabular}
+\label{tab:res_simulacao}
+\fonte{Autoria própria}
+\end{table}
+
+Todos os erros de forma ocorreram com objetos no centro do anel, o que confirma a limitação observada nos ensaios reais: nessa posição, poucos raios passam pela borda do objeto. O quadrado de 10~mm foi reconhecido como círculo em todas as repetições do anel ideal, e, no cenário com as características da placa real, um círculo de 30~mm no centro foi reconhecido como quadrado, comportamento semelhante ao do sugador de solda (\hyperref[subsec:res_sugador]{Seção \ref{subsec:res_sugador}}). Fora do centro, todas as formas foram reconhecidas. A posição foi estimada com erro médio de até 0,3~mm, e o tamanho, avaliado pelo diâmetro do círculo de mesma área, com erro médio de até 1,3~mm, sendo os maiores erros também nos objetos centrados.
+
+Para estimar o menor objeto detectável, foram simulados círculos de 2 a 8~mm de diâmetro, no centro e na posição deslocada. Um objeto foi considerado detectado quando ao menos três raios válidos perderam mais de 15\% da luz e o centro ajustado ficou a menos de 5~mm do real. Na posição deslocada, todos os círculos foram detectados nos dois cenários, inclusive o de 2~mm, com o diâmetro estimado com erro de até 0,2~mm. No centro, nenhum círculo menor que 5~mm foi detectado, e o de 5~mm foi detectado em apenas uma das três repetições com as características da placa real; a partir de 6~mm, todos foram detectados. Esse resultado está de acordo com a geometria do anel, em que nenhum raio passa a menos de cerca de 3,7~mm do centro: um objeto menor que essa região central não bloqueia nenhum raio.
+
+Os resultados da simulação são melhores que os dos ensaios reais, o que é esperado. O simulador utiliza o mesmo modelo de propagação da luz empregado no ajuste das formas, em que a luz segue em linha reta e é apenas absorvida, e não reproduz a reflexão em superfícies metálicas, a refração em objetos curvos, as interferências entre canais nem as imprecisões de posicionamento do objeto. A diferença entre os resultados simulados e os reais indica, portanto, a influência desses fenômenos físicos, enquanto a simulação mostra o desempenho do processamento quando o modelo descreve bem a medição.
 
 \section{Limitações do protótipo}\label{sec:res_limitacoes}
 
