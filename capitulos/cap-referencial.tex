@@ -1,0 +1,383 @@
+\chapter{Referencial teórico}\label{cap:referencial}
+
+\section{Luz visível}
+
+A luz visível é uma onda eletromagnética cujo comprimento de onda ($\lambda$) varia entre 400 nm e 700 nm. O espectro da luz visível é delimitado pelas cores violeta, no extremo de menor comprimento de onda, e vermelha, no extremo de maior comprimento de onda (\hyperref[fig:espectro_luz_visivel]{Figura \ref{fig:espectro_luz_visivel}}). A luz ultravioleta e a luz infravermelha fazem parte do espectro eletromagnético da luz, mas encontram-se fora da faixa visível para o olho humano.
+
+\begin{figure}[!htb]
+    \caption{Espectro da luz visível}
+    \centering
+    \includegraphics[width=1\linewidth]{figuras/referencial/espectro_luz_visivel.png}
+    \label{fig:espectro_luz_visivel}
+    \fonte{\citeonline{inbook}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Espectro da luz visível}
+\end{figure}
+
+% Parágrafo removido por enquanto, adequar por sugestão de slongo: justificativa o efeito da atenuação luminosa é a mistura dos fenômenos luminosos que podem causar essa atenuação.
+
+%\subsection{Atenuação luminosa}
+
+%O efeito conhecido como atenuação luminosa é responsável por reduzir a intensidade da luz a medida que ela atravessa um meio. Pode ocorrer por conta de fenômenos como a reflexão, refração, absorção, difração ou espalhamento ao interagirem com a matéria, como o contato com vidros, água, fumaça ou simplesmente pelo espalhamento geométrico com o afastamento da fonte.
+
+\subsection{Fenômenos da luz}
+
+A interação da luz com diferentes superfícies, opacidades e meios de propagação, varia em sua distribuição e comportamento, é importante reconhecer tais reações da luz para melhor entender resultados obtidos em exames da tomografia com luz. Os fenômenos abaixo descrevem as mudanças e as implicações desses processos conforme \cite{walker_2018_fundamentals}.
+
+\subsubsection{Reflexão}
+
+% Slongo sugeriu a reescrita do parágrafo, e citar as formas definidas abaixo
+
+O fenômeno da reflexão é caracterizado pelo retorno da luz ao meio de origem. As características da reflexão variam conforme o tipo de superfície sobre a qual a luz incide. Superfícies planas refletem a luz com a mesma angulação ($\theta$) da incidência (\hyperref[fig:reflexao_espelho]{Figura \ref{fig:reflexao_espelho}}), e esse tipo de reflexão é conhecido como reflexão especular. Exemplos típicos desse fenômeno são encontrados em espelhos lisos. Quando a reflexão ocorre em superfícies irregulares, o fenômeno é chamado de reflexão difusa, caracterizando-se pelo espalhamento da luz incidente em diferentes direções.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Reflexão da luz ao incidir em um espelho}
+    \includegraphics[width=0.3\linewidth]{figuras/referencial/reflexao_espelho.png}
+    \label{fig:reflexao_espelho}
+    \fonte{\citeonline{walker_2018_fundamentals}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Reflexão da luz ao incidir em um espelho}
+\end{figure}
+
+\subsubsection{Refração}
+
+O efeito de refração ocorre quando a luz atravessa a fronteira entre dois meios diferentes, o que resulta em uma alteração na sua velocidade de propagação e, consequentemente, na sua direção. Cada material e meio de propagação da luz possui um índice de refração específico. O índice de refração ($n$) é uma grandeza que relaciona a velocidade da luz no vácuo ($c = 3 \times10^8 \, m/s$) com a velocidade da luz no meio ($v$), e pode ser calculado pela \hyperref[eq:indice_refracao]{Equação \ref{eq:indice_refracao}}.
+
+\begin{equation}
+n = \frac{c}{v}
+\label{eq:indice_refracao}
+\end{equation}
+
+O índice de refração de um meio pode alterar significativamente o ângulo da luz em relação à reta normal ($N$) ao passar para o novo meio (\hyperref[fig:refracao_example]{Figura \ref{fig:refracao_example}}). Os ângulos de incidência ($\theta_1$) e de refração ($\theta_2$) são relacionados pelos índices de refração dos dois meios, conforme descrito pela \hyperref[eq:snell_law]{Equação \ref{eq:snell_law}}, também conhecida como 2ª Lei da Refração de Snell-Descartes.
+
+\begin{equation}
+n_1 \; \cdot \; \sin{\theta_1} = n_2 \; \cdot \; \sin{\theta_2}
+\label{eq:snell_law}
+\end{equation}
+
+\begin{figure}[!htb]
+\centering
+\caption{Refração da luz ao incidir do meio (ar) para o meio líquido (água) visto (a) na realidade (b) figura representativa}
+\includegraphics[width=0.7\linewidth]{figuras/referencial/refracao_example.png}
+\label{fig:refracao_example}
+\fonte{Adaptado de \citeonline{walker_2018_fundamentals}}
+\addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Refração da luz ao incidir do meio (ar) para o meio sólido (vidro)}
+\end{figure}
+
+\subsubsection{Absorção}
+
+% Adicionada a equação de Beer-Lambert para medir a absorbância de uma estrutura
+% TCC2: corrigido o sinal da absorbância (A = log(I0/I))
+
+    A absorção é o processo pelo qual a energia luminosa incidente é absorvida por um material, o que faz com que os \textit{fótons} percam sua energia. Para medir adimensionalmente a quantidade de luz que uma substância ou estrutura absorve, utiliza-se a Lei de Beer-Lambert que tem relação com à absorbância ($A$). Ela é representada matematicamente pela \hyperref[eq:beer_lambert]{Equação \ref{eq:beer_lambert}}, onde ($I_0$) é a intensidade da luz incidente e ($I$) é a intensidade da luz transmitida. A energia luminosa é transformada em outra forma de energia, como calor ou, em alguns casos, pode dar origem a fenômenos como o efeito fotoelétrico (essencial para o funcionamento de sensores quânticos), que serão discutidos mais adiante.
+
+\begin{equation}
+A = \log_{10}{\frac{I_0}{I}} = -\log_{10}{\frac{I}{I_0}}
+\label{eq:beer_lambert}
+\end{equation}
+
+O fenômeno de absorção da luz é geralmente associado à conversão de energia luminosa em energia térmica. Essa conversão ocorre devido à excitação dos elétrons. Quando a frequência da luz incidente corresponde à frequência dos elétrons nos átomos ou moléculas do material, os elétrons são excitados, ou seja, eles são promovidos para níveis de energia mais elevados. Esse processo também está relacionado às cores percebidas pelo olho humano, uma vez que as cores que são absorvidas pela superfície do material não são refletidas e, portanto, não são vistas pelo observador. Como exemplo, a cor preta, que é comumente associada à ausência de luz, na verdade ocorre porque o material absorve toda a luz incidente sobre ele. O que se percebe, nesse caso, é a ausência de cores refletidas (preto).
+
+\subsubsection{Espalhamento de Rayleigh}
+
+O espalhamento de Rayleigh é um fenômeno no qual a luz interage com partículas ou moléculas do meio que possuem um tamanho muito menor do que o comprimento de onda da luz. Quando a luz incide sobre essas partículas, como as moléculas de nitrogênio e oxigênio no ar, a luz é dispersada em várias direções. A intensidade do espalhamento depende fortemente do comprimento de onda da luz: luz de comprimento de onda curto (azul) é espalhada muito mais do que luz de comprimento de onda longo (vermelho). 
+
+A \hyperref[eq:rayleigh_scattering]{Equação \ref{eq:rayleigh_scattering}} demonstra essa dependência do comprimento de onda, onde  $I(\lambda)$ representa a intensidade do espalhamento para um determinado comprimento de onda ($\lambda$). A equação mostra que a intensidade do espalhamento é inversamente proporcional à quarta potência do comprimento de onda da luz.
+
+\begin{equation}
+I(\lambda) \propto \frac{1}{\lambda^4}
+\label{eq:rayleigh_scattering}
+\end{equation}
+
+% Paragrafo retirado por sugestão de Juliano Slongo
+
+%O espalhamento de Rayleigh é o principal responsável pelo céu azul durante o dia. A luz solar, composta por várias cores, interage com as moléculas do ar, e a luz azul (de comprimento de onda menor) é espalhada em todas as direções, tornando o céu visível para nós nessa cor.
+
+\subsubsection{Difração}
+
+A difração é um fenômeno que ocorre quando uma onda, como a luz, passa por uma abertura ou contorna um obstáculo, fazendo com que a onda se espalhe e forme padrões de interferência. Esses padrões são gerados pela superposição entre as diferentes partes da onda que passam pela abertura ou ao redor do obstáculo.
+
+O grau de difração varia de acordo com o tamanho da abertura ou do obstáculo em relação ao comprimento de onda que incide. Quando a abertura é muito maior que o comprimento de onda a difração é quase imperceptível. Para aberturas comparáveis ao comprimento de onda a difração se torna um fenômeno bastante visível, com padrões de intensidades alternados (regiões claras e escuras). A \hyperref[fig:difracao_example]{Figura \ref{fig:difracao_example}} demonstra visualmente o comportamento da onda na prática.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Efeito da difração com ondas em aberturas (a) grandes (b) pequenas}
+    \includegraphics[width=0.7\linewidth]{figuras/referencial/difracao_example.png}
+    \label{fig:difracao_example}
+    \fonte{\citeonline{walker_2018_fundamentals}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Efeito da difração com ondas em aberturas (a) grandes (b) pequenas}
+\end{figure}
+
+
+\section{Emissores ópticos artificiais}
+
+Os emissores ópticos artificiais são dispositivos eletrônicos ou sistemas que emitem energia eletromagnética, de forma controlada, no espectro da luz. Diferente de fontes naturais de iluminação, como o sol ou o fogo, que utilizam a emissão de luz por calor (incandescência), esses dispositivos utilizam energia elétrica para emitir a energia luminosa (fótons). Os principais emissores ópticos disponíveis são:
+
+\begin{itemize}
+    \item Light Emitting Diode (LED): Um dos mais famosos pela ampla utilização em diversas aplicações. Funciona pela emissão espontânea (eletroluminescência). Quando a corrente elétrica passa pela junção p-n do semicondutor, ocorre a recombinação aleatória dos elétrons com as lacunas. Esse processo libera fótons em direções e fases distintas. Isso caracteriza o LED como um emissor de luz não coerente, com um feixe divergente (espalhado).
+    
+    \item Laser Diode (LD): A palavra característica \textit{"Laser"} vem justamente do funcionamento direcional desse emissor. Ele opera com base na emissão estimulada, e é sua cavidade ressonante óptica que amplifica a luz, além de estimular a emissão de fótons idênticos, com ondas na mesma fase e direção (luz coerente), um único comprimento de onda (monocromático) e altamente colimado (feixe estreito e concentrado).
+
+    \item Lâmpadas incandescentes e fluorescentes: Bastante utilizadas antigamente, geram luz pelo aquecimento de um filamento ou excitação de gases respectivamente.  
+\end{itemize}
+
+\section{Sensores ópticos}
+
+Para detecção e medição de valores de intensidade luminosa há na eletrônica um conjunto de dispositivos que suprem esses requisitos, o tipo de projeto desenvolvido é que traz a motivação de qual deve ser usado. Dentre os principais tipos disponíveis pode-se citar:
+
+\begin{itemize}
+    \item Fotoresistor: Também conhecido como Resistor Dependente de Luz (Light Dependent Resistor - LDR), funciona com a variação da resistência elétrica de acordo com a intensidade luminosa incidente \cite{rathore_2020}. É um sensor muito simples e barato, geralmente utilizado em situações mais básicas, com pouca necessidade de respostas rápidas e precisas. Na maioria das suas aplicações o requisito é detectar se o ambiente está claro ou escuro.
+
+    \item Fotodiodo: É um sensor do tipo quântico que tem como base de funcionamento o efeito fotoelétrico para detectar e medir as variações de luz, com sensibilidade e precisão superiores aos sensores tradicionais. O efeito ocorre quando fótons de luz incidem sobre a superfície de um material semicondutor, transferindo sua energia para os elétrons do material. Essa energia excita os elétrons, fazendo com que sejam ejetados da superfície do semicondutor. Como resultado, a condutividade do material passa a ser proporcional à intensidade da luz, respeitando os limites de saturação \cite{storr_2025_photodiode}.
+    Componentes do tipo tem como característica positiva a resposta rápida, boa sensibilidade e precisão de intensidade, porém requer circuitos adicionais para amplificação do sinal.
+
+    \item Fototransistor: O fototransistor é um sensor semelhante ao fotodiodo, mas com um transistor acoplado que amplifica o sinal gerado pelo fotodiodo. Ele possui um tempo de resposta rápido, devido à amplificação interna, que dispensa a necessidade de enviar o sinal para circuitos externos de amplificação \cite{pini_2022}. No entanto, a amplificação pode afetar a linearidade da resposta, especialmente em condições de luz muito intensa ou muito fraca, quando o transistor pode entrar em regimes de saturação ou corte, resultando em uma resposta menos linear do que a de um fotodiodo simples.
+\end{itemize}
+
+\subsection{Parâmetros relevantes em sensores ópticos}
+
+Alguns atributos que medem os parâmetros de um sensor óptico e indicam sua qualidade para o emprego são o espectro de sensibilidade, a responsividade, a corrente de escuro e a potência equivalente de ruído. As seções \ref{sec:espectro_sensibilidade} à \ref{sec:potencia_ruido} trazem breves definições de cada um desses parâmetros:
+
+\subsubsection{Espectro de sensibilidade}
+
+\label{sec:espectro_sensibilidade}
+
+Um dos aspectos mais importantes a ser verificado antes de definir o componente, tem o valor tabelado no \textit{datasheet} do fabricante. Geralmente apresentado em forma de gráfico, esse valor demonstra a eficiência de leitura em diferentes comprimentos da onda eletromagnética. Caso o dispositivo escolhido tenha baixa eficiência na faixa de operação, isso afetará consequentemente outros parâmetros de leitura.
+
+% Aqui seria interessante demonstrar um exemplar de datasheet que contêm esses dados em gráficos.
+
+\subsubsection{Responsividade}
+
+A responsividade ($R$) é a relação entre a corrente ou tensão gerada e a potência óptica recebida. Ela está relacionada numericamente com o espectro de sensibilidade, sendo que os gráficos gerados geralmente são apresentados como $R(\lambda)$ (responsividade) \textit{versus} ($\lambda$), ($V_{ph}$) é a tensão gerada pela luz, assim como ($I_{ph}$) é a corrente gerada pela luz. O valor ($P_{ph}$) é chamado de potência óptica e corresponde ao produto da potência luminosa pela área útil.
+
+\vspace{0.5em}
+Responsividade para tensão:
+\begin{equation}
+    R_V(\lambda) =  \frac{V_{ph}}{P_{opt}}\quad[V/W]
+\end{equation}
+
+\vspace{0.5em}
+Responsividade para corrente:
+\begin{equation}
+    R_A(\lambda) =  \frac{I_{ph}}{P_{opt}}\quad[A/W]
+\end{equation}
+
+\subsubsection{Corrente de escuro}
+
+É a corrente gerada na ausência de luz incidente. Esse valor varia conforme a temperatura e pode ser tratado como ruído em medições precisas. O valor é tabelado em \textit{datasheet}.
+
+\subsubsection{Potência equivalente de ruído ($NEP$)}
+
+\label{sec:potencia_ruido}
+
+É utilizada para determinar a menor potência que pode ser lida, levando em conta a relação sinal-ruído.
+
+\vspace{0.5em}
+Equação:
+\begin{equation}
+    NEP =  \frac{v_R}{R_V(\lambda)}\quad[W]
+\end{equation}
+
+\vspace{0.5em}
+Sendo $v_R$ a tensão do ruído no sensor
+
+\section{Tomografia}
+
+% Aqui tem-se mais uma introdução a tomografia: falo de forma vaga uma definição da tomografia e genericamente um fator histórico que com adequação da tomografia com computadores motivou esse trabalho
+
+A tomografia é uma técnica elaborada com intuito de reconstruir estruturas e fragmentos de estudo utilizando como fundamento a aquisição de múltiplas projeções, preferencialmente que a aquisição destas projeções ocorra com uma variação circular uniforme em torno do objeto analisado (\hyperref[fig:tomografia_example]{Figura \ref{fig:tomografia_example}}). O termo nasceu principalmente da vontade humana de utilizar o método para visualizar a corpo humano internamente em prol da medicina.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Exemplo de funcionamento de aparelho de tomografia computadorizada por raio-x}
+    \includegraphics[width=0.7\linewidth]{figuras/referencial/tomografia_example.png}
+    \label{fig:tomografia_example}
+    \fonte{\citeonline{Olavo_Menin}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Exemplo de funcionamento de aparelho de tomografia computadorizada por raio-x}
+\end{figure}
+
+Os primeiros sistemas de tomografia utilizavam dispositivos mecânicos e analógicos, posteriormente, com o avanço tecnológico, os computadores passaram a ser de grande utilidade para o aumento qualitativo da reconstrução de imagens, tanto no quesito de maior capacidade de processamento de cálculos complexos quanto na melhora algorítmica decorrente dos estudos realizados \cite{gryglewski_2024}.
+
+%Os dados, quando coletados na totalidade de emissores e receptores disponíveis, tornam-se parte de um conjunto chamado sinograma, dados brutos de uma varredura angular representados pela \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}}.
+
+%A importância de cobrir todos os pontos de um objeto é garantir que, na conceituação matemática do fragmento, não faltem dados para a aplicação proposta. Nesse contexto, existem vários métodos, sendo os principais para estudo a transformada de Radon e o método algébrico, que tornam possível a reconstrução de imagens bidimensionais e tridimensionais a partir das informações obtidas dos sensores.
+
+\subsection{Tomografia computadorizada de raios-X}
+
+A tomografia computadorizada tem base na descoberta dos raios-X por Wilhelm Conrad Röntgen (1845–1923). Röntgen identificou a capacidade fluorescente de chapas fotográficas ao serem expostas por raios catódicos em seu estudo. Assim como constatou que tal radiação atravessava com facilidade tecidos humanos \cite{pietzsch_2019}.
+
+O acontecimento consolidou a radiologia como técnica fundamental em diagnósticos médicos, com a radiografia e a radioscopia. O processo era limitado, órgãos como o coração eram apagados na captura visual, devido aos bloqueios ocasionados por tecidos externos, como os pulmões. Nesse contexto, o pesquisador italiano Alessandro Vallebona foi o primeiro a construir um protótipo de aparelho que por movimentos mecânicos obtinha "fatias"\ conforme a variação do movimento.
+
+O físico e matemático Allan M. Cormack desenvolveu o embasamento matemático necessário para a reconstrução de imagens internas a partir dos coeficientes de atenuação dos tecidos. Suas contribuições foram fundamentais na formulação dos princípios utilizados nos tomógrafos modernos, especialmente na detecção e diferenciação de estruturas internas \cite{carvalho2007historia}.
+
+% Ainda preciso melhorar essa parte, buscar melhor contexto histórico e embasar melhor os fatos
+
+Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnológico, especialmente o desenvolvimento de computadores capazes de realizar cálculos complexos, possibilitou a integração entre métodos radiológicos e processamento computacional. 0 engenheiro Godfrey N. Hounsfield identificou que o processo perdurava limitado na utilização de computadores na obtenção de imagens e em 1968 patenteou o dispositivo conhecido atualmente como tomógrafo computadorizado. Equipamento que combina a emissão de raios X com movimentos circulares e utiliza computadores para processar algoritmos matemáticos e gerar imagens em “fatias” do corpo humano. Atualmente, a tomografia computadorizada teve evoluções significativas comparadas aos da época, mas o princípio é o mesmo.
+
+\subsection{Tomografia computadorizada óptica}
+
+O conceito da tomografia computadorizada óptica é similar ao tomógrafo de raios-X. O fator diferencial é a utilização de emissores e receptores que atuam com ondas eletromagnéticas no espectro luminoso. Dentre esse espectro, o que é comumente utilizado em projetos tomográficos é a luz infravermelha e a luz visível.
+
+O tomógrafo óptico apresenta algumas vantagens em quesitos estruturais e expositivos. Sua elaboração mecânica não exige a rotação física do emissor e do receptor como é com tomógrafos de raios-X, caso a distribuição luminosa ocorra direcionalmente para o centro em um intervalo de espaço justo, e a distribuição de leitores também respeite isso, não é necessário nenhum movimento rotacional, o simples intercalamento do acendimento dos LEDs já satisfaz esse mecanismo. Para os sensores, há captura de dados em todos momentos que há um emissor ligado. A vantagem expositiva é simplesmente pelo fato de que a luz não é uma radiação ionizante, diferente dos raios-X que podem ter influências negativas na saúde caso a exposição seja continua.
+
+A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compara duas formas de obter uma projeção: em (a), diversos emissores produzem feixes paralelos que atravessam o objeto até um detector, como no modelo descrito por Radon; em (b), um único emissor ilumina o objeto e a luz é captada por vários detectores distribuídos em arco, situação semelhante à de um tomógrafo óptico com emissores e receptores dispostos em anel.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
+    \includegraphics[width=0.7\linewidth]{figuras/referencial/feixes_paralelos_distribuidos.png}
+    \label{fig:feixes_distribuidos}
+    \fonte{\pendente{confirmar fonte: autoria própria ou referência}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
+\end{figure}
+
+\subsection{Fundamentos de Reconstrução de Imagens}
+
+O processo de obtenção de dados é bastante padronizado, embora exista um diferencial conforme se passaram as gerações desenvolvidas de tomógrafos, o conceito principal se manteve. O mesmo ocorre em algoritmos de reconstrução de imagens, o processo matemático elaborado por Johann Radon foi o pai de algoritmos e métodos como o algébrico, retroprojeção, retroprojeção filtrada, retroprojeção por convolução, reconstrução baseada em aprendizado profundo, entre outros \cite{takase_2023}.
+
+\subsubsection{Transformada de Radon}
+
+O desenvolvimento algorítmico da tomografia tem como base um conceito matemático conhecido como transformada de Radon. O método foi concebido pelo matemático Johann Radon em 1917 \cite{radon_1986}. Radon buscava uma forma matemática de reconstruir figuras em um plano cartesiano de forma a usar projeções como demonstrado na \hyperref[fig:radon_projection]{Figura \ref{fig:radon_projection}}. Na figura observa-se que um objeto $u(x,y)$ presente no plano xy é atravessado com setas paralelas entre si que simulam raios-X, após estes atravessarem a estrutura formam outro plano, os valores nesse plano são o resultado da transformação de Radon ou também chamado de projeção em termos da tomografia.
+
+O sistema que ele definiu se apoiava na concepção de um receptor para cada emissor. As variáveis $s$ e $\theta$ da função $p(s,\theta)$ são respectivamente a distância do ponto lido ao centro e o ângulo de incidência em relação ao eixo x.
+
+% Imagem da transformada de radon
+\begin{figure}[!htb]
+    \centering
+    \caption{Projeção pela transformada de Radon}
+    \includegraphics[width=0.5\linewidth]{figuras/referencial/radon_projection.png}
+    \label{fig:radon_projection}
+    \fonte{Adaptado de \citeonline{takase_2023}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Projeção pela transformada de Radon}
+\end{figure}
+
+A transformada de Radon é utilizada para calcular as linhas individuais de cada ângulo pela \hyperref[eq:trans_radon]{Equação \ref{eq:trans_radon}}.
+
+\begin{equation}
+    p(s,\theta) = R\{u(x,y)\} = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+    \delta(s - x \cdot cos(\theta) - y \cdot sen(\theta)) \cdot u(x,y) \, dx \, dy
+    \label{eq:trans_radon}
+\end{equation}
+
+A transformada de Radon é a técnica matemática desenvolvida para gerar as projeções. O que torna o método útil na tomografia é a transformada inversa de Radon, que utiliza os valores da projeção para reconstruir a função matemática original. Para seções bidimensionais, a \hyperref[eq:trans__inversa_radon]{Equação \ref{eq:trans__inversa_radon}} apresenta a demonstração matemática do método.
+
+\begin{equation}
+    f(x_1, x_2) = - \frac{1}{2\pi} \int_{0}^{\pi}{\int_{- \infty}^{\infty}{\left[\frac{p(s, \theta)}{s - x_1 \cdot \cos\theta - x_2 \cdot \sin \theta} \right]}ds \,d\theta}
+    \label{eq:trans__inversa_radon}
+\end{equation}
+
+\subsubsection{Projeções e sinograma}
+
+A projeção é o conjunto de valores obtidos no receptor após os raios-X atravessarem os objetos de estudo, ao final obtêm-se um vetor de dados brutos, onde quanto mais densa é a passagem do raio até o receptor, maior é o valor bruto daquele parâmetro. Isso é mais facilmente visível na \hyperref[fig:projecao_exemplo]{Figura \ref{fig:projecao_exemplo}}. Percebe-se que os raios que atravessam o quadrado de cor cinza (menor densidade) resultam em uma projeção com valores inferiores em relação ao circulo branco (maior densidade). 
+
+O software utilizado para realizar está projeção provêm da função da transformada de radon disponibilizada pela Math Works.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Projeção de figura geométrica por software MATLAB}
+    \includegraphics[width=0.6\linewidth]{figuras/referencial/projecao_exemplo.png}
+    \label{fig:projecao_exemplo}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Projeção de figura geométrica por software MATLAB}
+\end{figure}
+
+Os raios emitidos ($I$) podem ter sua intensidade medida pela lei de Beer-Lambert (\hyperref[eq:beer_lambert_2]{Equação \ref{eq:beer_lambert_2}}) que emprega da intensidade inicial do raios do emissor ($I_0$) e o coeficiente de absorção do objeto em que atravessa ($\mu$).
+
+\begin{equation}
+    I = I_0e^{-\mu s}
+    \label{eq:beer_lambert_2}
+\end{equation}
+
+O coeficiente de absorção é um parâmetro de origem no plano xy, pode-se representa-lo pela \hyperref[eq:beer_lambert_xy]{Equação \ref{eq:beer_lambert_xy}}.
+
+\begin{equation}
+    \frac{I}{I_0} = e^{- \int_{- \infty}^{\infty}\mu(t \cdot \cos{\theta} - s \cdot \sin{\theta},
+    \, t \cdot \sin{\theta} + s \cdot \cos{\theta})ds}
+    \label{eq:beer_lambert_xy}
+\end{equation}
+
+No entanto, com apenas uma projeção, não se obtêm dados suficientemente significativos. Para uma compreensão mais detalhada sobre a estrutura interna ou externa de um objeto, é necessário obter ao menos algumas projeções de ângulos distintos, a fim de diferenciar os pesos de cada vetor de dados. Isso é melhor demonstrado no algoritmo conhecido como \textit{backprojection} ou retroprojeção.
+
+A obtenção desse conjunto de vetores de dados brutos de cada projeção, quando organizados em sua totalidade, forma uma matriz de dados, formalmente conhecida como sinograma (\hyperref[fig:sinograma_conceito]{Figura \ref{fig:sinograma_conceito}}). Nela, cada coluna corresponde à projeção $p(t,\theta)$ obtida em um ângulo $\theta$ da seção transversal $\mu(x,y)$ do objeto. Nota-se que um sinograma armazena os dados de apenas uma "fatia"\ do objeto. Logo, para objetos 3D, o processo consiste em reunir cada vez mais sinogramas até que as lâminas formem uma figura tridimensional. Sinogramas podem ser representados como imagens, nas quais cada pedaço de dados coletados, ou cada projeção, corresponde a uma pequena parte da rotação completa.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Seção transversal de um objeto e seu sinograma}
+    \includegraphics[width=0.6\linewidth]{figuras/referencial/sinograma_rigaku.png}
+    \label{fig:sinograma_conceito}
+    \fonte{Adaptado de \citeonline{takase_2023}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Seção transversal de um objeto e seu sinograma}
+\end{figure}
+
+
+A \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}} ilustra claramente a distinção entre os diferentes filetes de dados do sinograma. Ao analisar o objeto geométrico submetido ao processo tomográfico, observa-se que o quadrado, que possui uma área maior, corresponde visualmente à maior parte do sinograma exibido à direita. No entanto, o pequeno círculo localizado no canto superior direito do quadrado também é claramente perceptível na formação do sinograma, aparecendo como uma mancha branca irregular. A característica dessa mancha está relacionada ao nome dado a essa matriz de dados, "sinograma", devido à forma senoidal que é observada em algumas imagens como a \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Seção transversal e sinograma por software MATLAB}
+    \includegraphics[width=0.6\linewidth]{figuras/referencial/sinograma_matlab.png}
+    \label{fig:sinograma_quadrado_bola}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Seção transversal e sinograma por software MATLAB}
+\end{figure}
+
+\subsubsection{Retroprojeção e retroprojeção filtrada}
+
+O método de reconstrução de imagens, conhecido como retroprojeção (\textit{backprojection}), ainda é amplamente utilizado em ambientes profissionais. Uma das vantagens de seu uso é que ele não requer cálculos complexos, ao contrário do método algébrico, no qual, à medida que o número de \textit{voxels} (\textit{pixels} 3D) aumenta, mais equações são necessárias. Além disso, a retroprojeção não se baseia diretamente no conceito matemático da transformada inversa de Radon, que envolve a presença de um emissor para um receptor.
+
+O conceito geral da retroprojeção baseia-se na distribuição dos pesos obtidos a partir das projeções. Cada projeção gera um vetor de valores ($B$), no entanto, esse vetor isolado não traz informações significativas, pois um valor de alta densidade pode ter sobreposto um valor de baixa densidade. O que o algoritmo faz é espalhar o valor da projeção nos outros valores pela matriz do sinograma ($e$), de forma que pontos de alta densidade resultem em \textit{pixels} mais concentrados à medida que ocorre a rotação. A \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}} é o formato demonstrativo matemático do funcionamento do algoritmo, onde $r_u$ é a figura reconstruída.
+
+\vspace{0.5em}
+\begin{equation}
+    r_u = B^Te
+    \label{eq:alg_ret_prop}
+\end{equation}
+
+
+Esse processo pode ser visualizado na \hyperref[fig:retroprojecao_peso]{Figura \ref{fig:retroprojecao_peso}} onde algumas densidades do objeto $u(s, \theta)$ são maiores que em outros pontos, mas na distribuição de pesos não é interpretado dessa forma, é visto como um valor distribuído igualmente entre todos pontos da matriz de dados brutos.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Distribuição de pesos na matriz de visualização}
+    \includegraphics[width=0.8\linewidth]{figuras/referencial/retroprojecao_algoritmo1.png}
+    \label{fig:retroprojecao_peso}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Distribuição de pesos na matriz do sinograma incompleto}
+\end{figure}
+
+Com base nesse processo, quanto maior o número de amostras de ângulos diferentes, melhor é a distinção das densidades na estrutura. Na \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}}, demonstra-se o processo de transformação de um objeto em sinograma. Utilizando o algoritmo de retroprojeção, restaura-se a imagem, obtendo a \hyperref[fig:radon_reconstruction]{Figura \ref{fig:radon_reconstruction}}. Embora a imagem seja visível, ela apresenta um ruído considerável. Isso ocorre porque, apesar das maiores densidades influenciarem determinados \textit{pixels} a se destacarem, ainda afetam as áreas de borda, resultando em uma suavização indesejada.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Reconstrução de objeto com retroprojeção (sem filtros) por software MATLAB}
+    \includegraphics[width=0.6\linewidth]{figuras/referencial/reconstrucao_radon.png}
+    \label{fig:radon_reconstruction}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Reconstrução de objeto com retroprojeção (sem filtros) por software MATLAB}
+\end{figure}
+
+Nesse aspecto, complementa-se o algoritmo da retroprojeção com filtros para diminuir a suavização de bordas e reconstruir com um aspecto mais próximo do real. Os filtros mais conhecidos para retroprojeção são rampa, Hann, Ramachandran-Lakshminarayanan e Shepp-Logan. 
+
+O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois define bem as bordas, embora deixe alguns artefatos visuais (\hyperref[fig:reconstruction_back_ramp]{Figura \ref{fig:reconstruction_back_ramp}}) e pode ser representado matematicamente pela \hyperref[eq:alg_ret_prop_filt]{Equação \ref{eq:alg_ret_prop_filt}} que expõe ($r$) como resultado filtrado, ($(B^TB)^{-1}$) é o filtro rampa e ($W$) um matriz suavizadora de ruídos de alta frequência.
+
+\vspace{0.5em}
+\begin{equation}
+    r = W(B^TB)^{-1}r_u
+    \label{eq:alg_ret_prop_filt}
+\end{equation}
+
+\begin{figure}[!h]
+    \centering
+    \caption{Reconstrução de objeto com retroprojeção filtrada por software MATLAB}
+    \includegraphics[width=0.35\linewidth]{figuras/referencial/reconstruction_backprojection_ramp.png}
+    \label{fig:reconstruction_back_ramp}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Reconstrução de objeto com retroprojeção filtrada por software MATLAB}
+\end{figure}
+
+
+
+\section{Trabalhos Relacionados}
+
+O projeto “\textit{Tomography in School}” (\textit{Science on Stage Europe}) \cite{michalisorfanakis_2024_tomography} desenvolveu um tomógrafo óptico simples utilizando LEGO e Arduino para fins educacionais. O conceito de empregar luz visível para demonstrar os princípios da tomografia coincide com o objetivo deste trabalho. Entretanto, o sistema europeu utiliza a rotação manual da própria amostra como forma de variação angular, enquanto o protótipo aqui proposto realiza a variação na incidência da luz, por meio de múltiplos emissores distribuídos ao redor do objeto. Além disso, o projeto escolar não busca replicar a arquitetura mecânica de um tomógrafo computadorizado (CT), enquanto este trabalho adota uma estrutura impressa em 3D que se assemelha visualmente a um tomógrafo real, reforçando seu caráter didático.
+
+A tese de Vendruscolo \cite{vendruscolo2016} apresenta o desenvolvimento de um tomógrafo óptico operando na faixa do infravermelho próximo (NIR) para a análise de escoamentos multifásicos. Embora o foco seja industrial, o arranjo com múltiplos emissores e sensores ao redor da amostra é conceitualmente semelhante ao utilizado neste trabalho. No entanto, o sistema de Vendruscolo emprega equipamentos eletrônicos de maior desempenho, capazes de operar em altas frequências de amostragem, o que aumenta a complexidade e o custo da implementação. Um ponto de diferenciação importante é o método de emissão: enquanto o tomógrafo NIR utiliza fontes discretas controladas individualmente, o protótipo aqui apresentado faz uso de LEDs endereçáveis RGB, que permitem modulação de cor, intensidade e sequência de ativação de forma simplificada, mantendo o sistema de baixo custo e mais adequado ao contexto educacional.

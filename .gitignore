@@ -1,0 +1,20 @@
+# Arquivos gerados pelo LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.nlo
+*.nls
+*.loe
+/*.pdf
+!/corrigirProblemaSiglasSumario.pdf

@@ -1,0 +1,156 @@
+%%%% CAPÍTULO 5 - CONCLUSÕES E PERSPECTIVAS
+%%
+\chapter{Resultados esperados}\label{cap:conclusoeseperspectivas}
+
+
+Para escolha correta dos componentes foi necessária a realização de parte do desenvolvimento eletrônico e mecânico.
+
+Na execução da parte eletrônica, um fator importante a ser avaliado é o sensor escolhido. O fotodiodo PIN BPW34, embora seja amplamente utilizado como sensor para infravermelho próximo, tem seu datasheet indicando que o componente também atua na região da luz visível, o que torna a sua escolha adequada para a aplicação. Além disso, é fundamental verificar se a luz emitida pelos LEDs da fita endereçável WS2812, em sua intensidade máxima, seria capaz de gerar uma diferença significativa em ambientes iluminados, onde a iluminação natural pode afetar o desempenho.
+
+Por meio de testes, foi constatado que o desempenho alcançou cerca de 91\% de aproveitamento com uma distância de 10 cm entre o emissor e o receptor. Essa estimativa considera que o fotodiodo, sob exposição máxima à luz, alcançava entre 3.3 V e 3.4 V, enquanto com 10 cm de distância a leitura registrada foi de 3 V. Abaixo, apresenta-se a \hyperref[fig:prot_tomo]{Figura \ref{fig:prot_tomo}}, que ilustra a estrutura do tomógrafo. O diâmetro interno é de 7.5 cm, o que resulta em um aproveitamento significativamente melhor da leitura.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Estrutura do protótipo de tomógrafo desenvolvido para testes}
+    \includegraphics[width=0.4\linewidth]{figuras/protótipo_tomógrafo.png}
+    \label{fig:prot_tomo}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Estrutura do protótipo de tomógrafo desenvolvido para testes}
+\end{figure}
+
+Determinada a utilização dos dois componentes, para a parte de amplificação, embora tenha que ter sido feita para averiguar a qualidade do sinal de leitura, abordou-se uma preocupação extra. Durante os estudos em laboratório o sinal de saída analógico demonstrava característica senoidal, isso se deve à exposição dos fotodiodos à luz LED alimentada por corrente alternada da própria sala, os fotodiodos capturavam com precisão a frequência de 120Hz e isso ocasionava em leituras incertas durante o processo. Para o tratamento do sinal buscou-se utilizar um filtro, foi realizado de maneira empírica, mas é uma adequação que se mostrou funcional. Além disso, para filtrar a alimentação dos amplificadores, foi inserido um capacitor de 100 nanofarads entre VCC e VEE. Com isso já se espera um bom resultado de entrada no microcontrolador.
+
+Em relação à parte mecânica, foi fundamental realizar a prototipação. Conforme pode ser visualizado na \hyperref[fig:prot_tomo]{Figura \ref{fig:prot_tomo}}, a necessidade de conexões entre os LEDs e o envio de sinais dos sensores para a placa resulta em uma grande quantidade de fios distribuídos. Para o segundo modelo, espera-se elaborar um projeto mais organizado, uma vez que, além de comprometer a estética, a distribuição excessiva de fios dificulta a utilização, exigindo cuidados extras com as conexões.
+
+Por fim na elaboração do software estima-se um mecanismo simples, onde o usuário não tenha problemas técnicos durante a interação com o tomógrafo. O mecanismo de mudança de cores e intensidade dos LEDS já foi implementado (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}), busca-se utilizar a ferramenta \textit{slider} (barra deslizante) de interface gráfica disponível pela biblioteca TKinter, evitando a necessidade de digitar valores. Para aplicar a mudança é necessário apertar o botão "Mudar".
+
+\begin{figure}[!h]
+    \centering
+    \caption{Versão inicial da interface gráfica para modificação de cores dos LEDs}
+    \includegraphics[width=0.38\linewidth]{figuras/software/interface_cores.png}
+    \label{fig:interface_cores}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial interface gráfica para modificação de cores dos LEDs}
+\end{figure}
+
+A parte principal da visualização da tomografia ainda não está completa, mas o objetivo é algo semelhante ao mostrado na \hyperref[fig:interface_reconst]{Figura \ref{fig:interface_reconst}}. As imagens pixeladas apresentadas não têm relação direta com o resultado final, sendo apenas ilustrativas para facilitar o entendimento. Na interface, há um botão para calibração e outro para iniciar o processo de tomografia. Após a finalização da tomografia, será possível visualizar o fluxograma e a imagem 2D gerada. Embora a visualização 3D ainda não tenha sido incluída na figura, o objetivo é incorporar essa funcionalidade, ampliando a análise e evitando a limitação à visualização 2D do segmento.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
+    \includegraphics[width=0.38\linewidth]{figuras/software/interface_reconst.png}
+    \label{fig:interface_reconst}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
+\end{figure}
+
+\section{Cronograma}
+
+Em relação ao tempo de cada atividade de implementação, o objetivo é adequá-lo conforme a lista e a \hyperref[tab:cronograma]{Tabela \ref{tab:cronograma}} abaixo.
+
+\begin{enumerate}[label=\Alph* - ]
+    \item (10 - 15 dias) - Projetar placa eletrônica em software
+    \item (5 dias) - Imprimir em CNC e fixar componentes da placa eletrônica
+    \item (15 - 20 dias) - Projetar em software nova estrutura mecânica
+    \item (3 - 4 dias) - Impressão 3D estrutura mecânica
+    \item (7 - 10 dias) - Montar parte física tomógrafo
+    \item (20 - 25 dias) - Implementação do algoritmo \textit{backprojection} em Python
+    \item (10 - 15 dias) - Desenvolvimento da interface gráfica
+    \item (25 - 30 dias) - Desenvolvimento de parte escrita
+\end{enumerate}
+
+
+\begin{table}[!h]
+\caption{Cronograma tarefas}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccllllcllllcccllllllllllll@{}}
+\toprule
+\multicolumn{1}{l}{}           & \multicolumn{25}{c}{Cronograma}                                                                                                          \\ \midrule
+\multicolumn{1}{l}{Atividades} & \multicolumn{5}{c}{Março} & \multicolumn{5}{c}{Abril} & \multicolumn{5}{c}{Maio} & \multicolumn{5}{c}{Junho} & \multicolumn{5}{c}{Julho} \\
+{\color[HTML]{000000} A}       &    & X   & X   & X   &    &     &     &     &    &    &     &     &    &    &    &     &     &     &    &    &     &     &     &    &    \\
+{\color[HTML]{000000} B}       &    &     &     &     & X  &     &     &     &    &    &     &     &    &    &    &     &     &     &    &    &     &     &     &    &    \\
+C                              &    &     &     &     &    & X   & X   & X   &    &    &     &     &    &    &    &     &     &     &    &    &     &     &     &    &    \\
+{\color[HTML]{000000} D}       &    &     &     &     &    &     &     &     & X  &    &     &     &    &    &    &     &     &     &    &    &     &     &     &    &    \\
+E                              &    &     &     &     &    &     &     &     &    & X  &     &     &    &    &    &     &     &     &    &    &     &     &     &    &    \\
+F &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  X &
+  X &
+  X &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} \\
+G &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+   &
+   &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} \\
+H &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+   &
+   &
+   &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{X} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} &
+  \multicolumn{1}{c}{} \\ \bottomrule
+\end{tabular}%
+}
+\label{tab:cronograma}
+\end{table}

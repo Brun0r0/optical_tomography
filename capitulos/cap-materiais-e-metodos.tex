@@ -1,0 +1,381 @@
+\chapter{Materiais e métodos}\label{cap:materiais_metodos}
+
+Este capítulo descreve o desenvolvimento do tomógrafo computadorizado óptico de luz visível: a arquitetura do sistema, os materiais empregados, a construção mecânica e eletrônica do protótipo, o procedimento de aquisição dos dados, o processamento realizado no computador e o protocolo de ensaios utilizado para avaliar o equipamento.
+
+\section{Visão geral do sistema}\label{sec:visao_geral}
+
+O tomógrafo é composto pela integração de três partes: o \textit{hardware}, responsável pela emissão e captação física da luz; o \textit{firmware}, executado no microcontrolador; e o \textit{software}, executado em um computador externo, responsável pela interpretação dos dados e pela reconstrução das imagens.
+
+\begin{itemize}
+    \item \textit{Hardware}: anel com 16 emissores (LEDs endereçáveis) e 16 receptores (fotodiodos) intercalados, e uma placa com 16 amplificadores de transimpedância que convertem a corrente dos fotodiodos em tensão para as entradas analógicas do microcontrolador.
+    \item \textit{Firmware}: aciona os emissores um por vez, realiza a leitura dos 16 canais analógicos de forma sincronizada com cada emissão e envia os dados ao computador.
+    \item \textit{Software}: recebe os dados pela comunicação serial USB, monta o sinograma, reconstrói a imagem do corte, permite empilhar cortes sucessivos em uma visualização tridimensional e oferece a interface de controle ao usuário.
+\end{itemize}
+
+A \hyperref[fig:diagrama_blocos]{Figura \ref{fig:diagrama_blocos}} apresenta o fluxo de sinais entre essas partes. O mesmo cabo USB que alimenta o microcontrolador é utilizado para a transmissão dos dados, o que dispensa fontes de alimentação externas.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Diagrama de blocos do tomógrafo óptico}
+    \begin{tikzpicture}[
+        bloco/.style={draw, rounded corners, align=center, minimum height=1.2cm, minimum width=2.4cm, font=\small},
+        seta/.style={-{Stealth}, thick},
+        node distance=0.9cm
+    ]
+        \node[bloco] (led) {16 LEDs\\WS2812B};
+        \node[bloco, below=1.4cm of led] (pd) {16 fotodiodos\\BPW34};
+        \node[bloco, right=of pd] (tia) {16 TIAs\\(4$\times$ LM324)};
+        \node[bloco, right=of tia] (esp) {ESP32-S3\\(ADC1 + ADC2)};
+        \node[bloco, right=of esp] (pc) {Computador\\(Python)};
+        \draw[seta] (led) -- node[left, font=\footnotesize, align=center] {luz através\\do objeto} (pd);
+        \draw[seta] (pd) -- node[above, font=\footnotesize] {$I_{ph}$} (tia);
+        \draw[seta] (tia) -- node[above, font=\footnotesize] {$V_{out}$} (esp);
+        \draw[seta] (esp.north) |- node[pos=0.75, above, font=\footnotesize] {dados de controle} (led.east);
+        \draw[seta, <->] (esp) -- node[above, font=\footnotesize] {USB} (pc);
+    \end{tikzpicture}
+    \label{fig:diagrama_blocos}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Diagrama de blocos do tomógrafo óptico}
+\end{figure}
+
+\section{Materiais}\label{sec:materiais}
+
+\subsection{Componentes eletrônicos}
+
+% Adicionado pós correção: sugestão de Slongo
+
+Os componentes eletrônicos foram selecionados de acordo com as necessidades do projeto. Tanto o emissor quanto o receptor óptico foram definidos por meio de testes realizados antecipadamente, assim como os demais componentes.
+
+\subsubsection{LED endereçável WS2812B}
+
+Produzido pela empresa World Semi, o componente é apresentado no formato de fita de LED com alimentação de 5~V e possibilita o controle individual de cada emissor (LED) pelo microcontrolador. Cada LED possui emissores vermelho, verde e azul, com as características apresentadas na \hyperref[tab:cores]{Tabela \ref{tab:cores}}.
+
+\begin{table}[h]
+\caption{Características das cores emitidas pelos LEDs}
+\begin{tabular}{ccccc}
+Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA) & Tensão (V) \\ \hline
+{Vermelho} & 620-630 & 550-700   & 20 & 1,8-2,2 \\
+{Verde}    & 515-530 & 1100-1400 & 20 & 3,0-3,2 \\
+{Azul}     & 465-475 & 200-400   & 20 & 3,2-3,4 \\
+\end{tabular}
+\label{tab:cores}
+\fonte{\citeonline{worldsemi2020}}
+\end{table}
+
+São utilizados 16 LEDs, acionados um por vez, com emissão de luz branca (os três emissores ligados). A emissão em cores específicas é possível com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}, porém reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), o que é suficiente para o uso didático. Outro fator que valida a utilização é o amplo espalhamento luminoso de cada emissor, necessário para que os receptores posicionados nas laterais também recebam luz.
+
+A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mostra um trecho da fita utilizada, com a indicação dos terminais de alimentação (+5V e GND), de entrada (DIn) e de saída (DO) de dados.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Trecho da fita de LED endereçável WS2812B}
+    \includegraphics[width=0.6\linewidth]{figuras/componentes/led_enderecavel.jpeg}
+    \label{fig:led_enderecavel_foto}
+    \fonte{\pendente{confirmar fonte: autoria própria ou referência}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Trecho da fita de LED endereçável WS2812B}
+\end{figure}
+
+O controle da fita é realizado pelo microcontrolador com a biblioteca FastLED, em linguagem C++. O fluxo de dados na fita é unidirecional, indicado por uma seta que aponta o sentido adequado (\hyperref[fig:fita_led_enderecavel]{Figura \ref{fig:fita_led_enderecavel}.a}). O funcionamento sequencial da fita é evidenciado na \hyperref[fig:fita_led_enderecavel]{Figura \ref{fig:fita_led_enderecavel}.b}, que demonstra que a saída do LED (U1) é a entrada do LED (U2).
+
+\begin{figure}[!htb]
+    \caption{Fita endereçável modelo WS2812B (a) modelo real (b) esquema eletrônico}
+    \centering
+    \includegraphics[width=0.7\linewidth]{figuras/componentes/ws2812b_diagram.png}
+    \label{fig:fita_led_enderecavel}
+    \fonte{\citeonline{worldsemi2020}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fita endereçável modelo WS2812B (a) modelo real (b) esquema eletrônico}
+\end{figure}
+
+\subsubsection{Fotodiodo BPW34}
+
+Produzido pela empresa Vishay, este sensor analógico de luz oferece alta sensibilidade e resposta rápida. O fabricante o caracteriza como um fotodiodo PIN de silício (\hyperref[fig:foto_bpw34]{Figura \ref{fig:foto_bpw34}}). O termo ``PIN'' refere-se à construção do diodo, em que P (positivo), I (intrínseco, ou não dopado) e N (negativo) indicam a estrutura do material semicondutor. A camada intrínseca reduz a capacitância da junção, o que permite operação em frequências elevadas. São utilizados 16 fotodiodos, que, combinados aos 16 emissores, configuram um tomógrafo de 16$\times$16, totalizando 256 medições por corte.
+
+\begin{figure}[!h]
+    \caption{Fotodiodo PIN modelo BPW34 (a) aspecto visual 3D (b) diagrama parte superior}
+    \centering
+    \includegraphics[width=0.7\linewidth]{figuras/componentes/bpw34_view.png}
+    \label{fig:foto_bpw34}
+    \fonte{\citeonline{vishay2023}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fotodiodo PIN modelo BPW34 (a) aspecto visual 3D (b) diagrama parte superior}
+\end{figure}
+
+A \hyperref[fig:bpw34_foto]{Figura \ref{fig:bpw34_foto}} apresenta o aspecto real do componente.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Fotodiodo BPW34}
+    \includegraphics[width=0.2\linewidth]{figuras/componentes/bpw34_foto.png}
+    \label{fig:bpw34_foto}
+    \fonte{\pendente{confirmar fonte; imagem com baixa resolução (161$\times$131 px), substituir por foto própria se possível}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fotodiodo BPW34}
+\end{figure}
+
+Informações importantes para a escolha do fotossensor incluem a faixa espectral de operação e o ângulo de captação. O BPW34 responde de $\lambda_{min} = 430$~nm até $\lambda_{max} = 1100$~nm, ou seja, atua tanto no espectro da luz visível quanto em parte do infravermelho próximo, com ângulo de meia sensibilidade de $\pm 65^\circ$ \cite{vishay2023}. A \hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}} apresenta a sensibilidade espectral relativa no espectro de atuação.
+
+\begin{figure}[!htb]
+    \caption{Gráfico da sensibilidade espectral por comprimento de onda}
+    \centering
+    \includegraphics[width=0.45\linewidth]{figuras/componentes/bpw34_espectro.png}
+    \label{fig:bpw34_grafico}
+    \fonte{\citeonline{vishay2023}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Gráfico da sensibilidade espectral por comprimento de onda}
+\end{figure}
+
+\subsubsection{Amplificador operacional LM324}
+
+O LM324 é um circuito integrado com quatro amplificadores operacionais independentes, projetado para operar com fonte de alimentação simples, em uma faixa de 3~V a 32~V. A faixa de tensão de modo comum na entrada inclui o terra, e a saída pode variar de 0~V até aproximadamente $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}. O componente possui 14 pinos: 12 destinados aos quatro amplificadores, um para a alimentação positiva ($V_{CC}$) e um para o terra (GND), conforme o esquema da \hyperref[fig:pinos_lm324]{Figura \ref{fig:pinos_lm324}}.
+
+Cada fotodiodo utiliza um único amplificador operacional, configurado como amplificador de transimpedância (\hyperref[subsec:eletronica]{Seção \ref{subsec:eletronica}}). Dessa forma, os 16 canais são atendidos por quatro circuitos integrados LM324.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Esquema de pinos do amplificador operacional LM324}
+    \includegraphics[width=0.6\linewidth]{figuras/componentes/lm324_esquema.png}
+    \label{fig:pinos_lm324}
+    \fonte{\citeonline{PHILIPS_SEMICONDUCTORS_1995}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema de pinos do amplificador operacional LM324}
+\end{figure}
+
+\subsubsection{Microcontrolador ESP32-S3}
+
+O ESP32-S3 é um microcontrolador da Espressif com CPU \textit{dual-core} de até 240~MHz \cite{expressif_esp32}. A placa de desenvolvimento utilizada (modelo N16R8) dispõe de 16~MB de memória \textit{flash} e 8~MB de PSRAM. O principal motivo da escolha é a quantidade de entradas analógicas: o ESP32-S3 integra dois conversores analógico-digitais (ADC1 e ADC2) do tipo SAR, com 10 canais cada e resolução de 12 bits, ou seja, 4096 níveis distintos \cite{espressif_adc_s3}.
+
+Para obter os 16 canais necessários, são utilizados canais dos dois conversores. Como o ADC2 é compartilhado com o módulo Wi-Fi, que tem prioridade sobre ele, as leituras do ADC2 podem falhar enquanto o Wi-Fi está ativo \cite{espressif_adc_s3}. Por esse motivo, o Wi-Fi permanece desativado no \textit{firmware}, e a comunicação com o computador é feita exclusivamente pela porta USB.
+
+\pendente{incluir tabela com a associação canal $\times$ GPIO (fotodiodo 1 a 16 $\rightarrow$ pino ADC) e o pino de dados da fita WS2812B}
+
+\subsection{Estrutura mecânica}
+
+A estrutura que sustenta os LEDs, os fotodiodos e a eletrônica é confeccionada em impressora 3D com filamento PLA (ácido polilático). Como a estrutura não está sujeita a cargas ou temperaturas elevadas, esse material é adequado ao protótipo. Para reduzir reflexões de luz no interior do anel, que alterariam as leituras dos fotodiodos, foi selecionado filamento preto fosco.
+
+\subsection{Software e ferramentas}
+
+O \textit{firmware} é desenvolvido na Arduino IDE, com o suporte às placas ESP32 e a biblioteca FastLED. O \textit{software} do computador é desenvolvido no Visual Studio Code, em Python 3.13, com as bibliotecas NumPy, para os cálculos; Tkinter, para a interface gráfica; e pySerial, para a comunicação serial com o microcontrolador. O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
+
+\section{Montagem do sistema}\label{sec:montagem}
+
+% Parágrafo adicionado por sugestão do professor Slongo
+
+A montagem do sistema compreende os elementos físicos do projeto. Na parte mecânica, a estrutura posiciona e fixa os emissores e detectores. Na parte eletrônica, o requisito principal é a correta seleção dos componentes que condicionam o sinal entregue às entradas do microcontrolador.
+
+\subsection{Mecânica}\label{subsec:mecanica}
+
+A primeira versão da estrutura, apresentada na proposta deste trabalho (\hyperref[fig:estrutura_antiga]{Figura \ref{fig:estrutura_antiga}}), posicionava o anel na horizontal. Na versão atual, a estrutura foi remodelada para se aproximar visualmente de um tomógrafo real e para acomodar a eletrônica na própria base.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Primeira versão da estrutura do tomógrafo (proposta)}
+    \includegraphics[width=0.6\linewidth]{figuras/estrutura/tomografo_estrutura_old.png}
+    \label{fig:estrutura_antiga}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Primeira versão da estrutura do tomógrafo (proposta)}
+\end{figure}
+
+O tomógrafo computadorizado possui uma estrutura visual característica: um anel (\textit{gantry}) por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
+
+O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada. Os componentes ficam recuados em fendas na parede interna, o que melhora o acabamento e reduz a incidência de luz refletida e de luz ambiente lateral sobre os fotodiodos. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Modelo estrutural do tomógrafo sem tampas}
+    \includegraphics[width=0.4\linewidth]{figuras/estrutura/tomografo_estrutura_sem_tampas.png}
+    \label{fig:estrutura_tomografo_sem_tampas}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modelo estrutural do tomógrafo sem tampas}
+\end{figure}
+
+Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se encaixam na estrutura principal: uma que envolve o anel e oculta as conexões dos LEDs e dos fotodiodos (\hyperref[fig:tomografo_estrutura_tampas]{Figura \ref{fig:tomografo_estrutura_tampas}.a}) e outra que fecha a base, ocultando o microcontrolador e a placa dos amplificadores (\hyperref[fig:tomografo_estrutura_tampas]{Figura \ref{fig:tomografo_estrutura_tampas}.b}). A \hyperref[fig:tomografo_estrutura]{Figura \ref{fig:tomografo_estrutura}} mostra o conjunto montado.
+
+\begin{figure}[!htb]
+    \caption{Tampas de ocultação (a) do anel (b) da base}
+    \centering
+    \includegraphics[width=0.85\linewidth]{figuras/estrutura/tomografo_estrutura_tampas.png}
+    \label{fig:tomografo_estrutura_tampas}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Tampas de ocultação (a) do anel (b) da base}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Modelo estrutural do tomógrafo com as tampas}
+    \includegraphics[width=0.35\linewidth]{figuras/estrutura/tomografo_estrutura.png}
+    \label{fig:tomografo_estrutura}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modelo estrutural do tomógrafo com as tampas}
+\end{figure}
+
+A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel e a eletrônica instalada na base.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
+    \begin{tabular}{cc}
+        \includegraphics[width=0.42\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios.png} &
+        \includegraphics[width=0.42\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios_2.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:prototipo_montado}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
+\end{figure}
+
+\pendente{foto do protótipo finalizado, com as tampas}
+
+\subsection{Eletrônica}\label{subsec:eletronica}
+
+O fotodiodo BPW34 fornece uma corrente elétrica muito baixa, na ordem de nanoamperes a microamperes. Para que o sinal seja lido pelo microcontrolador, essa corrente precisa ser convertida em uma tensão dentro da faixa de entrada do conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo, conforme a \hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Esquema do amplificador de transimpedância}
+    \includegraphics[width=0.45\linewidth]{figuras/eletronica/tia_circuito.png}
+    \label{fig:transimpedenacia_esquema}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema do amplificador de transimpedância}
+\end{figure}
+
+A entrada não inversora do amplificador é ligada ao terra e, pela realimentação negativa, a entrada inversora é mantida no mesmo potencial (terra virtual). Assim, o fotodiodo opera sem polarização (modo fotovoltaico), o que minimiza a corrente de escuro. A fotocorrente ($I_{ph}$) flui pelo resistor de realimentação ($R_f$), e a tensão de saída é dada pela \hyperref[eq:transimp_formula]{Equação \ref{eq:transimp_formula}}, com o fotodiodo orientado de modo que a saída seja positiva.
+
+\begin{equation}
+    V_{out} = I_{ph} \cdot R_f
+    \label{eq:transimp_formula}
+\end{equation}
+
+\noindent onde: \\
+\hspace*{1.5em} $V_{out}$ — tensão de saída do amplificador (V); \\
+\hspace*{1.5em} $I_{ph}$ — fotocorrente gerada pelo fotodiodo (A); \\
+\hspace*{1.5em} $R_f$ — resistência de realimentação ($\Omega$).
+\vspace{1em}
+
+Foi utilizado $R_f = 1$~M$\Omega$, que gera 1~V para cada microampere de fotocorrente. Em paralelo ao resistor, o capacitor $C_f = 22$~pF garante a estabilidade do amplificador e forma um filtro passa-baixas, cuja frequência de corte é dada pela \hyperref[eq:freq_corte_tia]{Equação \ref{eq:freq_corte_tia}}.
+
+\begin{equation}
+    f_c = \frac{1}{2\pi R_f C_f} = \frac{1}{2\pi \cdot 1\,\text{M}\Omega \cdot 22\,\text{pF}} \approx 7{,}2\ \text{kHz}
+    \label{eq:freq_corte_tia}
+\end{equation}
+
+Essa frequência de corte atenua ruídos de alta frequência e ainda é muito superior à taxa com que os LEDs são alternados, de modo que não limita a velocidade de aquisição.
+
+Os amplificadores são alimentados com 3,3~V, fornecidos pelo regulador da própria placa do ESP32-S3. Essa escolha simplifica a montagem, dispensa fontes adicionais e reduz a quantidade de fios, além de garantir que a tensão de saída nunca ultrapasse o limite de entrada do microcontrolador. Em contrapartida, como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil de saída fica em aproximadamente 0 a 1,8~V. Com $R_f = 1$~M$\Omega$, a saída satura para fotocorrentes acima de aproximadamente 1,8~$\mu$A.
+
+A redução da faixa útil não compromete o objetivo do trabalho. O tomógrafo é destinado a objetos opacos, e a informação essencial de cada medição é distinguir o caminho obstruído (sombra) do caminho livre (luz direta). Testes realizados durante a montagem mostraram que essa diferença é claramente visível nas leituras. Um amplificador operacional com saída \textit{rail-to-rail} aproveitaria toda a faixa do conversor e é indicado como melhoria em trabalhos futuros.
+
+\pendente{definir a atenuação do ADC no \textit{firmware} de forma compatível com a faixa de 0 a 1,8~V e citar o valor aqui}
+
+% A camada de amplificação de tensão (segundo estágio) prevista no TCC1 foi removida:
+% o próprio amplificador de transimpedância, com Rf = 1 MOhm, já entrega a tensão necessária.
+
+\subsection{Testes preliminares}\label{subsec:testes_preliminares}
+
+Na fase de proposta deste trabalho, foram realizados testes para validar a combinação entre o fotodiodo BPW34 e os LEDs da fita WS2812B. O fotodiodo, embora seja amplamente utilizado para infravermelho próximo, também responde na região da luz visível \cite{vishay2023}, o que torna sua escolha adequada. Nesses testes, com 10~cm de distância entre emissor e receptor, a leitura alcançou cerca de 91\% do valor obtido sob exposição máxima à luz (3~V frente a 3,3--3,4~V). Esses testes, contudo, foram realizados com uma montagem anterior, com dois estágios de amplificação.
+
+\pendente{repetir a medição na montagem atual (anel de 7,5~cm, TIA único com LM324 em 3,3~V): tensão de saída no escuro, com luz ambiente e com o LED oposto aceso; o valor percentual deve ser atualizado}
+
+Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente.
+
+\section{Procedimento de aquisição dos dados}\label{sec:aquisicao}
+
+Esta etapa descreve como o microcontrolador obtém os dados de um corte. É necessário que a emissão e a leitura estejam sincronizadas, para evitar o envio de informações incorretas ao \textit{software} de reconstrução.
+
+\subsection{Sequência de operação}
+
+A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} apresenta a sequência de operações para a coleta de um sinograma completo.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
+    \includegraphics[width=1\linewidth]{figuras/eletronica/fluxograma_sinograma.png}
+    \label{fig:fluxograma_hard_micro}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
+\end{figure}
+
+O processo começa com o acendimento do LED correspondente à posição atual. A luz que atravessa a região central do anel atinge os fotodiodos, cujas correntes são convertidas em tensão pelos amplificadores de transimpedância e lidas pelas 16 entradas analógicas do microcontrolador. Os valores são armazenados em um vetor de números inteiros e enviados ao \textit{software}. O processo se repete para cada um dos 16 LEDs; ao final da sequência, as 256 medições formam o sinograma do corte.
+
+\subsection{Sincronização}
+
+O acendimento do LED e a leitura dos fotodiodos precisam ocorrer de forma sincronizada, o que evita leituras durante a transição entre emissores. Falhas isoladas não comprometem significativamente o resultado, mas falhas repetidas causariam inconsistências visíveis na reconstrução.
+
+A sincronização é realizada no próprio \textit{firmware}: após acender um LED, o microcontrolador aguarda a estabilização do sinal, realiza um conjunto de leituras de cada canal e calcula a média, que é o valor enviado ao \textit{software}. Somente então o próximo LED é acionado.
+
+\pendente{tempo de estabilização após o acendimento e número de leituras por média}
+
+\subsection{Calibração}\label{subsec:calibracao}
+
+A calibração minimiza o efeito da luz ambiente e das diferenças entre os canais. Antes da tomografia, o sistema realiza duas coletas sem objeto no anel: uma com todos os LEDs desligados, que fornece a referência de escuro de cada canal, e outra com os LEDs acionados na configuração selecionada pelo usuário, que fornece a referência de luz máxima. Recomenda-se utilizar a intensidade máxima dos LEDs, para ampliar a faixa de valores possíveis. Com essas duas referências, o \textit{software} normaliza as medições, de modo que a luz que não é originada pelos emissores seja tratada como ausência de luz. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado de 4$\times$4.
+
+\begin{figure}[!h]
+    \centering
+    \caption{Modo de calibração de sensores com LEDs (a) ligados (b) desligados}
+    \includegraphics[width=0.8\linewidth]{figuras/eletronica/calibracao.png}
+    \label{fig:calib_fotodiodos}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modo de calibração de sensores com LEDs (a) ligados (b) desligados}
+\end{figure}
+
+\subsection{Comunicação com o computador}\label{subsec:comunicacao}
+
+Os dados são transmitidos ao computador por comunicação serial através da porta USB do ESP32-S3, a mesma que alimenta o sistema. A comunicação sem fio foi descartada por dois motivos: o protótipo já depende do cabo USB para alimentação, e o uso do Wi-Fi impediria a leitura dos canais do ADC2. O volume de dados é pequeno (256 medições por corte), de modo que a velocidade da comunicação serial não limita o sistema.
+
+\pendente{taxa de transmissão (\textit{baud rate}) e formato do pacote de dados (texto ou binário, início/fim de quadro)}
+
+\section{Processamento dos dados}\label{sec:processamento}
+
+O processamento computacional mais intenso é realizado no computador, e não no microcontrolador, que tem capacidade de processamento limitada. O microcontrolador fica responsável apenas pela aquisição e pelo envio dos dados.
+
+\subsection{Formação do sinograma}
+
+O sinograma é formado no \textit{software} à medida que os dados são recebidos. Cada conjunto de 16 leituras, correspondente a um LED aceso, é normalizado com os valores de calibração e incorporado ao sinograma de forma contínua. Essa abordagem distribui o uso do processador ao longo da aquisição, em vez de concentrá-lo em um único momento.
+
+\subsection{Reconstrução}
+
+Após a aquisição de um corte, o \textit{software} reconstrói a imagem pelo algoritmo de retroprojeção filtrada, apresentado na \hyperref[cap:referencial]{fundamentação teórica}, e exibe o resultado na janela de visualização.
+
+\pendente{descrever a implementação: tamanho da matriz de reconstrução, filtro utilizado e como as posições dos LEDs e fotodiodos no anel são mapeadas para as projeções}
+
+\subsection{Empilhamento de cortes e visualização tridimensional}\label{subsec:empilhamento}
+
+Como o anel é fixo, cada aquisição fornece a imagem de um único corte do objeto. Para formar uma representação tridimensional, o usuário desloca o objeto (ou o próprio dedo) através do anel entre aquisições sucessivas, e o \textit{software} empilha os cortes obtidos. Esse procedimento é intencionalmente manual: ele evidencia, de forma didática, por que tomógrafos reais movimentam o paciente ou o conjunto emissor-detector durante o exame.
+
+\pendente{descrever como os cortes são empilhados e exibidos (espaçamento considerado entre cortes, forma de visualização)}
+
+\subsection{Interface gráfica}
+
+A interface foi projetada com foco educativo, alinhada ao objetivo do trabalho. Ela permite ajustar os parâmetros de emissão de luz, como o intervalo entre o acendimento dos LEDs, a cor (por valores RGB) e a intensidade luminosa, e observar como essas configurações afetam a tomografia. A interface também oferece botões para calibração, início da tomografia e visualização do sinograma e da imagem reconstruída.
+
+As \hyperref[fig:interface_cores]{Figuras \ref{fig:interface_cores}} e \ref{fig:interface_reconst} apresentam a versão inicial da interface: a primeira permite alterar a cor e a intensidade dos LEDs, e a segunda reúne os botões de calibração e de início da tomografia e as áreas de exibição do sinograma e da imagem reconstruída. As imagens pixeladas da \hyperref[fig:interface_reconst]{Figura \ref{fig:interface_reconst}} são apenas ilustrativas.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Versão inicial da interface gráfica para modificação de cores dos LEDs}
+    \includegraphics[width=0.38\linewidth]{figuras/software/interface_cores.png}
+    \label{fig:interface_cores}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial da interface gráfica para modificação de cores dos LEDs}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
+    \includegraphics[width=0.38\linewidth]{figuras/software/interface_reconst.png}
+    \label{fig:interface_reconst}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
+\end{figure}
+
+\pendente{substituir pelas capturas de tela da interface final}
+
+\section{Protocolo de ensaios}\label{sec:protocolo_ensaios}
+
+Para avaliar o protótipo, são realizados os ensaios a seguir, cujos resultados são apresentados no \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}}.
+
+\begin{enumerate}
+    \item \textbf{Caracterização dos canais}: leitura dos 16 canais no escuro, com luz ambiente e com o LED oposto aceso, sem objeto no anel, para avaliar a faixa útil e a uniformidade entre canais.
+    \item \textbf{Calibração}: obtenção das referências de escuro e de luz máxima e verificação da normalização.
+    \item \textbf{Sinogramas de objetos conhecidos}: aquisição com objetos opacos de forma e posição conhecidas (por exemplo, hastes cilíndricas de diâmetros diferentes em posições diferentes do anel).
+    \item \textbf{Reconstrução bidimensional}: comparação entre a imagem reconstruída e a forma e a posição reais dos objetos.
+    \item \textbf{Empilhamento tridimensional}: aquisição de cortes sucessivos de um objeto deslocado manualmente através do anel.
+    \item \textbf{Limitações}: menor objeto detectável, tempo de aquisição de um corte e repetibilidade das leituras.
+\end{enumerate}
+
+\pendente{definir os objetos de teste (materiais, diâmetros e posições) e o número de repetições}

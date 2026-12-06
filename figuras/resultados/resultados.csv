@@ -1,0 +1,7 @@
+teste;arquivo;frase;forma;rotulo;cx_mm;cy_mm;opacidade;erro_T;raios_validos;fotodiodos_descartados
+sugador_de_solda;2026-12-06_153517/002_objeto_sugador de solda.json;Objeto quadrado de ~15 mm de lado, no centro.;quadrado;Quadrado, ~15 mm de lado;1.9;-4.2;0.94;0.034;119;14 15
+borrifador_de_vidro;2026-12-06_153517/004_objeto_Borrifador de vidro.json;Objeto redondo de ~41 mm, no centro.;circulo;Redondo, ~41 mm;1.5;-1.8;0.89;0.062;95;7 8
+placa_ilhada;2026-12-06_153517/006_objeto_Placa ilhada.json;2 objetos detectados (a estimativa de forma supõe um só).;elipse;Oval, ~49 × 8 mm;-0.6;-6.1;0.90;0.188;122;7
+pote_de_fluxo;2026-12-06_153517/009_objeto_Pote de fluxo de solda.json;Objeto retangular de ~51 × 39 mm, no centro.;retangulo;Retangular, ~51 × 39 mm;0.9;1.1;0.98;0.100;99;5 7
+controle_remoto_teste1;2026-12-06_153517/011_objeto.json;Objeto redondo de ~41 mm, a 10 mm do centro, para baixo.;circulo;Redondo, ~41 mm;-0.2;-9.8;0.96;0.133;107;
+controle_remoto_teste2;2026-12-06_153517/012_objeto_Controle remoto.json;Objeto retangular de ~37 × 23 mm, no centro.;retangulo;Retangular, ~37 × 23 mm;-0.2;-2.7;0.98;0.174;107;

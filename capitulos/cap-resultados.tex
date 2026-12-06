@@ -1,0 +1,119 @@
+\chapter{Resultados e discussão}\label{cap:resultados}
+
+% ATENÇÃO: os valores e figuras deste capítulo são EXEMPLOS DE ESTRUTURA.
+% Substitua cada \pendente{} e cada "--" pelos dados reais dos ensaios descritos
+% na Seção "Protocolo de ensaios" (cap-materiais-e-metodos.tex).
+
+Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}, na mesma ordem em que foram definidos.
+
+\pendente{capítulo em estrutura: tabelas com ``--'' e quadros vermelhos devem ser substituídos pelos dados reais}
+
+\section{Caracterização dos canais de leitura}\label{sec:res_caracterizacao}
+
+A \hyperref[tab:caracterizacao_canais]{Tabela \ref{tab:caracterizacao_canais}} apresenta a tensão de saída de cada canal em três condições, sem objeto no anel: no escuro, com luz ambiente e com o LED oposto aceso.
+
+\begin{table}[!htb]
+\centering
+\caption{Tensão de saída dos canais sem objeto no anel}
+\begin{tabular}{cccc}
+\toprule
+Canal & Escuro (V) & Luz ambiente (V) & LED oposto aceso (V) \\ \midrule
+1  & -- & -- & -- \\
+2  & -- & -- & -- \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+16 & -- & -- & -- \\ \midrule
+Média $\pm$ desvio padrão & -- & -- & -- \\ \bottomrule
+\end{tabular}
+\label{tab:caracterizacao_canais}
+\fonte{Autoria própria}
+\end{table}
+
+\pendente{discutir a faixa útil obtida (comparar com o limite teórico de cerca de 1,8~V) e a diferença entre canais}
+
+\section{Calibração}\label{sec:res_calibracao}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Leituras dos 16 canais antes e depois da calibração}
+    \figurapendente{0.8\linewidth}{5cm}{gráfico de barras: leitura bruta e normalizada por canal}
+    \label{fig:res_calibracao}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Leituras dos 16 canais antes e depois da calibração}
+\end{figure}
+
+\pendente{discutir o efeito da normalização sobre a uniformidade dos canais}
+
+\section{Sinogramas de objetos conhecidos}\label{sec:res_sinogramas}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Sinogramas obtidos com objetos de teste (a) objeto centralizado (b) objeto deslocado}
+    \figurapendente{0.4\linewidth}{4.5cm}{(a) sinograma 16$\times$16}\hspace{0.05\linewidth}%
+    \figurapendente{0.4\linewidth}{4.5cm}{(b) sinograma 16$\times$16}
+    \label{fig:res_sinogramas}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Sinogramas obtidos com objetos de teste}
+\end{figure}
+
+\pendente{relacionar o padrão do sinograma com a posição do objeto, como na Figura~\ref{fig:sinograma_quadrado_bola}}
+
+\section{Reconstrução bidimensional}\label{sec:res_reconstrucao2d}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Objeto real e imagem reconstruída (a) objeto (b) reconstrução por retroprojeção filtrada}
+    \figurapendente{0.4\linewidth}{4.5cm}{(a) foto do objeto no anel}\hspace{0.05\linewidth}%
+    \figurapendente{0.4\linewidth}{4.5cm}{(b) imagem reconstruída}
+    \label{fig:res_reconstrucao}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Objeto real e imagem reconstruída}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Comparação entre objetos de teste e reconstruções}
+\begin{tabular}{cccc}
+\toprule
+Objeto & Diâmetro real (mm) & Posição real & Detectado na reconstrução? \\ \midrule
+A & -- & -- & -- \\
+B & -- & -- & -- \\
+C & -- & -- & -- \\ \bottomrule
+\end{tabular}
+\label{tab:res_reconstrucao}
+\fonte{Autoria própria}
+\end{table}
+
+\section{Empilhamento de cortes e visualização tridimensional}\label{sec:res_3d}
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Visualização tridimensional obtida pelo empilhamento de cortes}
+    \figurapendente{0.6\linewidth}{5cm}{captura da visualização 3D no \textit{software}}
+    \label{fig:res_3d}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Visualização tridimensional obtida pelo empilhamento de cortes}
+\end{figure}
+
+\pendente{discutir a influência do deslocamento manual na forma 3D obtida (aspecto didático)}
+
+\section{Limitações do protótipo}\label{sec:res_limitacoes}
+
+\begin{table}[!htb]
+\centering
+\caption{Desempenho do protótipo}
+\begin{tabular}{lc}
+\toprule
+Parâmetro & Valor \\ \midrule
+Menor objeto detectável (mm) & -- \\
+Tempo de aquisição de um corte (s) & -- \\
+Variação entre repetições (\%) & -- \\ \bottomrule
+\end{tabular}
+\label{tab:res_limitacoes}
+\fonte{Autoria própria}
+\end{table}
+
+\pendente{discutir: resolução limitada a 16$\times$16, faixa de saída de 1,8~V, sensibilidade à luz ambiente}
+
+\section{Custo do protótipo}\label{sec:res_custo}
+
+\pendente{total do protótipo e comparação qualitativa com equipamentos comerciais; a tabela detalhada fica no Apêndice~\ref{ap:apendicec}}

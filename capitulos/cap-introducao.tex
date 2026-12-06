@@ -1,0 +1,45 @@
+\chapter{Introdução}\label{cap:introducao}
+
+%O tomógrafo é, na sociedade contemporânea, uma tecnologia que, embora amplamente utilizada, ainda é percebido como complexo e, ao mesmo tempo, quase banalizado devido ao seu uso cotidiano. Isso levanta uma reflexão: será que todos compreendem o funcionamento desses equipamentos ou simplesmente não se dedicam a questioná-los? Assim como seu desenvolvimento não ocorreu de forma repentina, compreender seu funcionamento também não é algo trivial.
+
+% Talvez alguns ajustes ainda sejam necessários, sinto que preciso adequar melhor o leitor ao entendimento do tomógrafo
+
+Uma das descobertas mais importantes dos últimos séculos foram as ondas eletromagnéticas, que estabeleceram inúmeras possibilidades de desenvolvimento tecnológico. Em 1865, James Clerk Maxwell publicou um artigo que trouxe à tona a existência teórica dos campos eletromagnéticos \cite{MaxwelTheory}. Logo em seguida, em 1888, Heinrich Hertz comprovou experimentalmente a existência desses campos invisíveis \cite{HertzPratica}.
+
+As ondas eletromagnéticas são geradas por perturbações dos campos elétrico e magnético, e transportam energia enquanto se propagam à velocidade da luz.
+Essas ondas podem ter diferentes frequências e são classificadas em um espectro dependendo da faixa em que se encontram. Um exemplo é a luz visível, que corresponde à faixa de aproximadamente $400 \; THz$ (vermelho) a $790 \; THz$ (violeta).
+
+As ondas eletromagnéticas estão presentes em praticamente todas as áreas da vida moderna: possibilitam explorações espaciais \cite{t_1972_magnetic}, estudos oceânicos \cite{tyler_1998_propagation} e até a observação interna do corpo humano, tudo isso sem a necessidade de intervenção física. Além disso, são amplamente utilizadas em áreas como telecomunicações e ciências ambientais, demonstrando um potencial científico extraordinário.
+
+No campo da medicina, o uso dessas ondas permite a reconstrução de imagens internas do corpo humano sem a necessidade de procedimentos invasivos, revolucionando os métodos de diagnóstico e tornando o processo muito mais seguro e eficiente, tanto para pacientes quanto para profissionais da saúde. Já na área de pesquisa, outras faixas do espectro podem ser utilizadas. Um exemplo é o trabalho de \cite{vendruscolo2016}, que desenvolveu um tomógrafo óptico de luz infravermelha (não visível), capaz de identificar bolhas de ar presentes em tubulações que transportam água-ar, com foco no petróleo que apresenta certa opacidade.
+
+O tomógrafo é um equipamento contemporâneo que permitiu a humanidade compreender mais profundamente sobre a estrutura anatômica do ser humano e de outros animais. Somado à isso, possibilita a visualização interna eficaz de bagagens e bolsas, contribuindo para o aprimoramento da segurança em locais como aeroportos, portos, entre outros. Embora essa tecnologia seja muito empregada, a exclusividade operacional de tomógrafos por organizações especializadas faz com que muitos ignorem seu funcionamento e acreditem que a complexidade os impossibilitará de entendê-la. Mas isso não necessariamente é verdade, a tecnologia do funcionamento de um tomógrafo pode ser acessível e compreensível.
+
+Durante discussões sobre o tema, tornou-se evidente a curiosidade que o conceito de tomografia desperta. Quando questionado por colegas sobre o que seria um “tomógrafo óptico”, a dúvida recorrente é “Como funciona um tomógrafo?”, isso revelou o ponto central deste trabalho: transformar a tomografia, muitas vezes vista como algo distante e técnico, em algo compreensível, visual e interativo. E apesar dos avanços tecnológicos, o alto custo e a complexidade tecnológica desses equipamentos tornam seu funcionamento pouco acessível fora de ambientes especializados. Esse distanciamento motivou o desenvolvimento de um protótipo de tomógrafo óptico com fins educacionais e experimentais.
+
+\section{Objetivos}
+
+\subsection{Objetivo geral}\label{subsec:objetivoGeral}
+
+Desenvolver um tomógrafo que utiliza luz visível como onda eletromagnética para a reconstrução de  imagens de objetos opacos nesse espectro, visando demonstrar de modo simples o comportamento de aparelhos que realizam este procedimento.
+
+\subsection{Objetivos específicos}\label{subsec:objetivosEspecificos}
+
+\begin{itemize}
+
+\item Projetar um circuito eletrônico de baixo custo, baseado no microcontrolador ESP32-S3, para acionar os emissores e condicionar o sinal dos receptores ópticos.
+
+\item Desenvolver um \textit{firmware} para controlar a sequência de emissão, realizar a leitura dos sensores e enviar os dados ao computador por comunicação serial USB.
+
+\item Desenvolver um \textit{software} para interpretar os dados, reconstruir as imagens bidimensionais dos cortes, empilhá-las em uma visualização tridimensional e permitir ajustes de emissão.
+
+\item Realizar testes para identificar as limitações do tomógrafo com diferentes objetos.
+\end{itemize}
+
+\section{Justificativa}\label{sec:justificativa}
+
+Os tomógrafos são dispositivos que, além de serem caracterizados pelo alto custo, têm como principal aplicação o uso profissional, não disponíveis para ambientes de estudo ou experimentação. Dessa forma, torna-se difícil o acesso a esses equipamentos para análise de funcionamento e aprimoramento da visualização. Além disso, os tomógrafos profissionais não operam no espectro da luz visível, o que limita significativamente fatores educacionais para o aparelho. Quando a radiação utilizada é invisível aos olhos humanos, a percepção do funcionamento também se torna restrita, dificultando o aprendizado prático.
+
+Outro fator que justifica o desenvolvimento de um tomógrafo óptico é a necessidade de cuidados extremos no manuseio dos tomógrafos profissionais de raios-X, o que exige a realização de cursos especializados antes de seu uso prático. Esses cuidados visam garantir a segurança do operador e a integridade do equipamento, dada a complexidade dos processos envolvidos. Por outro lado, o tomógrafo desenvolvido neste trabalho não apresenta essas limitações, sendo uma tecnologia inclusiva e sem riscos, o que facilita o entendimento prático de seu funcionamento.
+
+Somado a essas vantagens, há um aspecto crucial para o desenvolvimento: embora o tomógrafo proposto seja de menor porte em comparação aos modelos profissionais, ele mantém, de forma eficaz, a representação algorítmica necessária para a compreensão dos processos de tomografia. Isso significa que, mesmo com um equipamento mais acessível, o usuário pode observar e compreender os princípios fundamentais da técnica, sem perder a precisão e a abordagem tecnicista que são características dos tomógrafos profissionais.

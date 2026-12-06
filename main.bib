@@ -1,0 +1,299 @@
+%%%% REFERÊNCIAS
+%%
+%% Conjunto padronizado de elementos descritivos retirados de um documento, que permite sua identificação individual.
+%%
+%% Cada entrada no arquivo BibTeX segue um formato padrão. Este formato muda ligeiramente baseado no tipo de entrada, mas a sintaxe
+%% continua a mesma.
+%%
+%% O rótulo de cada entrada não pode conter caracteres especiais, acentuados ou cedilha.
+%%
+%% A formatação do texto no campo "AUTHOR" deve obedecer algumas regras:
+%%   - Acento agudo:        "á = {\'a}".
+%%   - Acento crase:        "à = {\`a}".
+%%   - Acento til:          "ã = {\~a}".
+%%   - Acento circunflexo:  "ê = {\^e}".
+%%   - Acento trema:        "ü = {\"u}".
+%%   - Acento na letra i:   "í = {\'\i}".
+%%   - Cedilha:             "ç = {\c{c}}".
+%%   - Sobrenome composto:  "Santos, Filho, Jos{\'e} C. S.; da Silva, Erivanildo Lopes".
+%%   - Nome de organização: "{\mbox IONA Technologies PLC}".
+%%
+%% A formatação do texto no campo "TITLE" deve obedecer algumas regras (também válidas para o texto no campo "AUTHOR"):
+%%   - MAIÚSCULAS: "REAL = {REAL}".
+%%   - Minúsculas: "real = {real}".
+%%   - CamelCase:  "Real = {R}eal".
+
+%% TIPOS DE ENTRADA
+%%
+%% Ao inserir uma referência no banco de dados, a primeira coisa a decidir é o tipo de entrada. Existem vários tipos de entrada, mas
+%% não são completas, porém são suficientes para o BibTeX fornecer entradas para lidar com praticamente qualquer tipo de referência
+%% razoavelmente bem.
+
+%% ARTICLE - Um artigo de um jornal ou revista.
+%%   - Campos requeridos: AUTHOR, TITLE, JOURNAL e YEAR.
+%%   - Campos opcionais: VOLUME, NUMBER, PAGES, MONTH e NOTE.
+
+% SEBRAE. Entenda a importância da normalização para o seu negócio. Normas técnicas. 8 jan. 2016. Disponível em: http://www.sebrae.com.br/sites/PortalSebrae/artigos/entenda-a-importancia-da-normalizacao-para-o-seu-negocio. Acesso em: 11 mar. 2025. (Modelo de referência: material disponível na Internet).
+
+// Fundo do oceano
+@article{tyler_1998_propagation,
+  author = {Tyler, Robert H. and Sanford, Thomas B. and Unsworth, Martyn J.},
+  month = {07},
+  pages = {967-987},
+  title = {Propagation of electromagnetic fields in the coastal ocean with applications to underwater navigation and communication},
+  doi = {10.1029/98rs00748},
+  urldate = {2021-05-04},
+  volume = {33},
+  year = {1998},
+  journal = {Radio Science}
+}
+
+// Citação sobre a utilização de ondas eletromagnéticas na nasa
+@misc{t_1972_magnetic,
+  author = {Russel, C. T.},
+  title = {Magnetic and electric waves in space.},
+  url = {https://ntrs.nasa.gov/citations/19730029053},
+  urldate = {2025-10-14},
+  year = {1972},
+  organization = {Nasa.gov}
+}
+
+@article{MaxwelTheory,
+author = {Maxwell, James Clerk },
+title = {VIII. A dynamical theory of the electromagnetic field},
+journal = {Philosophical Transactions of the Royal Society of London},
+volume = {155},
+number = {},
+pages = {459-512},
+year = {1865},
+doi = {10.1098/rstl.1865.0008}
+}
+
+@article{HertzPratica,
+    author = {Mulligan, Joseph F.},
+    title = {Heinrich Hertz and the Development of Physics},
+    journal = {Physics Today},
+    volume = {42},
+    number = {3},
+    pages = {50-57},
+    year = {1989},
+    month = {03},
+    abstract = {The discovery that electromagnetic radiation in the microwave and radio regions of the spectrum displays the same basic behavior as visible light—reflection, refraction, diffraction, interference, polarization—was made in Karlsruhe in 1888 by Heinrich Rudolf Hertz. Some special events last year marked the centennial of Hertz's momentous discovery. The Technical University in Karlsruhe, at which Hertz did his electromagnetic research, held a symposium on Hertz and the consequences of his work, and devoted one complete volume of its publication Fridericiana to him. In the US, the Microwave Theory and Techniques Society of the Institute of Electrical and Electronics Engineers held a symposium in New York City to celebrate Hertz's achievements. On display at this meeting, from the Science Museum in London, was a refurbished set of replicas of Hertz's original apparatus. These replicas were exhibited at the MIT Museum in Cambridge, Massachusetts, before returning to London late last year.},
+    issn = {0031-9228},
+    doi = {10.1063/1.881211},
+    url = {https://doi.org/10.1063/1.881211},
+    eprint = {https://pubs.aip.org/physicstoday/article-pdf/42/3/50/8301047/50_1_online.pdf},
+}
+
+
+%Autor que citou datas das descobertas das ondas eletromagnéticas e explicou sobre elas
+@ARTICLE{Faro1995,
+    AUTHOR = {M. de Abreu Faro},
+    TITLE = {Heinrich {H}ertz: Vida, obra e repercussões},
+    JOURNAL = {Gazeta de F\'isica},
+    YEAR = {1995},
+    VOLUME   = {18},
+    PAGES    = {22--27},
+    URLACCESSDATE = {30 fev. 2025}
+}
+
+@ARTICLE{tomografoBaggage,
+    author={Mery, Domingo and Saavedra, Daniel and Prasad, Mukesh},
+    journal={IEEE Access}, 
+    title={X-Ray Baggage Inspection With Computer Vision: A Survey}, 
+    year={2020},
+    volume={8},
+    number={},
+    pages={145620-145633},
+    keywords={Inspection;X-ray imaging;Computer vision;Testing;Explosives;Object recognition;X-ray testing;computer vision;machine learning;deep learning;baggage inspection},
+    doi={10.1109/ACCESS.2020.3015014},
+    URLACCESSDATE = {30 jan. 2025}
+}
+
+%História da tomografia computadorizada
+@article{carvalho2007historia,
+    title={Hist{\'o}ria da tomografia computadorizada},
+    author={Carvalho, Antonio Carlos Pires and others},
+    journal={Rev imagem},
+    volume={29},
+    number={2},
+    pages={61--6},
+    year={2007},
+    URLACCESSDATE = {2 fev. 2025}
+}
+
+%Revolução da medicina pelo tomógrafo
+@article{rubin2014computed,
+    title={Computed tomography: revolutionizing the practice of medicine for 40 years},
+    author={Rubin, Geoffrey D},
+    journal={Radiology},
+    volume={273},
+    number={2S},
+    pages={S45--S74},
+    year={2014},
+    publisher={Radiological Society of North America},
+    URLACCESSDATE = {4 fev. 2025}
+}
+
+%Tese professor Tiago - Estado da Arte
+@phdthesis{vendruscolo2016,
+    author  = {Vendruscolo, Tiago Piovesan},
+    title   = {Técnicas Ópticas no Infravermelho para Investigação de Escoamentos Multifásicos},
+    school  = {Universidade Tecnológica Federal do Paraná},
+    year    = {2016},
+    address = {Curitiba},
+    pages   = {127},
+    URLACCESSDATE = {6 fev. 2025}
+}
+
+% Site do prêmio nobel da descoberta dos raios-X
+@misc{pietzsch_2019,
+  author = {Pietzsch, Joachim},
+  title = {The Nobel Prize in Physics 1901},
+  url = {https://www.nobelprize.org/prizes/physics/1901/perspectives/},
+  year = {2019},
+  organization = {NobelPrize.org}
+}
+
+% Citação para termo tomografia de Alessandro Vallebona
+@misc{gryglewski_2024,
+  author = {Gryglewski, Ryszard W. },
+  month = {10},
+  title = {The history of tomography - Agency for Health Technology Assessment and Tariff System},
+  url = {https://www.aotm.gov.pl/en/scientific-achievements-and-medical-technologies/history-of-medical-technology/the-history-of-tomography/},
+  year = {2024},
+  organization = {Agency for Health Technology Assessment and Tariff System}
+}
+
+% Imagem do sinograma
+@misc{takase_2023,
+  author = {Takase, Aya},
+  month = {01},
+  publisher = {Rigaku Americas - A Division of Rigaku Americas Holding},
+  title = {How Does CT Reconstruction Work?},
+  url = {https://rigaku.com/products/imaging-ndt/x-ray-ct/learning/blog/how-does-ct-reconstruction-work#try-hands-on-exercises},
+  urldate = {2025-11-15},
+  year = {2023},
+  organization = {Rigaku.com}
+}
+
+% Imagem da luz visível
+@inbook{inbook,
+author = {Edson Chaves, Bruno and Silva, Leyde Nayane and Cortez, Priscila},
+year = {2021},
+month = {07},
+pages = {153-165},
+title = {Atuação e potencialidade da Anatomia Vegetal. In: Monteiro SS et al. (Org.). Apostila Botânica no Inverno 2021. São Paulo: Universidade de São Paulo, 2021, v. X, p. 153-165.},
+isbn = {978-65-88234-04}
+}
+
+% Datasheet led endereçavel
+@misc{worldsemi2020,
+  author       = {{World Semi}},
+  title        = {WS2812B-2020-V6 Intelligent control LED integrated light source},
+  year         = {2020},
+  url          = {https://www.alldatasheet.com/datasheet-pdf/view/1179113/WORLDSEMI/WS2812B.html},
+  note         = {Acessado em: 20 novembro 2025}
+}
+
+@misc{vishay2023,
+  author       = {{Vishay}},
+  title        = {Silicon PIN Photodiode},
+  year         = {2023},
+  url          = {https://www.vishay.com/docs/81521/bpw34.pdf},
+  note         = {Acessado em: 20 novembro 2025}
+}
+
+@misc{PHILIPS_SEMICONDUCTORS_1995,
+  author       = {{PHILIPS SEMICONDUCTORS}},
+  title        = {LM124/224/324/324A/SA534/LM2902: Low power quad op amps},
+  year         = {1995},
+  url          = {https://anklab.ru/Reference/Micro/PDF/lm124_philips.pdf},
+  note         = {Acessado em: 18 novembro 2026}
+}
+
+@misc{expressif_esp32,
+  author       = {{Espressif}},
+  title        = {ESP32-S3 Series - Datasheet Version 2.0},
+  year         = {2021},
+  url          = {https://documentation.espressif.com/esp32-s3_datasheet_en.pdf},
+  note         = {Acessado em: 20 novembro 2025}
+}
+
+# trabalhos similares
+@misc{michalisorfanakis_2024_tomography,
+  author = {Michalis Orfanakis, Greece},
+  publisher = {SONS - Science On Stage},
+  title = {Tomography in school – Optical CT Scanner with Lego and Arduino | Science On Stage Europe},
+  url = {https://www.science-on-stage.eu/material/tomography-school-optical-ct-scanner-lego-and-arduino},
+  year = {2024},
+  organization = {Science On Stage Europe}
+}
+
+@book{walker_2018_fundamentals,
+  author = {Walker, Jearl and Resnick, Robert and Halliday, David},
+  edition = {10},
+  publisher = {Wiley},
+  title = {Fundamentals of physics},
+  url = {https://elearn.daffodilvarsity.edu.bd/pluginfile.php/987150/mod_label/intro/fundamentals-of-physics-textbook.pdf},
+  year = {2018}
+}
+
+% LDR sensor de luz
+@misc{rathore_2020,
+  author = {Rathore, Abhimanyu},
+  month = {10},
+  title = {What Is Light Dependent Resistors (LDR)? | Basics},
+  url = {https://www.electronicsforu.com/technology-trends/learn-electronics/ldr-light-dependent-resistors-basics},
+  year = {2020},
+  organization = {Electronics For You}
+}
+
+% fotodiodo fonte de informações
+@misc{storr_2025_photodiode,
+  author = {Storr, Wayne},
+  month = {07},
+  title = {Photodiode Basics and Circuits},
+  url = {https://www.electronics-tutorials.ws/diode/photodiode.html},
+  year = {2025},
+  organization = {Basic Electronics Tutorials}
+}
+
+% fototransistor e fotodiodo informações
+@misc{pini_2022,
+  author = {Pini, Art},
+  month = {01},
+  publisher = {DigiKey's North American Editors},
+  title = {The Basics of Photodiodes and Phototransistors and How to Apply Them},
+  url = {https://www.digikey.com/en/articles/the-basics-of-photodiodes-and-phototransistors-and-how-to-apply-them},
+  year = {2022},
+  organization = {DigiKey}
+}
+
+@article{radon_1986,
+  author = {Radon, Johann},
+  month = {12},
+  pages = {170-176},
+  title = {On the determination of functions from their integral values along certain manifolds},
+  doi = {10.1109/tmi.1986.4307775},
+  urldate = {2020-04-08},
+  volume = {5},
+  year = {1986},
+  journal = {IEEE Transactions on Medical Imaging}
+}
+
+%Imagem de exemplo de tomografia
+@article{Olavo_Menin,
+author = {Menin, Olavo and Rolnik, Vanessa},
+year = {2010},
+month = {08},
+pages = {},
+title = {Tomografia de Impedância Elétrica: uma nova técnica de imageamento em medicina}
+}
+@misc{espressif_adc_s3,
+  author       = {{Espressif}},
+  title        = {ESP-IDF Programming Guide: Analog to Digital Converter (ADC) -- ESP32-S3},
+  year         = {2022},
+  url          = {https://docs.espressif.com/projects/esp-idf/en/v4.4/esp32s3/api-reference/peripherals/adc.html},
+  note         = {Acessado em: 3 dezembro 2026}
+}
