@@ -11,4 +11,39 @@
     \label{ap:apendiceb}
 
 \newpage
-\pendente{link do repositório (firmware da ESP32-S3 e software em Python) e trechos principais}
+\begin{revisao}
+Os códigos-fonte do \textit{firmware} e do \textit{software} desenvolvidos neste trabalho estão disponíveis, sob a licença MIT, no repositório:
+
+\begin{center}
+    \url{https://github.com/Brun0r0/optical_tomography}
+\end{center}
+
+O código fica no ramo principal (\textit{main}), organizado conforme a \hyperref[tab:repositorio]{Tabela \ref{tab:repositorio}}. O arquivo \texttt{LEIA-ME.md}, na raiz do repositório, descreve como compilar e gravar o \textit{firmware}, como preparar o ambiente Python e os comandos do protocolo de comunicação.
+
+\begin{table}[!htb]
+\centering
+\caption{Organização do repositório}
+\small
+\begin{tabular}{p{5.2cm}p{9.3cm}}
+\toprule
+Arquivo ou pasta & Conteúdo \\ \midrule
+\texttt{firmware/src/main.cpp} & \textit{Firmware} de aquisição do ESP32-S3: acionamento da fita de LEDs, leitura dos 16 fotodiodos, varreduras e protocolo de comunicação \\
+\texttt{firmware/platformio.ini} & Configuração do projeto no PlatformIO \\
+\texttt{firmware/diag/} & \textit{Firmwares} de diagnóstico dos canais \\
+\texttt{app/tomografo.py} & Programa principal, com a interface gráfica \\
+\texttt{app/gui/} & Janelas, gráficos e fontes de dados (placa, simulador e arquivo) \\
+\texttt{app/nucleo/anel.py} & Geometria do anel, raios e matriz do sistema \\
+\texttt{app/nucleo/calibracao.py} & Calibração com o anel vazio, máscara de raios válidos e transmitância \\
+\texttt{app/nucleo/reconstrucao.py} & Sinograma e métodos de reconstrução (LBP, SART e escultura) \\
+\texttt{app/nucleo/formas.py} & Ajuste de formas e frase do resultado \\
+\texttt{app/nucleo/simulador.py} & Simulador de varreduras com objetos virtuais \\
+\texttt{app/nucleo/serial\_io.py} e \texttt{dados.py} & Comunicação serial com a placa e gravação das medidas \\
+\texttt{app/testes/} & Testes automáticos do processamento, que não dependem da placa \\
+\texttt{app/coletar.py} & Coleta de medidas pela linha de comando \\
+\texttt{dados/} & Medidas gravadas dos ensaios \\
+\texttt{requirements.txt} & Bibliotecas Python necessárias \\ \bottomrule
+\end{tabular}
+\label{tab:repositorio}
+\fonte{Autoria própria}
+\end{table}
+\end{revisao}
