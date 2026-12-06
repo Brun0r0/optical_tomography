@@ -138,8 +138,12 @@ def _linhas(anel: Anel):
 
 def transmissao_formas(anel: Anel, formas, suavidade: float = 0.3) -> np.ndarray:
     """T ideal (16, 16) de cada raio LED x fotodiodo com as formas no anel."""
-    P, n = _linhas(anel)
-    livre = np.ones(P.shape[:3])
+    return _transmissao_linhas(*_linhas(anel), formas, suavidade)
+
+
+def _transmissao_linhas(P: np.ndarray, n: np.ndarray, formas, suavidade: float) -> np.ndarray:
+    """T de raios dados por seus sub-raios (..., S, 2); o ultimo eixo de S e a media."""
+    livre = np.ones(P.shape[:-1])
     for f in formas:
         dmin, dmax = f.extremos(P, n)
         p = np.minimum(dmax, -dmin)
@@ -180,6 +184,9 @@ class Ajuste:
 
 PROPORCAO_IGUAL = 1.15   # lados (ou eixos) dentro de 15%: quadrado (ou redondo)
 SUAVIDADE_GROSSA = 2.0   # mm, primeira etapa do ajuste
+# Perda robusta: residuos acima de ~2 sigma pesam menos (raios ruidosos que
+# passaram pela mascara). Em simulacao com referencia medida: 14/18 -> 16/18.
+PERDA_ESCALA = 2.0
 
 
 def _classe_rotulo(modelo: str, p: dict) -> tuple[str, str]:
@@ -258,21 +265,24 @@ def ajustar(anel: Anel, T: np.ndarray, validos: np.ndarray | None = None, modelo
     m = int(validos.sum())
     peso = 1.0 / sigma[validos] if sigma is not None else 1.0
     cx, cy, r = _busca_circulo(anel, T, validos, suavidade)
+    P, n = _linhas(anel)
+    Pv, nv, Tv = P[validos], n[validos], T[validos]   # so os raios validos entram na conta
     resultados, anteriores = [], {}
     for nome in modelos or MODELOS:
         nomes, construir, (lo, hi) = MODELOS[nome]
         lo, hi = np.array(lo + [0.05], float), np.array(hi + [1.0], float)
 
         def residuo(p, s):
-            return (transmissao_formas(anel, [construir(p)], s)[validos] - T[validos]) * peso
+            return (_transmissao_linhas(Pv, nv, [construir(p)], s) - Tv) * peso
 
         # Continuacao: primeiro com a borda bem suavizada (funcao custo mais lisa,
         # menos minimos locais), depois refina com a suavidade normal.
         melhor = None
         for x0 in _inicios(nome, cx, cy, r, anteriores):
             x0 = np.clip(np.array(x0 + [0.95], float), lo + 1e-6, hi - 1e-6)
-            for s in (SUAVIDADE_GROSSA, suavidade):
-                sol = least_squares(residuo, x0, args=(s,), bounds=(lo, hi), diff_step=1e-3, x_scale="jac")
+            for s, perda in ((SUAVIDADE_GROSSA, "linear"), (suavidade, "soft_l1")):
+                sol = least_squares(residuo, x0, args=(s,), bounds=(lo, hi), diff_step=1e-3, x_scale="jac",
+                                    loss=perda, f_scale=PERDA_ESCALA)
                 x0 = np.clip(sol.x, lo + 1e-6, hi - 1e-6)
             if melhor is None or sol.cost < melhor.cost:
                 melhor = sol

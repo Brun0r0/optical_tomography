@@ -11,6 +11,7 @@ Esta pasta guarda tudo o que é código e dado experimental. O texto do TCC (LaT
 | `firmware\logs\` | Registros do monitor de estabilidade. |
 | `app\nucleo\` | Núcleo em Python (só numpy/scipy, sem interface): `serial_io.py` (protocolo com a placa), `dados.py` (varreduras e JSON), `anel.py` (geometria, raios e matriz do sistema), `calibracao.py` (referência com o anel vazio, máscara de raios e transmissão), `simulador.py` (varreduras sintéticas com os defeitos reais da placa), `reconstrucao.py` (LBP, SART e escultura por raios livres) e `formas.py` (ajuste de formas e descritores da silhueta). |
 | `app\testes\` | Testes automáticos do núcleo (não precisam da placa). |
+| `app\tomografo.py` e `app\gui\` | Programa com interface (PySide6 + pyqtgraph): fontes Simulador, Placa e Arquivo; anel clicável; LBP, SART e escultura; forma ajustada; máscara e calibração. |
 | `app\coletar.py` | Coleta pela linha de comando: ambiente + varreduras, gravadas em `dados\sessoes\`. |
 | `app\` (demais) | Rascunho antigo da interface (`interface.py`, `logica.py`, `main.py`), a ser substituído. |
 | `dados\diagnostico_2026-12-05\` | Resultados dos testes de diagnóstico dos canais (mapas, rampas, testes antes e depois das soldas). |
@@ -42,6 +43,15 @@ Comandos em texto, um por linha (115200): `INFO`, `CFG CHAVE=VALOR ...` (BRILHO,
 ```
 
 Na validação de 06/12/2026, a combinação padrão (brilho 60, janela 20 ms, espera 30 ms, escuro por varredura, leitura em rodízio) levou cerca de 0,9 s por varredura.
+
+## Programa com interface
+
+```
+.venv\Scripts\python.exe app\tomografo.py                 # começa no simulador
+.venv\Scripts\python.exe app\tomografo.py --fonte Placa
+```
+
+Roteiro: meça a referência com o anel vazio (8 varreduras por padrão), coloque o objeto e clique em "Medir objeto". No anel, clicar num LED mostra só os raios dele (na placa, acende o LED); clicar num fotodíodo o exclui da reconstrução. Medidas da placa são gravadas em `dados\sessoes\`; "Abrir medidas…" revê sessões antigas (as de objeto "vazio" viram referência).
 
 ## Testes do núcleo
 
