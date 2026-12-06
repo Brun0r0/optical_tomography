@@ -1,106 +1,157 @@
 \chapter{Resultados e discussão}\label{cap:resultados}
 
-% ATENÇÃO: os valores e figuras deste capítulo são EXEMPLOS DE ESTRUTURA.
-% Substitua cada \pendente{} e cada "--" pelos dados reais dos ensaios descritos
-% na Seção "Protocolo de ensaios" (cap-materiais-e-metodos.tex).
-
-Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}, na mesma ordem em que foram definidos.
-
-\pendente{capítulo em estrutura: tabelas com ``--'' e quadros vermelhos devem ser substituídos pelos dados reais}
-
-\section{Caracterização dos canais de leitura}\label{sec:res_caracterizacao}
-
-A \hyperref[tab:caracterizacao_canais]{Tabela \ref{tab:caracterizacao_canais}} apresenta a tensão de saída de cada canal em três condições, sem objeto no anel: no escuro, com luz ambiente e com o LED oposto aceso.
-
-\begin{table}[!htb]
-\centering
-\caption{Tensão de saída dos canais sem objeto no anel}
-\begin{tabular}{cccc}
-\toprule
-Canal & Escuro (V) & Luz ambiente (V) & LED oposto aceso (V) \\ \midrule
-1  & -- & -- & -- \\
-2  & -- & -- & -- \\
-$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
-16 & -- & -- & -- \\ \midrule
-Média $\pm$ desvio padrão & -- & -- & -- \\ \bottomrule
-\end{tabular}
-\label{tab:caracterizacao_canais}
-\fonte{Autoria própria}
-\end{table}
-
-\pendente{discutir a faixa útil obtida (comparar com o limite teórico de cerca de 1,8~V) e a diferença entre canais}
+\begin{revisao}
+Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, é apresentada uma figura com (a) a foto do objeto e (b) o resultado capturado do \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa e vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída pelo método SART, com a forma ajustada em azul-claro; e, abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
 
 \section{Calibração}\label{sec:res_calibracao}
 
-\begin{figure}[!htb]
-    \centering
-    \caption{Leituras dos 16 canais antes e depois da calibração}
-    \figurapendente{0.8\linewidth}{5cm}{gráfico de barras: leitura bruta e normalizada por canal}
-    \label{fig:res_calibracao}
-    \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Leituras dos 16 canais antes e depois da calibração}
-\end{figure}
+Em todas as calibrações da sessão de ensaios, com o anel vazio e 8 varreduras, a máscara de raios válidos manteve entre 107 e 142 dos 256 raios. Parte das exclusões é esperada pela própria geometria: os dois fotodiodos vizinhos de cada LED não recebem luz direta (pontos cegos), o que já remove 32 raios. As demais exclusões vieram de canais com sinal baixo, instáveis entre varreduras ou com leituras que não seguem a geometria do anel, identificados automaticamente pelo \textit{software} e exibidos na aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}). Mesmo com essas exclusões, os raios restantes cobriram todo o anel, e a reconstrução foi possível em todos os ensaios.
 
-\pendente{discutir o efeito da normalização sobre a uniformidade dos canais}
+Durante as tomografias, o ajuste de forma também ignorou de zero a dois fotodiodos por medida, por não concordarem com os demais (\hyperref[tab:res_resumo]{Tabela \ref{tab:res_resumo}}). Esse comportamento confirma a sensibilidade dos sinais analógicos: um canal que se comporta bem com o anel vazio pode ser afetado por interferências quando há um objeto no anel. Como o \textit{software} identifica esses canais a cada medida, o resultado é obtido com as leituras dos demais.
 
-\section{Sinogramas de objetos conhecidos}\label{sec:res_sinogramas}
+\section{Objetos reais}\label{sec:res_objetos}
+
+\subsection{Sugador de solda}\label{subsec:res_sugador}
+
+O sugador de solda foi posicionado com o corpo metálico na altura do corte, com diâmetro de 20~mm. O \textit{software} indicou um objeto quadrado de aproximadamente 15~mm de lado, no centro do anel (\hyperref[fig:res_sugador]{Figura \ref{fig:res_sugador}}).
 
 \begin{figure}[!htb]
     \centering
-    \caption{Sinogramas obtidos com objetos de teste (a) objeto centralizado (b) objeto deslocado}
-    \figurapendente{0.4\linewidth}{4.5cm}{(a) sinograma 16$\times$16}\hspace{0.05\linewidth}%
-    \figurapendente{0.4\linewidth}{4.5cm}{(b) sinograma 16$\times$16}
-    \label{fig:res_sinogramas}
+    \caption{Ensaio com o sugador de solda (a) objeto (b) resultado no \textit{software}}
+    \begin{tabular}{cc}
+        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos reais/Sugador de solda_sem_fundo.png}} &
+        \includegraphics[width=0.62\linewidth]{figuras/resultados/sugador_de_solda.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:res_sugador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Sinogramas obtidos com objetos de teste}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o sugador de solda (a) objeto (b) resultado no \textit{software}}
 \end{figure}
 
-\pendente{relacionar o padrão do sinograma com a posição do objeto, como na Figura~\ref{fig:sinograma_quadrado_bola}}
+A posição foi identificada corretamente, e a área do quadrado estimado (cerca de 225~mm²) equivale à de um círculo de cerca de 17~mm, próximo dos 20~mm reais. A forma, porém, não corresponde ao objeto. Dois fatores contribuem para isso. O primeiro é a limitação geométrica já descrita: para um objeto no centro do anel, poucos raios passam pela borda, e um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas. O segundo é a superfície metálica, que reflete parte da luz para fotodiodos fora da linha reta entre o LED e o receptor. Nesse ensaio, 59\% dos raios válidos leram mais luz que na calibração, a maior fração entre os objetos ensaiados (de 25\% a 45\% nos demais), o que é compatível com a reflexão no metal. Como o modelo de reconstrução supõe que a luz segue em linha reta e só pode ser absorvida, a luz refletida altera justamente as leituras da borda, que definem a forma.
 
-\section{Reconstrução bidimensional}\label{sec:res_reconstrucao2d}
+\subsection{Borrifador de vidro}\label{subsec:res_borrifador}
+
+O borrifador de vidro, com diâmetro de 40~mm, é um objeto translúcido. O \textit{software} indicou um objeto redondo de aproximadamente 41~mm, no centro do anel (\hyperref[fig:res_borrifador]{Figura \ref{fig:res_borrifador}}), o resultado mais próximo da medida real entre os ensaios.
 
 \begin{figure}[!htb]
     \centering
-    \caption{Objeto real e imagem reconstruída (a) objeto (b) \revisar{resultado no \textit{software}}}
-    \figurapendente{0.4\linewidth}{4.5cm}{(a) foto do objeto no anel}\hspace{0.05\linewidth}%
-    \figurapendente{0.4\linewidth}{4.5cm}{(b) imagem reconstruída}
-    \label{fig:res_reconstrucao}
+    \caption{Ensaio com o borrifador de vidro (a) objeto (b) resultado no \textit{software}}
+    \begin{tabular}{cc}
+        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos reais/Borrifador de vidro_sem_fundo.png}} &
+        \includegraphics[width=0.62\linewidth]{figuras/resultados/borrifador_de_vidro.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:res_borrifador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Objeto real e imagem reconstruída}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o borrifador de vidro (a) objeto (b) resultado no \textit{software}}
 \end{figure}
+
+Apesar de o vidro ser translúcido, a opacidade estimada foi de 0,89, ou seja, o objeto se comportou quase como opaco. Esse resultado está de acordo com o fenômeno da refração: a luz atravessa o vidro, mas a parede curva desvia os raios, que deixam de chegar ao fotodiodo alinhado com o LED. O efeito é mais forte nas bordas, onde a luz incide de forma mais inclinada, e por isso o contorno do objeto aparece com nitidez na reconstrução. Para o objetivo de identificar a forma e o tamanho, esse desvio favorece o resultado; para medir quanto o material deixa passar a luz, ele indica que a transmitância de um objeto curvo não depende apenas do material.
+
+\subsection{Placa ilhada}\label{subsec:res_placa}
+
+A placa ilhada foi posicionada de pé no anel, de modo que o corte é uma faixa de 1~$\times$~50~mm. O \textit{software} ajustou uma forma oval de aproximadamente 49~$\times$~8~mm e informou a detecção de dois objetos (\hyperref[fig:res_placa]{Figura \ref{fig:res_placa}}).
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Ensaio com a placa ilhada (a) objeto (b) resultado no \textit{software}}
+    \begin{tabular}{cc}
+        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos reais/Placa ilhada_sem_fundo.png}} &
+        \includegraphics[width=0.62\linewidth]{figuras/resultados/placa_ilhada.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:res_placa}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com a placa ilhada (a) objeto (b) resultado no \textit{software}}
+\end{figure}
+
+O comprimento e a orientação da placa foram identificados corretamente (49~mm contra 50~mm reais), mas a espessura foi estimada em 8~mm, contra 1~mm reais. Esse ensaio mostra o limite de resolução do protótipo: com \textit{pixels} de cerca de 2,3~mm e feixes de luz com cerca de 3~mm de largura, um objeto de 1~mm não é resolvido na direção da espessura, e a sua sombra se espalha por uma faixa mais larga. A indicação de dois objetos também decorre dessa limitação: a sombra fina e alongada fica fragmentada na imagem reconstruída, e partes dela são interpretadas como objetos separados. Ainda assim, um objeto bem abaixo do tamanho de um \textit{pixel} foi detectado, pois bloqueia os raios que o atravessam ao longo do comprimento.
+
+\subsection{Pote de fluxo de solda}\label{subsec:res_pote}
+
+O pote de fluxo de solda, com diâmetro de 58~mm, ocupa a maior parte do anel, de 75~mm de diâmetro. O \textit{software} indicou um objeto retangular de aproximadamente 51~$\times$~39~mm, no centro (\hyperref[fig:res_pote]{Figura \ref{fig:res_pote}}).
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Ensaio com o pote de fluxo de solda (a) objeto (b) resultado no \textit{software}}
+    \begin{tabular}{cc}
+        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos reais/Pote de fluxo de solda_sem_fundo.png}} &
+        \includegraphics[width=0.62\linewidth]{figuras/resultados/pote_de_fluxo.png} \\
+        (a) & (b)
+    \end{tabular}
+    \label{fig:res_pote}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o pote de fluxo de solda (a) objeto (b) resultado no \textit{software}}
+\end{figure}
+
+Esse ensaio demonstra uma limitação do protótipo. Com o objeto ocupando quase todo o anel, praticamente todos os raios são bloqueados (vermelhos no anel), e restam apenas os raios que passam rente à parede, entre os LEDs e fotodiodos vizinhos. Como são esses raios livres que delimitam o contorno, a forma e o tamanho perdem precisão: o objeto foi detectado e localizado no centro, mas a forma e as dimensões não correspondem às reais. O tamanho máximo para uma boa estimativa é, portanto, menor que o diâmetro do anel, pois é necessário que uma parte dos raios contorne o objeto.
+
+\subsection{Controle remoto}\label{subsec:res_controle}
+
+O controle remoto, de seção retangular de 45~$\times$~20~mm, foi medido em dois ensaios distintos, com a mesma calibração. No primeiro, o \textit{software} indicou um objeto redondo de aproximadamente 41~mm, a 10~mm do centro, para baixo; no segundo, um objeto retangular de aproximadamente 37~$\times$~23~mm, no centro (\hyperref[fig:res_controle]{Figura \ref{fig:res_controle}}).
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Ensaios com o controle remoto (a) objeto (b) primeiro ensaio (c) segundo ensaio}
+    \begin{tabular}{ccc}
+        \raisebox{0.4\height}{\includegraphics[height=3.6cm]{figuras/testes/Objetos reais/Controle remoto_sem_fundo.png}} &
+        \includegraphics[width=0.42\linewidth]{figuras/resultados/controle_remoto_teste1.png} &
+        \includegraphics[width=0.42\linewidth]{figuras/resultados/controle_remoto_teste2.png} \\
+        (a) & (b) & (c)
+    \end{tabular}
+    \label{fig:res_controle}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaios com o controle remoto (a) objeto (b) primeiro ensaio (c) segundo ensaio}
+\end{figure}
+
+O segundo ensaio se aproximou do objeto real: a forma retangular foi identificada, com erro de cerca de 18\% na largura (37~mm contra 45~mm) e de 15\% na espessura (23~mm contra 20~mm). O primeiro ensaio, com o mesmo objeto e a mesma calibração, resultou em uma forma e uma posição diferentes. A comparação entre os dois mostra que o resultado depende da posição do objeto no anel, que muda quais raios passam pela borda, e da sensibilidade dos sinais analógicos, que varia entre medições. Esse ensaio também evidencia a importância da gravação das medidas: com as leituras brutas registradas em arquivo, foi possível reprocessar os dois ensaios e compará-los lado a lado.
+
+\section{Resumo dos ensaios}\label{sec:res_resumo}
+
+A \hyperref[tab:res_resumo]{Tabela \ref{tab:res_resumo}} resume os ensaios com objetos reais.
 
 \begin{table}[!htb]
 \centering
-\caption{Comparação entre objetos de teste e reconstruções}
-\begin{tabular}{cccc}
+\caption{Comparação entre os objetos reais e os resultados do \textit{software}}
+\small
+\begin{tabular}{lllc}
 \toprule
-Objeto & Diâmetro real (mm) & Posição real & Detectado na reconstrução? \\ \midrule
-A & -- & -- & -- \\
-B & -- & -- & -- \\
-C & -- & -- & -- \\ \bottomrule
+Objeto & Medida real & Resultado do \textit{software} & Fotodiodos ignorados \\ \midrule
+Sugador de solda & círculo, 20~mm & quadrado, $\sim$15~mm, no centro & 14 e 15 \\
+Borrifador de vidro & círculo, 40~mm & círculo, $\sim$41~mm, no centro & 7 e 8 \\
+Placa ilhada & 1 $\times$ 50~mm & oval, $\sim$49 $\times$ 8~mm (dois objetos) & 7 \\
+Pote de fluxo de solda & círculo, 58~mm & retângulo, $\sim$51 $\times$ 39~mm, no centro & 5 e 7 \\
+Controle remoto (1º ensaio) & 45 $\times$ 20~mm & círculo, $\sim$41~mm, 10~mm abaixo do centro & -- \\
+Controle remoto (2º ensaio) & 45 $\times$ 20~mm & retângulo, $\sim$37 $\times$ 23~mm, no centro & -- \\ \bottomrule
 \end{tabular}
-\label{tab:res_reconstrucao}
+\label{tab:res_resumo}
 \fonte{Autoria própria}
 \end{table}
+
+Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância foi obtida com o borrifador de vidro, um objeto de tamanho intermediário e seção circular. Os desvios se concentraram em três situações: superfícies metálicas, que refletem a luz; objetos muito finos ou muito grandes em relação ao anel; e a distinção entre círculo e quadrado para objetos no centro, onde poucos raios passam pela borda.
+
+\section{Simulação}\label{sec:res_simulacao}
+
+\pendente{avaliação no simulador: acerto da forma, erro de posição e menor objeto detectável, com objetos de forma, tamanho e posição conhecidos}
 
 \section{Limitações do protótipo}\label{sec:res_limitacoes}
 
-\begin{table}[!htb]
-\centering
-\caption{Desempenho do protótipo}
-\begin{tabular}{lc}
-\toprule
-Parâmetro & Valor \\ \midrule
-Menor objeto detectável (mm) & -- \\
-Tempo de aquisição de um corte (s) & -- \\
-Variação entre repetições (\%) & -- \\ \bottomrule
-\end{tabular}
-\label{tab:res_limitacoes}
-\fonte{Autoria própria}
-\end{table}
+As principais limitações observadas nos ensaios são:
 
-\pendente{discutir: resolução limitada a 16$\times$16, faixa de saída de 1,8~V, sensibilidade à luz ambiente}
+\begin{itemize}
+    \item \textbf{Resolução}: com 16 LEDs e 16 fotodiodos, apenas 256 raios atravessam o anel, e parte deles é excluída na calibração. Objetos com dimensões próximas ou menores que a largura dos feixes, como a espessura da placa, não são resolvidos;
+    \item \textbf{Região central}: nenhum raio passa a menos de cerca de 3,7~mm do centro, e, para objetos centrados, poucos raios passam pela borda, o que dificulta distinguir círculos de quadrados;
+    \item \textbf{Objetos grandes}: quando o objeto ocupa quase todo o anel, restam poucos raios livres para delimitar o contorno;
+    \item \textbf{Superfícies refletoras e curvas}: o modelo supõe que a luz segue em linha reta e só é absorvida; a reflexão em metais e a refração em vidros curvos desviam a luz e alteram as leituras;
+    \item \textbf{Objetos côncavos}: o contorno é definido pelos raios livres, de modo que concavidades não podem ser observadas;
+    \item \textbf{Sensibilidade dos sinais analógicos}: pequenas interferências alteram as leituras de alguns canais, o que é contornado pela máscara de raios válidos e pelo descarte de fotodiodos inconsistentes, mas reduz o número de raios disponíveis;
+    \item \textbf{Faixa de tensão}: com o LM324 em 3,3~V, a saída útil fica em cerca de 1,8~V, menor que a faixa do conversor.
+\end{itemize}
+
+Quanto ao tempo, uma varredura completa leva cerca de 0,92~s, e uma tomografia com 3 varreduras, cerca de 2,8~s, o que permite repetir as medidas rapidamente durante uma aula.
 
 \section{Custo do protótipo}\label{sec:res_custo}
 
 \pendente{total do protótipo e comparação qualitativa com equipamentos comerciais; a tabela detalhada fica no Apêndice~\ref{ap:apendicec}}
+\end{revisao}
