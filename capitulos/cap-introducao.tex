@@ -13,7 +13,7 @@ As ondas eletromagnéticas estão presentes em praticamente todas as áreas da v
 
 No campo da medicina, o uso dessas ondas permite a reconstrução de imagens internas do corpo humano sem a necessidade de procedimentos invasivos, revolucionando os métodos de diagnóstico e tornando o processo muito mais seguro e eficiente, tanto para pacientes quanto para profissionais da saúde. Já na área de pesquisa, outras faixas do espectro podem ser utilizadas. Um exemplo é o trabalho de \cite{vendruscolo2016}, que desenvolveu um tomógrafo óptico de luz infravermelha (não visível), capaz de identificar bolhas de ar presentes em tubulações que transportam água-ar, com foco no petróleo que apresenta certa opacidade.
 
-O tomógrafo é um equipamento contemporâneo que permitiu a humanidade compreender mais profundamente sobre a estrutura anatômica do ser humano e de outros animais. Somado à isso, possibilita a visualização interna eficaz de bagagens e bolsas, contribuindo para o aprimoramento da segurança em locais como aeroportos, portos, entre outros. Embora essa tecnologia seja muito empregada, a exclusividade operacional de tomógrafos por organizações especializadas faz com que muitos ignorem seu funcionamento e acreditem que a complexidade os impossibilitará de entendê-la. Mas isso não necessariamente é verdade, a tecnologia do funcionamento de um tomógrafo pode ser acessível e compreensível.
+O tomógrafo é um equipamento contemporâneo que permitiu \revisar{à} humanidade compreender mais profundamente sobre a estrutura anatômica do ser humano e de outros animais. Somado \revisar{a} isso, possibilita a visualização interna eficaz de bagagens e bolsas, contribuindo para o aprimoramento da segurança em locais como aeroportos, portos, entre outros. Embora essa tecnologia seja muito empregada, a exclusividade operacional de tomógrafos por organizações especializadas faz com que muitos ignorem seu funcionamento e acreditem que a complexidade os impossibilitará de entendê-la. Mas isso não necessariamente é verdade, a tecnologia do funcionamento de um tomógrafo pode ser acessível e compreensível.
 
 Durante discussões sobre o tema, tornou-se evidente a curiosidade que o conceito de tomografia desperta. Quando questionado por colegas sobre o que seria um “tomógrafo óptico”, a dúvida recorrente é “Como funciona um tomógrafo?”, isso revelou o ponto central deste trabalho: transformar a tomografia, muitas vezes vista como algo distante e técnico, em algo compreensível, visual e interativo. E apesar dos avanços tecnológicos, o alto custo e a complexidade tecnológica desses equipamentos tornam seu funcionamento pouco acessível fora de ambientes especializados. Esse distanciamento motivou o desenvolvimento de um protótipo de tomógrafo óptico com fins educacionais e experimentais.
 
@@ -21,7 +21,7 @@ Durante discussões sobre o tema, tornou-se evidente a curiosidade que o conceit
 
 \subsection{Objetivo geral}\label{subsec:objetivoGeral}
 
-Desenvolver um tomógrafo que utiliza luz visível como onda eletromagnética para a reconstrução de  imagens de objetos opacos nesse espectro, visando demonstrar de modo simples o comportamento de aparelhos que realizam este procedimento.
+Desenvolver um tomógrafo que utiliza luz visível como onda eletromagnética para a reconstrução de imagens de objetos opacos \revisar{e translúcidos} nesse espectro, visando demonstrar de modo simples o comportamento de aparelhos que realizam este procedimento.
 
 \subsection{Objetivos específicos}\label{subsec:objetivosEspecificos}
 
@@ -31,7 +31,9 @@ Desenvolver um tomógrafo que utiliza luz visível como onda eletromagnética pa
 
 \item Desenvolver um \textit{firmware} para controlar a sequência de emissão, realizar a leitura dos sensores e enviar os dados ao computador por comunicação serial USB.
 
-\item Desenvolver um \textit{software} para interpretar os dados, reconstruir as imagens bidimensionais dos cortes, empilhá-las em uma visualização tridimensional e permitir ajustes de emissão.
+\item \revisar{Desenvolver um \textit{software} para interpretar os dados, montar o sinograma, reconstruir a imagem bidimensional de cada corte e estimar a forma, o tamanho e a posição do objeto.}
+
+\item \revisar{Disponibilizar no \textit{software} ferramentas educativas que permitam explorar diferentes configurações, como a cor e a intensidade dos LEDs, os emissores e receptores utilizados e o método de reconstrução, e visualizar o efeito de cada uma no resultado.}
 
 \item Realizar testes para identificar as limitações do tomógrafo com diferentes objetos.
 \end{itemize}
@@ -43,3 +45,11 @@ Os tomógrafos são dispositivos que, além de serem caracterizados pelo alto cu
 Outro fator que justifica o desenvolvimento de um tomógrafo óptico é a necessidade de cuidados extremos no manuseio dos tomógrafos profissionais de raios-X, o que exige a realização de cursos especializados antes de seu uso prático. Esses cuidados visam garantir a segurança do operador e a integridade do equipamento, dada a complexidade dos processos envolvidos. Por outro lado, o tomógrafo desenvolvido neste trabalho não apresenta essas limitações, sendo uma tecnologia inclusiva e sem riscos, o que facilita o entendimento prático de seu funcionamento.
 
 Somado a essas vantagens, há um aspecto crucial para o desenvolvimento: embora o tomógrafo proposto seja de menor porte em comparação aos modelos profissionais, ele mantém, de forma eficaz, a representação algorítmica necessária para a compreensão dos processos de tomografia. Isso significa que, mesmo com um equipamento mais acessível, o usuário pode observar e compreender os princípios fundamentais da técnica, sem perder a precisão e a abordagem tecnicista que são características dos tomógrafos profissionais.
+
+\begin{revisao}
+Além do equipamento, o caráter educacional do trabalho está presente no \textit{software}. Em vez de apresentar apenas a imagem final, ele mostra cada etapa do processo: as leituras de cada fotodíodo, o sinograma sendo preenchido durante a aquisição, a imagem se formando à medida que as projeções de cada LED são retroprojetadas e, por fim, a forma estimada do objeto descrita em uma frase. O usuário também pode alterar parâmetros, como a cor e a intensidade dos LEDs, o método de reconstrução e os fotodíodos considerados, e observar o efeito de cada escolha no resultado. Um simulador integrado permite repetir esses experimentos mesmo sem o protótipo conectado, o que amplia o uso do material em sala de aula.
+
+\section{Organização do trabalho}\label{sec:organizacao}
+
+Este trabalho está organizado em cinco capítulos. O \hyperref[cap:referencial]{Capítulo \ref{cap:referencial}} apresenta os fenômenos da luz, os fundamentos da tomografia e os métodos de reconstrução de imagens que embasam o projeto, além de trabalhos relacionados. O \hyperref[cap:materiais_metodos]{Capítulo \ref{cap:materiais_metodos}} descreve os componentes, o circuito, o \textit{firmware}, o \textit{software} e o protocolo de ensaios. O \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}} apresenta e discute os resultados obtidos com objetos reais e em simulação, e o \hyperref[cap:conclusao]{Capítulo \ref{cap:conclusao}} traz as conclusões, as limitações identificadas e as sugestões de trabalhos futuros.
+\end{revisao}
