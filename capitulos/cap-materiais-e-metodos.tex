@@ -9,7 +9,7 @@ O tomógrafo é composto pela integração de três partes: o \textit{hardware},
 \begin{itemize}
     \item \textit{Hardware}: anel com 16 emissores (LEDs endereçáveis) e 16 receptores (fotodiodos) intercalados, e uma placa com 16 amplificadores de transimpedância que convertem a corrente dos fotodiodos em tensão para as entradas analógicas do microcontrolador.
     \item \textit{Firmware}: aciona os emissores um por vez, realiza a leitura dos 16 canais analógicos de forma sincronizada com cada emissão e envia os dados ao computador.
-    \item \textit{Software}: recebe os dados pela comunicação serial USB, monta o sinograma, reconstrói a imagem do corte, permite empilhar cortes sucessivos em uma visualização tridimensional e oferece a interface de controle ao usuário.
+    \item \textit{Software}: recebe os dados pela comunicação serial USB, monta o sinograma, \revisar{reconstrói a imagem do corte por diferentes métodos, estima a forma, o tamanho e a posição do objeto e oferece a interface de controle e as ferramentas educativas ao usuário.}
 \end{itemize}
 
 A \hyperref[fig:diagrama_blocos]{Figura \ref{fig:diagrama_blocos}} apresenta o fluxo de sinais entre essas partes. O mesmo cabo USB que alimenta o microcontrolador é utilizado para a transmissão dos dados, o que dispensa fontes de alimentação externas.
@@ -62,7 +62,7 @@ Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA
 \fonte{\citeonline{worldsemi2020}}
 \end{table}
 
-São utilizados 16 LEDs, acionados um por vez, com emissão de luz branca (os três emissores ligados). A emissão em cores específicas é possível com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}, porém reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), o que é suficiente para o uso didático. Outro fator que valida a utilização é o amplo espalhamento luminoso de cada emissor, necessário para que os receptores posicionados nas laterais também recebam luz.
+São utilizados 16 LEDs, acionados um por vez. \revisar{Por padrão a emissão é de luz branca (os três emissores ligados), mas a cor é configurável pelo usuário com valores RGB, com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}. Uma cor isolada reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. Essa redução não é igual para todas as cores: além da intensidade de cada emissor ser diferente, a sensibilidade do fotodiodo BPW34 cresce com o comprimento de onda até as proximidades de 900~nm (\hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}}), de modo que o azul produz o menor sinal e o vermelho, o maior. Por esse motivo, cada cor possui a sua própria calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}), e a comparação entre cores é uma das ferramentas educativas do \textit{software}, que permite observar como materiais coloridos ou translúcidos absorvem cada faixa do espectro de forma diferente.} O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), o que é suficiente para o uso didático. Outro fator que valida a utilização é o amplo espalhamento luminoso de cada emissor, necessário para que os receptores posicionados nas laterais também recebam luz.
 
 A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mostra um trecho da fita utilizada, com a indicação dos terminais de alimentação (+5V e GND), de entrada (DIn) e de saída (DO) de dados.
 
@@ -142,7 +142,20 @@ O ESP32-S3 é um microcontrolador da Espressif com CPU \textit{dual-core} de at�
 
 Para obter os 16 canais necessários, são utilizados canais dos dois conversores. Como o ADC2 é compartilhado com o módulo Wi-Fi, que tem prioridade sobre ele, as leituras do ADC2 podem falhar enquanto o Wi-Fi está ativo \cite{espressif_adc_s3}. Por esse motivo, o Wi-Fi permanece desativado no \textit{firmware}, e a comunicação com o computador é feita exclusivamente pela porta USB.
 
-\pendente{incluir tabela com a associação canal $\times$ GPIO (fotodiodo 1 a 16 $\rightarrow$ pino ADC) e o pino de dados da fita WS2812B}
+\begin{revisao}
+A placa utilizada segue a disposição de pinos da placa de referência ESP32-S3-DevKitC-1 \cite{espressif_devkitc1}. A \hyperref[fig:esp32_pinagem]{Figura \ref{fig:esp32_pinagem}} indica as ligações do projeto: os 16 fotodiodos ocupam os GPIOs 1 a 17 que possuem entrada analógica, sendo nove canais do ADC1 (GPIOs 1 a 10) e sete do ADC2 (GPIOs 11 a 17), e o GPIO 21 envia os dados para a fita de LEDs. Os amplificadores são alimentados pelo pino de 3,3~V da placa, e a fita de LEDs, pelo pino de 5~V, que vem diretamente da porta USB.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Pinagem do ESP32-S3 com as ligações dos fotodiodos e da fita de LEDs}
+    \input{figuras/componentes/esp32_pinagem.tex}
+    \label{fig:esp32_pinagem}
+    \fonte{Autoria própria, baseado em \citeonline{espressif_devkitc1}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Pinagem do ESP32-S3 com as ligações dos fotodiodos e da fita de LEDs}
+\end{figure}
+
+A ordem dos GPIOs não segue a numeração dos fotodiodos. Essa associação fica registrada no \textit{firmware}, que informa ao \textit{software} a ordem utilizada.
+\end{revisao}
 
 \subsection{Estrutura mecânica}
 
@@ -150,7 +163,7 @@ A estrutura que sustenta os LEDs, os fotodiodos e a eletrônica é confeccionada
 
 \subsection{Software e ferramentas}
 
-O \textit{firmware} é desenvolvido na Arduino IDE, com o suporte às placas ESP32 e a biblioteca FastLED. O \textit{software} do computador é desenvolvido no Visual Studio Code, em Python 3.13, com as bibliotecas NumPy, para os cálculos; Tkinter, para a interface gráfica; e pySerial, para a comunicação serial com o microcontrolador. O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
+\revisar{O \textit{firmware} é desenvolvido no Visual Studio Code com a extensão PlatformIO, que gerencia a compilação, a gravação na placa e as bibliotecas, utilizando o \textit{framework} Arduino para ESP32 e a biblioteca FastLED, para o controle da fita de LEDs. O \textit{software} do computador também é desenvolvido no Visual Studio Code, em Python 3.12, com as bibliotecas NumPy, para os cálculos matriciais da reconstrução; SciPy, para o ajuste das formas geométricas; PySide6, para a interface gráfica; pyqtgraph, para a exibição do sinograma e das imagens em tempo real; e pySerial, para a comunicação serial com o microcontrolador.} O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
 
 \section{Montagem do sistema}\label{sec:montagem}
 
@@ -173,7 +186,7 @@ A primeira versão da estrutura, apresentada na proposta deste trabalho (\hyperr
 
 O tomógrafo computadorizado possui uma estrutura visual característica: um anel (\textit{gantry}) por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
 
-O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada. Os componentes ficam recuados em fendas na parede interna, o que melhora o acabamento e reduz a incidência de luz refletida e de luz ambiente lateral sobre os fotodiodos. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
+O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
 
 \begin{figure}[!h]
     \centering
@@ -219,8 +232,6 @@ A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
 \end{figure}
 
-\pendente{foto do protótipo finalizado, com as tampas}
-
 \subsection{Eletrônica}\label{subsec:eletronica}
 
 O fotodiodo BPW34 fornece uma corrente elétrica muito baixa, na ordem de nanoamperes a microamperes. Para que o sinal seja lido pelo microcontrolador, essa corrente precisa ser convertida em uma tensão dentro da faixa de entrada do conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo, conforme a \hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}.
@@ -258,9 +269,13 @@ Essa frequência de corte atenua ruídos de alta frequência e ainda é muito su
 
 Os amplificadores são alimentados com 3,3~V, fornecidos pelo regulador da própria placa do ESP32-S3. Essa escolha simplifica a montagem, dispensa fontes adicionais e reduz a quantidade de fios, além de garantir que a tensão de saída nunca ultrapasse o limite de entrada do microcontrolador. Em contrapartida, como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil de saída fica em aproximadamente 0 a 1,8~V. Com $R_f = 1$~M$\Omega$, a saída satura para fotocorrentes acima de aproximadamente 1,8~$\mu$A.
 
-A redução da faixa útil não compromete o objetivo do trabalho. O tomógrafo é destinado a objetos opacos, e a informação essencial de cada medição é distinguir o caminho obstruído (sombra) do caminho livre (luz direta). Testes realizados durante a montagem mostraram que essa diferença é claramente visível nas leituras. Um amplificador operacional com saída \textit{rail-to-rail} aproveitaria toda a faixa do conversor e é indicado como melhoria em trabalhos futuros.
+A redução da faixa útil não compromete o objetivo do trabalho. \revisar{O tomógrafo é destinado a objetos opacos e translúcidos, e a informação essencial de cada medição é a fração da luz que chega ao fotodiodo em relação ao caminho livre: próxima de zero no caminho obstruído (sombra), próxima de um no caminho livre e intermediária quando o material deixa passar parte da luz.} Testes realizados durante a montagem mostraram que essa diferença é claramente visível nas leituras. Um amplificador operacional com saída \textit{rail-to-rail} aproveitaria toda a faixa do conversor e é indicado como melhoria em trabalhos futuros.
 
-\pendente{definir a atenuação do ADC no \textit{firmware} de forma compatível com a faixa de 0 a 1,8~V e citar o valor aqui}
+\begin{revisao}
+A escolha do LM324 com alimentação simples foi uma mudança em relação à montagem da proposta. O circuito anterior utilizava dois estágios de amplificação e um amplificador que necessitava de alimentação positiva e negativa (simétrica). Para evitar uma fonte negativa e obter um sinal com menos ruído e mais estável, optou-se por um único estágio com o LM324 em 3,3~V. Com isso, o sistema trabalha com uma margem de tensão menor, porém com leituras mais precisas, conforme os testes da \hyperref[subsec:testes_preliminares]{Seção \ref{subsec:testes_preliminares}}.
+
+No \textit{firmware}, o conversor analógico-digital é configurado com resolução de 12 bits e atenuação de 11~dB, que corresponde a uma faixa de entrada de aproximadamente 0 a 3,1~V \cite{espressif_adc_s3}. Essa faixa cobre com folga a saída de 0 a 1,8~V dos amplificadores. As leituras são convertidas em milivolts pela própria biblioteca do ESP32, que aplica a calibração de fábrica do conversor, de modo que todos os valores enviados ao \textit{software} já estão em unidades de tensão.
+\end{revisao}
 
 % A camada de amplificação de tensão (segundo estágio) prevista no TCC1 foi removida:
 % o próprio amplificador de transimpedância, com Rf = 1 MOhm, já entrega a tensão necessária.
@@ -269,7 +284,7 @@ A redução da faixa útil não compromete o objetivo do trabalho. O tomógrafo 
 
 Na fase de proposta deste trabalho, foram realizados testes para validar a combinação entre o fotodiodo BPW34 e os LEDs da fita WS2812B. O fotodiodo, embora seja amplamente utilizado para infravermelho próximo, também responde na região da luz visível \cite{vishay2023}, o que torna sua escolha adequada. Nesses testes, com 10~cm de distância entre emissor e receptor, a leitura alcançou cerca de 91\% do valor obtido sob exposição máxima à luz (3~V frente a 3,3--3,4~V). Esses testes, contudo, foram realizados com uma montagem anterior, com dois estágios de amplificação.
 
-\pendente{repetir a medição na montagem atual (anel de 7,5~cm, TIA único com LM324 em 3,3~V): tensão de saída no escuro, com luz ambiente e com o LED oposto aceso; o valor percentual deve ser atualizado}
+\revisar{Os testes foram repetidos na montagem atual, com um único estágio de transimpedância e o LM324 alimentado em 3,3~V. Entre o escuro total e a iluminação de um LED a 10~cm de distância, com a intensidade máxima da fita, obteve-se uma margem de 1,3~V. Esse valor corresponde a cerca de 39\% da alimentação de 3,3~V, ou a cerca de 72\% da faixa útil de 1,8~V do LM324. Mesmo com essa redução de resolução em relação à montagem anterior, a troca de amplificador foi mantida, pois dispensa a alimentação negativa e resulta em leituras com menos ruído.}
 
 Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente.
 
@@ -279,30 +294,66 @@ Esta etapa descreve como o microcontrolador obtém os dados de um corte. É nece
 
 \subsection{Sequência de operação}
 
-A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} apresenta a sequência de operações para a coleta de um sinograma completo.
+\begin{revisao}
+A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} apresenta a sequência de operações executada pelo \textit{firmware} para a coleta de uma varredura completa, isto é, de um sinograma.
 
-\begin{figure}[!h]
+\begin{figure}[!htb]
     \centering
     \caption{Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
-    \includegraphics[width=1\linewidth]{figuras/eletronica/fluxograma_sinograma.png}
+    \begin{tikzpicture}[
+        etapa/.style={draw, rounded corners, align=center, minimum height=0.9cm, text width=3.6cm, font=\footnotesize},
+        decisao/.style={draw, diamond, aspect=2, align=center, inner sep=1pt, font=\footnotesize},
+        borda/.style={draw, rounded corners=10pt, align=center, minimum height=0.8cm, font=\footnotesize, fill=black!5},
+        seta/.style={-{Stealth}, thick},
+        node distance=0.45cm
+    ]
+        \node[borda] (ini) {Comando de varredura\\recebido do computador};
+        \node[etapa, below=of ini] (esc) {Apagar todos os LEDs, esperar 30~ms e medir os 16 canais por 20~ms (escuro)};
+        \node[etapa, below=of esc] (k1) {$k = 1$};
+        \node[etapa, below=of k1] (acende) {Acender somente o LED $k$ com a cor e o brilho configurados};
+        \node[etapa, below=of acende] (espera) {Esperar 30~ms (estabilização)};
+        \node[etapa, below=of espera] (mede) {Medir os 16 canais por 20~ms, em rodízio (aceso)};
+        \node[etapa, below=of mede] (envia) {Enviar a linha do LED $k$: médias e desvios do aceso e do escuro};
+        \node[decisao, below=of envia] (dec) {$k < 16$?};
+        \node[borda, below=of dec] (fim) {Apagar os LEDs e\\enviar o fim da varredura};
+        \node[etapa, right=1.2cm of acende, text width=1.6cm] (inc) {$k = k + 1$};
+        \draw[seta] (ini) -- (esc);
+        \draw[seta] (esc) -- (k1);
+        \draw[seta] (k1) -- (acende);
+        \draw[seta] (acende) -- (espera);
+        \draw[seta] (espera) -- (mede);
+        \draw[seta] (mede) -- (envia);
+        \draw[seta] (envia) -- (dec);
+        \draw[seta] (dec) -- node[right, font=\footnotesize] {não} (fim);
+        \draw[seta] (dec.east) -| node[pos=0.25, above, font=\footnotesize] {sim} (inc.south);
+        \draw[seta] (inc) -- (acende);
+    \end{tikzpicture}
     \label{fig:fluxograma_hard_micro}
     \fonte{Autoria própria}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
 \end{figure}
 
-O processo começa com o acendimento do LED correspondente à posição atual. A luz que atravessa a região central do anel atinge os fotodiodos, cujas correntes são convertidas em tensão pelos amplificadores de transimpedância e lidas pelas 16 entradas analógicas do microcontrolador. Os valores são armazenados em um vetor de números inteiros e enviados ao \textit{software}. O processo se repete para cada um dos 16 LEDs; ao final da sequência, as 256 medições formam o sinograma do corte.
+O processo começa com a leitura de escuro, com todos os LEDs apagados, que registra a contribuição da luz ambiente e o nível de repouso de cada amplificador. Em seguida, cada LED é aceso individualmente. A luz que atravessa a região central do anel atinge os fotodiodos, cujas correntes são convertidas em tensão pelos amplificadores de transimpedância e lidas pelas 16 entradas analógicas do microcontrolador. Para cada LED, o \textit{firmware} envia ao \textit{software} uma linha com a média e o desvio padrão de cada canal, tanto aceso quanto no escuro. Ao final dos 16 LEDs, as 256 medições formam o sinograma do corte. O usuário pode solicitar várias varreduras seguidas, e o \textit{software} combina as varreduras pela mediana, o que reduz o efeito de leituras isoladas fora do comum. A leitura de escuro também pode ser repetida antes de cada LED, opção útil quando a luz ambiente varia durante a medição.
+\end{revisao}
 
 \subsection{Sincronização}
 
 O acendimento do LED e a leitura dos fotodiodos precisam ocorrer de forma sincronizada, o que evita leituras durante a transição entre emissores. Falhas isoladas não comprometem significativamente o resultado, mas falhas repetidas causariam inconsistências visíveis na reconstrução.
 
-A sincronização é realizada no próprio \textit{firmware}: após acender um LED, o microcontrolador aguarda a estabilização do sinal, realiza um conjunto de leituras de cada canal e calcula a média, que é o valor enviado ao \textit{software}. Somente então o próximo LED é acionado.
+\begin{revisao}
+A sincronização é realizada no próprio \textit{firmware}: após acender um LED, o microcontrolador aguarda 30~ms para a estabilização do sinal e, em seguida, lê os 16 canais durante uma janela de 20~ms. Dentro dessa janela, os canais são lidos alternadamente (em rodízio), de modo que todos são medidos no mesmo intervalo de tempo, o que resulta em 24 leituras por canal. A média dessas leituras é o valor enviado ao \textit{software}, acompanhada do desvio padrão, que indica a estabilidade do sinal naquele raio. Somente então o próximo LED é acionado.
 
-\pendente{tempo de estabilização após o acendimento e número de leituras por média}
+A janela de 20~ms também tem outra função. O LED WS2812B controla o brilho por modulação por largura de pulso (PWM) interna, com frequência da ordem de 1~kHz, e por isso a luz emitida oscila rapidamente. Como a janela cobre vários períodos dessa modulação, a média elimina a oscilação que apareceria em leituras isoladas.
+
+Com esses tempos, cada LED ocupa cerca de 54~ms, e uma varredura completa dos 16 LEDs leva cerca de 0,92~s. Nos testes realizados, uma calibração com 8 varreduras levou cerca de 7,4~s, e uma tomografia com 3 varreduras, cerca de 2,8~s. A espera e a janela podem ser alteradas pelo usuário na interface, o que permite observar o efeito desses parâmetros na estabilidade das leituras.
+\end{revisao}
 
 \subsection{Calibração}\label{subsec:calibracao}
 
-A calibração minimiza o efeito da luz ambiente e das diferenças entre os canais. Antes da tomografia, o sistema realiza duas coletas sem objeto no anel: uma com todos os LEDs desligados, que fornece a referência de escuro de cada canal, e outra com os LEDs acionados na configuração selecionada pelo usuário, que fornece a referência de luz máxima. Recomenda-se utilizar a intensidade máxima dos LEDs, para ampliar a faixa de valores possíveis. Com essas duas referências, o \textit{software} normaliza as medições, de modo que a luz que não é originada pelos emissores seja tratada como ausência de luz. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado de 4$\times$4.
+\begin{revisao}
+A calibração minimiza o efeito da luz ambiente e das diferenças entre os canais. Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a distância, o ângulo entre eles e a sensibilidade do próprio canal. Por esse motivo, a calibração não é feita por canal, mas por raio: para cada par LED-fotodiodo, o sistema guarda o sinal obtido com o anel vazio.
+
+Antes da tomografia, o usuário realiza a calibração sem objeto no anel, com 8 varreduras por padrão. Em cada varredura, o sinal de cada raio é a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz que não é originada pelos emissores. A referência de cada raio é a mediana dessas diferenças entre as varreduras, e a variação entre elas é guardada como uma estimativa do ruído daquele raio. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra as duas leituras em um tomógrafo simplificado de 4$\times$4.
 
 \begin{figure}[!h]
     \centering
@@ -313,11 +364,35 @@ A calibração minimiza o efeito da luz ambiente e das diferenças entre os cana
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modo de calibração de sensores com LEDs (a) ligados (b) desligados}
 \end{figure}
 
+Durante a tomografia, o mesmo cálculo é feito com o objeto no anel, e a fração de luz que atravessa cada raio, chamada transmitância ($T$), é dada pela \hyperref[eq:transmitancia_calib]{Equação \ref{eq:transmitancia_calib}}.
+
+\begin{equation}
+    T_{ij} = \frac{(V_{aceso} - V_{escuro})_{ij}^{\,objeto}}{(V_{aceso} - V_{escuro})_{ij}^{\,vazio}}
+    \label{eq:transmitancia_calib}
+\end{equation}
+
+\noindent onde: \\
+\hspace*{1.5em} $T_{ij}$ — transmitância do raio entre o LED $i$ e o fotodiodo $j$ (adimensional); \\
+\hspace*{1.5em} $V_{aceso}$ — tensão lida com o LED $i$ aceso (mV); \\
+\hspace*{1.5em} $V_{escuro}$ — tensão lida com todos os LEDs apagados (mV).
+\vspace{1em}
+
+O valor de $T$ é limitado ao intervalo de 0 a 1: próximo de 1 quando o caminho está livre, próximo de 0 quando a luz é bloqueada e intermediário em materiais translúcidos.
+
+A calibração também define quais raios entram na reconstrução. Como os sinais analógicos são sensíveis, pequenas interferências podem alterar as leituras de um canal. Por isso, a cada calibração o \textit{software} analisa as estatísticas de cada raio e de cada canal e monta uma máscara de raios válidos, que registra o motivo de cada exclusão: sinal de referência abaixo de 30~mV, amplificador saturado, variação entre varreduras acima de 15\%, fotodiodos vizinhos ao LED aceso (pontos cegos, que não recebem luz direta), canais que repetem a leitura de outro canal e canais com a maioria dos raios inválidos. O usuário também pode excluir fotodiodos manualmente. Na interface, cada fotodiodo é exibido com uma cor de acordo com a sua situação, e o \textit{software} contorna os canais excluídos utilizando as leituras dos demais.
+
+Ao realizar uma nova calibração, o \textit{software} a compara com a anterior e avisa o usuário quando a variação é grande, o que indica um objeto esquecido no anel ou uma mudança na luz ambiente. Além disso, todas as medidas podem ser gravadas em arquivo, com as leituras brutas de cada raio. Esse registro serve de apoio quando algo não funciona como esperado, pois permite repetir o processamento, comparar sessões diferentes e identificar a origem de um resultado inesperado.
+\end{revisao}
+
 \subsection{Comunicação com o computador}\label{subsec:comunicacao}
 
 Os dados são transmitidos ao computador por comunicação serial através da porta USB do ESP32-S3, a mesma que alimenta o sistema. A comunicação sem fio foi descartada por dois motivos: o protótipo já depende do cabo USB para alimentação, e o uso do Wi-Fi impediria a leitura dos canais do ADC2. O volume de dados é pequeno (256 medições por corte), de modo que a velocidade da comunicação serial não limita o sistema.
 
-\pendente{taxa de transmissão (\textit{baud rate}) e formato do pacote de dados (texto ou binário, início/fim de quadro)}
+\begin{revisao}
+A comunicação utiliza a taxa de 115200~bits por segundo, com mensagens em texto, uma por linha. O computador envia comandos simples, como \texttt{SCAN} (realizar varreduras), \texttt{CFG} (alterar a cor, o brilho, a janela e a espera), \texttt{AMB} (medir a luz ambiente), \texttt{LED} (acender um LED específico) e \texttt{PARAR}. O microcontrolador responde com linhas no formato \texttt{\$TIPO,campos*XX}, inspirado nas sentenças do padrão NMEA utilizado em receptores GPS: o símbolo \texttt{\$} marca o início da mensagem, os campos são separados por vírgulas e \texttt{XX} é uma soma de verificação, calculada pela operação OU exclusivo (XOR) entre os caracteres da mensagem. Uma varredura é composta por uma linha de início, com os parâmetros utilizados, uma linha para cada LED, com as 16 médias e os 16 desvios do aceso e do escuro em milivolts, e uma linha de fim, com o tempo total.
+
+O formato em texto foi escolhido no lugar de um formato binário por ser legível diretamente em um monitor serial, o que facilita o diagnóstico e o uso didático, já que o estudante pode acompanhar os valores enviados pelo microcontrolador. A soma de verificação permite ao \textit{software} descartar linhas corrompidas. Como cada varredura gera apenas 18 linhas, o formato em texto não limita a velocidade da aquisição.
+\end{revisao}
 
 \section{Processamento dos dados}\label{sec:processamento}
 
@@ -325,57 +400,170 @@ O processamento computacional mais intenso é realizado no computador, e não no
 
 \subsection{Formação do sinograma}
 
-O sinograma é formado no \textit{software} à medida que os dados são recebidos. Cada conjunto de 16 leituras, correspondente a um LED aceso, é normalizado com os valores de calibração e incorporado ao sinograma de forma contínua. Essa abordagem distribui o uso do processador ao longo da aquisição, em vez de concentrá-lo em um único momento.
+\revisar{O sinograma é formado no \textit{software} à medida que os dados são recebidos. Cada linha enviada pelo microcontrolador, correspondente a um LED aceso, é convertida nas 16 transmitâncias daquele LED com os valores de calibração e incorporada ao sinograma de forma contínua, que é exibido em tempo real durante a aquisição. Como a geometria é em leque, cada linha do sinograma corresponde a um LED (uma projeção) e cada coluna, ao ângulo do raio dentro do leque. O sinograma exibe a sombra ($1 - T$), de modo que um objeto fora do centro desenha uma curva semelhante a uma senoide de linha a linha. Essa abordagem também distribui o uso do processador ao longo da aquisição, em vez de concentrá-lo em um único momento.}
 
 \subsection{Reconstrução}
 
-Após a aquisição de um corte, o \textit{software} reconstrói a imagem pelo algoritmo de retroprojeção filtrada, apresentado na \hyperref[cap:referencial]{fundamentação teórica}, e exibe o resultado na janela de visualização.
+\begin{revisao}
+A proposta deste trabalho previa a reconstrução por retroprojeção filtrada, apresentada na \hyperref[cap:referencial]{fundamentação teórica}. Com apenas 16 projeções em leque e raios que não são igualmente espaçados, e para aproveitar o caráter educativo do \textit{software}, optou-se por métodos que trabalham diretamente com a geometria real do anel e que permitem comparar diferentes formas de reconstruir a mesma medida.
 
-\pendente{descrever a implementação: tamanho da matriz de reconstrução, filtro utilizado e como as posições dos LEDs e fotodiodos no anel são mapeadas para as projeções}
+O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$ e o fotodiodo $k$, deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições e é utilizada por todos os métodos. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
 
-\subsection{Empilhamento de cortes e visualização tridimensional}\label{subsec:empilhamento}
+Três métodos de reconstrução estão disponíveis:
 
-Como o anel é fixo, cada aquisição fornece a imagem de um único corte do objeto. Para formar uma representação tridimensional, o usuário desloca o objeto (ou o próprio dedo) através do anel entre aquisições sucessivas, e o \textit{software} empilha os cortes obtidos. Esse procedimento é intencionalmente manual: ele evidencia, de forma didática, por que tomógrafos reais movimentam o paciente ou o conjunto emissor-detector durante o exame.
+\begin{itemize}
+    \item \textbf{Retroprojeção linear} (\textit{Linear Back Projection} -- LBP): a sombra ($1 - T$) de cada raio é distribuída de volta sobre os \textit{pixels} que ele atravessa. É o método mais simples e rápido, que mostra a ideia central da retroprojeção, mas produz uma imagem borrada.
+    \item \textbf{Reconstrução algébrica simultânea} (\textit{Simultaneous Algebraic Reconstruction Technique} -- SART): método iterativo que parte de uma imagem vazia e a corrige a cada passo, comparando as projeções calculadas com as medidas. Utiliza a atenuação $-\ln T$, de acordo com a lei de Beer-Lambert, e realiza 20 iterações por padrão.
+    \item \textbf{Escultura por raios livres}: todo raio que atravessa o anel praticamente sem perda de luz ($T \geq 0{,}8$) indica que não há objeto ao longo do seu caminho, e os \textit{pixels} atravessados por ele são apagados. O que resta é a silhueta do objeto, semelhante ao conceito de casco visual.
+\end{itemize}
 
-\pendente{descrever como os cortes são empilhados e exibidos (espaçamento considerado entre cortes, forma de visualização)}
+Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério de informação bayesiano (\textit{Bayesian Information Criterion} -- BIC), que penaliza os modelos com mais parâmetros. Como um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas com poucos raios, o círculo é preferido, a menos que outra forma o supere com folga. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
+
+O mesmo processamento é aplicado a um simulador integrado ao \textit{software}, que calcula as leituras de objetos virtuais posicionados pelo usuário. O simulador pode utilizar os defeitos e o ruído medidos na placa real, de modo que os resultados simulados se aproximam dos reais.
+\end{revisao}
 
 \subsection{Interface gráfica}
 
-A interface foi projetada com foco educativo, alinhada ao objetivo do trabalho. Ela permite ajustar os parâmetros de emissão de luz, como o intervalo entre o acendimento dos LEDs, a cor (por valores RGB) e a intensidade luminosa, e observar como essas configurações afetam a tomografia. A interface também oferece botões para calibração, início da tomografia e visualização do sinograma e da imagem reconstruída.
-
-As \hyperref[fig:interface_cores]{Figuras \ref{fig:interface_cores}} e \ref{fig:interface_reconst} apresentam a versão inicial da interface: a primeira permite alterar a cor e a intensidade dos LEDs, e a segunda reúne os botões de calibração e de início da tomografia e as áreas de exibição do sinograma e da imagem reconstruída. As imagens pixeladas da \hyperref[fig:interface_reconst]{Figura \ref{fig:interface_reconst}} são apenas ilustrativas.
+\begin{revisao}
+A interface foi projetada com foco educativo, alinhada ao objetivo do trabalho. Além de realizar a tomografia, ela permite alterar as configurações da coleta e do processamento e observar o efeito de cada escolha, tanto com o protótipo conectado quanto com o simulador ou com medidas gravadas anteriormente. A interface é organizada em uma janela principal, com o anel, a reconstrução e um painel de abas à direita (Coleta, Cores, Simulador, Calibração e Registro). A \hyperref[fig:interface_principal]{Figura \ref{fig:interface_principal}} apresenta a janela principal com uma medida real do borrifador de vidro, utilizado nos ensaios.
 
 \begin{figure}[!htb]
     \centering
-    \caption{Versão inicial da interface gráfica para modificação de cores dos LEDs}
-    \includegraphics[width=0.38\linewidth]{figuras/software/interface_cores.png}
+    \caption{Janela principal da interface com uma medida real}
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_principal.png}};
+        \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+            \node[marcador] at (0.010,0.977) {1};
+            \node[marcador] at (0.022,0.880) {2};
+            \node[marcador] at (0.336,0.932) {3};
+            \node[marcador] at (0.354,0.880) {4};
+            \node[marcador] at (0.334,0.067) {5};
+            \node[marcador] at (0.793,0.940) {6};
+            \node[marcador] at (0.793,0.800) {7};
+            \node[marcador] at (0.793,0.533) {8};
+            \node[marcador] at (0.793,0.468) {9};
+            \node[marcador] at (0.793,0.300) {10};
+            \node[marcador] at (0.010,0.050) {11};
+        \end{scope}
+    \end{tikzpicture}
+    \label{fig:interface_principal}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Janela principal da interface com uma medida real}
+\end{figure}
+
+Os números da \hyperref[fig:interface_principal]{Figura \ref{fig:interface_principal}} indicam:
+
+\begin{enumerate}
+    \item barra superior: escolha da fonte dos dados (placa, simulador ou arquivo), porta serial, conexão, abertura de medidas gravadas e leitura da luz ambiente;
+    \item anel: os LEDs (círculos) e os fotodiodos (quadrados) nas posições reais, com os raios coloridos de acordo com a transmitância (verde quando a luz passa e vermelho quando é bloqueada). Clicar em um LED mostra apenas os seus raios, e clicar em um fotodiodo o exclui da reconstrução. A cor de cada fotodiodo indica a sua situação: azul para os válidos, cinza para os excluídos na calibração e laranja para os ignorados na medida atual;
+    \item controles da reconstrução: método (LBP, SART ou escultura), número de \textit{pixels}, iterações do SART, limiar da silhueta, os botões de animação do SART e de retroprojeção LED a LED, que mostram a imagem se formando passo a passo, e a opção de exibir a forma ajustada;
+    \item imagem reconstruída, com a forma ajustada sobreposta (contorno azul-claro) e as posições dos LEDs e fotodiodos;
+    \item frase com o resultado: forma, tamanho e posição estimados do objeto;
+    \item abas do painel lateral;
+    \item aba Coleta: nome do objeto, número de varreduras do objeto e da calibração, brilho e cor dos LEDs, janela de média, espera após trocar o LED, modo de leitura do escuro e dos canais, LEDs utilizados e gravação das medidas em arquivo;
+    \item botões de calibração (anel vazio), início da tomografia, interrupção e desligamento dos LEDs;
+    \item lista das medidas da sessão, que permite rever qualquer medida e escolher qual delas é a calibração;
+    \item sinograma em leque, preenchido em tempo real durante a aquisição;
+    \item barra de estado, com o detalhamento do resultado (comparação entre os modelos de forma) e o progresso da medição.
+\end{enumerate}
+
+A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}) mostra como a máscara de raios válidos foi montada e permite ajustar os critérios utilizados.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Aba Calibração da interface}
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_calibracao.png}};
+        \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+            \node[marcador] at (0.793,0.867) {1};
+            \node[marcador] at (0.793,0.799) {2};
+            \node[marcador] at (0.793,0.744) {3};
+            \node[marcador] at (0.793,0.644) {4};
+            \node[marcador] at (0.793,0.333) {5};
+        \end{scope}
+    \end{tikzpicture}
+    \label{fig:interface_calibracao}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Calibração da interface}
+\end{figure}
+
+Na \hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}: (1) critérios da máscara: fotodiodos cegos de cada lado do LED, sinal mínimo e variação máxima entre varreduras; (2) botão para incluir de volta os fotodiodos excluídos manualmente; (3) resumo dos raios válidos e dos motivos de exclusão; (4) tabela com a situação de cada fotodiodo, o GPIO correspondente e o número de raios válidos; (5) matriz da calibração, com a diferença entre aceso e escuro de cada raio (linha = LED, coluna = fotodiodo).
+
+A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) repete a calibração e a tomografia em uma lista de cores e compara quanta luz de cada cor atravessa o objeto. No exemplo, um objeto simulado de celofane vermelho deixa passar a maior parte da luz vermelha e quase nada da azul.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Aba Cores da interface, com um objeto simulado de celofane vermelho}
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_cores.png}};
+        \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+            \node[marcador] at (0.793,0.841) {1};
+            \node[marcador] at (0.793,0.778) {2};
+            \node[marcador] at (0.793,0.644) {3};
+            \node[marcador] at (0.793,0.606) {4};
+            \node[marcador] at (0.793,0.500) {5};
+        \end{scope}
+    \end{tikzpicture}
     \label{fig:interface_cores}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial da interface gráfica para modificação de cores dos LEDs}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Cores da interface, com um objeto simulado de celofane vermelho}
 \end{figure}
+
+Na \hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}: (1) seletor de cor, com cores prontas ou definidas por valores RGB; (2) lista de cores do ensaio; (3) botões de calibração e de tomografia em todas as cores da lista; (4) conclusão do ensaio, indicando a cor que mais e a que menos atravessa o objeto; (5) sinal de cada fotodiodo na calibração em cada cor, que mostra o menor sinal do azul, de acordo com a sensibilidade do BPW34. Abaixo desse gráfico, um segundo gráfico apresenta a transmitância média do objeto em cada cor.
+
+A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}) permite montar objetos virtuais e realizar a tomografia sem o protótipo, o que facilita o uso em sala de aula e a comparação entre o resultado esperado e o obtido.
 
 \begin{figure}[!htb]
     \centering
-    \caption{Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
-    \includegraphics[width=0.38\linewidth]{figuras/software/interface_reconst.png}
-    \label{fig:interface_reconst}
+    \caption{Aba Simulador da interface, com um quadrado virtual fora do centro}
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_simulador.png}};
+        \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+            \node[marcador] at (0.793,0.903) {1};
+            \node[marcador] at (0.793,0.767) {2};
+            \node[marcador] at (0.793,0.599) {3};
+            \node[marcador] at (0.793,0.556) {4};
+            \node[marcador] at (0.163,0.522) {5};
+            \node[marcador] at (0.334,0.067) {6};
+        \end{scope}
+    \end{tikzpicture}
+    \label{fig:interface_simulador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Versão inicial da interface gráfica para visualização de sinograma e reconstrução}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Simulador da interface, com um quadrado virtual fora do centro}
 \end{figure}
 
-\pendente{substituir pelas capturas de tela da interface final}
+Na \hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}: (1) opção de utilizar os defeitos e o ruído medidos na placa real; (2) parâmetros do objeto: forma, posição, tamanho, rotação, opacidade e filtro de cor; (3) botões para colocar o objeto no anel ou esvaziá-lo; (4) lista dos objetos no anel; (5) objeto virtual desenhado no anel (em cinza), com o contorno ajustado pelo \textit{software}; (6) resultado obtido, que pode ser comparado com o objeto montado. A aba Registro, não mostrada, guarda o histórico de mensagens da sessão, como os avisos de calibração e os detalhes de cada ajuste.
+\end{revisao}
 
 \section{Protocolo de ensaios}\label{sec:protocolo_ensaios}
 
-Para avaliar o protótipo, são realizados os ensaios a seguir, cujos resultados são apresentados no \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}}.
+\begin{revisao}
+Para avaliar o protótipo, foram realizados os ensaios a seguir, cujos resultados são apresentados no \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}}. Os ensaios com objetos reais foram realizados em uma mesma sessão, com luz branca, brilho 60 (de 255), espera de 30~ms e janela de 20~ms. Antes de cada objeto foi feita uma nova calibração com o anel vazio (8 varreduras), e cada objeto foi medido com 3 varreduras. Todas as medidas foram gravadas em arquivo.
 
 \begin{enumerate}
-    \item \textbf{Caracterização dos canais}: leitura dos 16 canais no escuro, com luz ambiente e com o LED oposto aceso, sem objeto no anel, para avaliar a faixa útil e a uniformidade entre canais.
-    \item \textbf{Calibração}: obtenção das referências de escuro e de luz máxima e verificação da normalização.
-    \item \textbf{Sinogramas de objetos conhecidos}: aquisição com objetos opacos de forma e posição conhecidas (por exemplo, hastes cilíndricas de diâmetros diferentes em posições diferentes do anel).
-    \item \textbf{Reconstrução bidimensional}: comparação entre a imagem reconstruída e a forma e a posição reais dos objetos.
-    \item \textbf{Empilhamento tridimensional}: aquisição de cortes sucessivos de um objeto deslocado manualmente através do anel.
-    \item \textbf{Limitações}: menor objeto detectável, tempo de aquisição de um corte e repetibilidade das leituras.
+    \item \textbf{Calibração}: leitura dos 16 canais com o anel vazio, montagem da máscara de raios válidos e verificação da estabilidade entre calibrações.
+    \item \textbf{Objeto cilíndrico opaco}: sugador de solda, medido na região do corpo metálico, que também permite observar o efeito da reflexão em superfícies metálicas.
+    \item \textbf{Objeto translúcido}: borrifador de vidro, que deixa passar parte da luz, mas a desvia por refração na parede curva.
+    \item \textbf{Objeto fino}: placa de circuito ilhada de 5$\times$7~cm posicionada de pé no anel, com espessura abaixo do tamanho mínimo esperado, para avaliar o limite de detecção.
+    \item \textbf{Objeto grande}: pote de fluxo de solda, que ocupa grande parte do anel, para demonstrar a limitação quando restam poucos raios livres.
+    \item \textbf{Seção retangular e repetibilidade}: controle remoto, medido em dois ensaios distintos, para avaliar a distinção entre retângulo e círculo e a diferença entre medições do mesmo objeto.
+    \item \textbf{Simulação}: objetos virtuais de forma, tamanho e posição conhecidos, para avaliar o acerto da forma, o erro de posição e o menor objeto detectável, sem as incertezas da medição real.
 \end{enumerate}
 
-\pendente{definir os objetos de teste (materiais, diâmetros e posições) e o número de repetições}
+A \hyperref[tab:objetos_ensaio]{Tabela \ref{tab:objetos_ensaio}} resume os objetos reais utilizados.
+
+\begin{table}[!htb]
+\centering
+\caption{Objetos utilizados nos ensaios}
+\begin{tabular}{llll}
+Objeto & Característica no corte & Seção esperada & Medida real \\ \hline
+Sugador de solda & corpo metálico, opaco & circular & \pendente{diâmetro} \\
+Borrifador de vidro & translúcido & circular & \pendente{diâmetro} \\
+Placa ilhada & fina, de pé no anel & retangular fina & \pendente{espessura $\times$ largura} \\
+Pote de fluxo de solda & opaco, grande & circular & \pendente{diâmetro} \\
+Controle remoto & opaco & retangular & \pendente{largura $\times$ espessura} \\
+\end{tabular}
+\label{tab:objetos_ensaio}
+\fonte{Autoria própria}
+\end{table}
+\end{revisao}

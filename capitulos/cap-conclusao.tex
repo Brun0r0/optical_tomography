@@ -4,4 +4,15 @@
 
 \section{Trabalhos futuros}\label{sec:trabalhos_futuros}
 
-\pendente{ex.: geometria de feixe em leque (\textit{fan-beam}), métodos iterativos de reconstrução (ART/SART), amplificador operacional \textit{rail-to-rail}}
+\begin{revisao}
+A partir dos resultados e das limitações observadas, as seguintes melhorias são sugeridas para trabalhos futuros, cada uma com o ganho esperado:
+
+\begin{itemize}
+    \item \textbf{Visualização tridimensional por empilhamento de cortes}: prevista na proposta, não foi adotada porque a baixa resolução de cada corte exigiria um tratamento adicional para alinhar e corrigir as fatias entre si. Com mais resolução e uma correção de alinhamento, seria possível representar o objeto em três dimensões;
+    \item \textbf{Movimentação motorizada do objeto}: permitiria obter cortes com espaçamento conhecido, base necessária para a visualização tridimensional;
+    \item \textbf{Mais LEDs e fotodiodos no anel}: aumentariam o número de raios, reduzindo o tamanho mínimo detectável e a região central sem raios;
+    \item \textbf{Amplificador operacional com saída \textit{rail-to-rail}}: aproveitaria toda a faixa do conversor com alimentação simples, aumentando o contraste entre sombra e luz;
+    \item \textbf{Versão do \textit{software} no navegador (Web Serial)}: permitiria utilizar o tomógrafo sem instalar programas, o que favorece a replicação em escolas;
+    \item \textbf{Retroprojeção filtrada como método adicional}: completaria a comparação entre os métodos de reconstrução apresentados ao usuário.
+\end{itemize}
+\end{revisao}

@@ -1,0 +1,77 @@
+%% Pinagem da placa ESP32-S3 (disposição da ESP32-S3-DevKitC-1 v1.1, Espressif) com as
+%% ligações do tomógrafo. Associação fotodiodo -> GPIO conforme firmware/src/main.cpp.
+%% Cada pino: nome / cor de fundo / cor do texto / rótulo.
+\begin{tikzpicture}[font=\scriptsize]
+    \def\dy{0.42}
+    % placa
+    \fill[black!80, rounded corners=3pt] (-0.3,0.35) rectangle (3.3,-21*\dy-0.35);
+    \fill[black!55, rounded corners=2pt] (0.35,0.15) rectangle (2.65,-3.2);
+    \node[white, font=\small\bfseries\sffamily] at (1.5,-1.5) {ESP32-S3};
+    \node[white, font=\tiny\sffamily] at (1.5,-21*\dy) {USB};
+    % conector da esquerda (de cima para baixo)
+    \foreach \nome/\fundo/\letra/\rotulo [count=\i from 0] in {
+        3V3/white/black/{Alimentação dos amplificadores (3,3 V)},
+        3V3/white/black/{},
+        RST/white/black/{},
+        GPIO4/corfd/white/{Fotodiodo 4},
+        GPIO5/corfd/white/{Fotodiodo 3},
+        GPIO6/corfd/white/{Fotodiodo 2},
+        GPIO7/corfd/white/{Fotodiodo 1},
+        GPIO15/corfd2/black/{Fotodiodo 7},
+        GPIO16/corfd2/black/{Fotodiodo 8},
+        GPIO17/corfd2/black/{Fotodiodo 9},
+        GPIO18/white/black/{},
+        GPIO8/corfd/white/{Fotodiodo 10},
+        GPIO3/white/black/{},
+        GPIO46/white/black/{},
+        GPIO9/corfd/white/{Fotodiodo 16},
+        GPIO10/corfd/white/{Fotodiodo 15},
+        GPIO11/corfd2/black/{Fotodiodo 14},
+        GPIO12/corfd2/black/{Fotodiodo 13},
+        GPIO13/corfd2/black/{Fotodiodo 11},
+        GPIO14/corfd2/black/{Fotodiodo 12},
+        5V/white/black/{Alimentação da fita de LEDs (5 V)},
+        GND/black!15/black/{}} {
+        \draw[gray] (-0.45,-\i*\dy) -- (-0.15,-\i*\dy);
+        \fill[white] (-0.15,-\i*\dy) circle (0.07);
+        \node[pino, fill=\fundo, text=\letra] at (-1.0,-\i*\dy) {\nome};
+        \node[anchor=east, font=\tiny] at (-1.6,-\i*\dy) {\rotulo};
+    }
+    % conector da direita (de cima para baixo)
+    \foreach \nome/\fundo/\letra/\rotulo [count=\i from 0] in {
+        GND/black!15/black/{},
+        GPIO43/white/black/{},
+        GPIO44/white/black/{},
+        GPIO1/corfd/white/{Fotodiodo 6},
+        GPIO2/corfd/white/{Fotodiodo 5},
+        GPIO42/white/black/{},
+        GPIO41/white/black/{},
+        GPIO40/white/black/{},
+        GPIO39/white/black/{},
+        GPIO38/white/black/{},
+        GPIO37/black!10/black!50/{},
+        GPIO36/black!10/black!50/{},
+        GPIO35/black!10/black!50/{},
+        GPIO0/white/black/{},
+        GPIO45/white/black/{},
+        GPIO48/white/black/{},
+        GPIO47/white/black/{},
+        GPIO21/corled/white/{Dados da fita de LEDs (DIn)},
+        GPIO20/white/black/{},
+        GPIO19/white/black/{},
+        GND/black!15/black/{},
+        GND/black!15/black/{}} {
+        \draw[gray] (3.15,-\i*\dy) -- (3.45,-\i*\dy);
+        \fill[white] (3.15,-\i*\dy) circle (0.07);
+        \node[pino, fill=\fundo, text=\letra] at (4.0,-\i*\dy) {\nome};
+        \node[anchor=west, font=\tiny] at (4.6,-\i*\dy) {\rotulo};
+    }
+    % legenda
+    \begin{scope}[shift={(-4.6,-22*\dy-0.45)}, every node/.style={font=\tiny, anchor=west}]
+        \fill[corfd] (0,0) rectangle (0.3,0.2);    \node at (0.35,0.1) {Fotodiodo no ADC1};
+        \fill[corfd2] (2.6,0) rectangle (2.9,0.2); \node at (2.95,0.1) {Fotodiodo no ADC2};
+        \fill[corled] (5.2,0) rectangle (5.5,0.2); \node at (5.55,0.1) {Fita de LEDs};
+        \draw[fill=white] (7.4,0) rectangle (7.7,0.2); \node at (7.75,0.1) {Não utilizado};
+        \fill[black!10] (9.7,0) rectangle (10.0,0.2); \node at (10.05,0.1) {Reservado à PSRAM};
+    \end{scope}
+\end{tikzpicture}

@@ -166,7 +166,19 @@
 \newcommand{\revisar}[1]{\textcolor{blue}{#1}}
 
 %% Gabriel Brunoro (TCC2): bibliotecas TikZ usadas no diagrama de blocos do sistema
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
+
+%% Gabriel Brunoro (TCC2): números em círculo sobre as capturas de tela da interface
+%% e cores da figura de pinagem do ESP32-S3.
+\tikzset{
+    marcador/.style={circle, fill=red!75!black, draw=white, line width=0.6pt, text=white,
+                     font=\scriptsize\bfseries, inner sep=0pt, minimum size=11pt},
+    pino/.style={draw, rounded corners=2pt, font=\tiny\sffamily, minimum width=1.05cm,
+                 minimum height=0.36cm, inner sep=1pt},
+}
+\definecolor{corfd}{RGB}{30,90,180}
+\definecolor{corfd2}{RGB}{120,170,230}
+\definecolor{corled}{RGB}{200,60,40}
 
 %% Gabriel Brunoro (TCC2): quadro reservado para figura ainda não produzida.
 %% Uso: \figurapendente{largura}{altura}{descrição}
