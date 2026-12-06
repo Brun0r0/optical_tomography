@@ -1,6 +1,20 @@
 \chapter{Conclusão}\label{cap:conclusao}
 
-\pendente{redigir após os resultados: retomada do objetivo geral e dos objetivos específicos}
+\begin{revisao}
+Este trabalho apresentou o desenvolvimento de um tomógrafo óptico educacional que utiliza luz visível para reconstruir a seção transversal de objetos opacos e translúcidos. O protótipo, composto por um anel com 16 LEDs endereçáveis e 16 fotodiodos controlados por um ESP32-S3, obtém todas as projeções sem nenhum movimento mecânico, apenas pela troca do LED aceso, e o \textit{software} detectou e localizou o objeto em todos os ensaios realizados. Dessa forma, o objetivo geral foi atingido: o tomógrafo demonstra de modo simples as etapas de um aparelho de tomografia, desde a emissão e a leitura da luz até a reconstrução da imagem.
+
+Quanto aos objetivos específicos (\hyperref[subsec:objetivosEspecificos]{Seção \ref{subsec:objetivosEspecificos}}):
+
+\begin{itemize}
+    \item O circuito eletrônico foi projetado com o ESP32-S3, a fita de LEDs WS2812B e amplificadores de transimpedância com o LM324 em alimentação simples de 3,3~V. A troca do amplificador reduziu a faixa de tensão aproveitada, mas eliminou a necessidade de alimentação negativa e resultou em leituras mais estáveis;
+    \item O \textit{firmware} controla a sequência dos LEDs, mede o escuro e o aceso de cada LED com a média de 24 leituras por canal e envia os dados ao computador por um protocolo de texto com verificação de erros. Uma varredura completa leva cerca de 0,92~s;
+    \item O \textit{software} monta o sinograma, reconstrói a imagem do corte pela retroprojeção linear, pelo SART e pela escultura baseada na silhueta e estima a forma, o tamanho e a posição do objeto. No ensaio com o borrifador de vidro, o diâmetro estimado foi de cerca de 41~mm, para 40~mm reais, e, na simulação, a forma foi reconhecida em 96\% dos casos com o anel ideal e em 94\% com as características da placa real;
+    \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores utilizados, comparar os métodos de reconstrução, acompanhar o SART iteração a iteração e a retroprojeção LED a LED, além de montar objetos virtuais no simulador;
+    \item Os ensaios com cinco objetos reais e a simulação identificaram as limitações do tomógrafo, apresentadas na \hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}: o menor objeto detectável no centro do anel, de cerca de 6~mm na simulação, a dificuldade de distinguir círculos de quadrados centrados, a perda de precisão com objetos muito finos ou muito grandes e a influência da reflexão e da refração.
+\end{itemize}
+
+As limitações encontradas decorrem principalmente do número reduzido de raios e dos fenômenos físicos que o modelo de reconstrução não considera. Elas também têm valor didático, pois mostram na prática por que os tomógrafos comerciais utilizam mais detectores, feixes mais estreitos e métodos de correção. Além disso, como os sinais analógicos são sensíveis a interferências, o \textit{software} identifica a cada medida os canais com leituras inconsistentes e obtém o resultado com os demais, e a gravação das medidas permite repetir a análise mesmo sem a placa conectada.
+\end{revisao}
 
 \section{Trabalhos futuros}\label{sec:trabalhos_futuros}
 
