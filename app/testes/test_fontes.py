@@ -70,5 +70,20 @@ class TestListaDeLeds(unittest.TestCase):
             leds_da_lista("0-4")
 
 
+
+class TestSeletorCor(unittest.TestCase):
+    def test_nao_repete_cores(self):
+        import os
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6 import QtWidgets
+        _app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])  # noqa: F841
+        from gui.vistas import CORES_PRONTAS, SeletorCor
+        s = SeletorCor()
+        for cor in [(255, 255, 255), (255, 0, 0), (255, 255, 255), (10, 20, 30), (10, 20, 30)]:
+            s.definir(cor)
+        self.assertEqual(s.combo.count(), len(CORES_PRONTAS) + 1)   # so a cor nova (10, 20, 30) entra
+        self.assertEqual(s.cor(), (10, 20, 30))
+
+
 if __name__ == "__main__":
     unittest.main()

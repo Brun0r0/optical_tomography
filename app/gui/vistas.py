@@ -73,7 +73,8 @@ class SeletorCor(QtWidgets.QWidget):
 
     def definir(self, cor):
         cor = tuple(int(round(c)) for c in cor)
-        k = self.combo.findData(cor)
+        # findData nao reconhece tuplas do Python: compara item a item
+        k = next((i for i in range(self.combo.count()) if tuple(self.combo.itemData(i)) == cor), -1)
         if k < 0:
             self.combo.addItem(self._icone(cor), nome_cor(cor), cor)
             k = self.combo.count() - 1
