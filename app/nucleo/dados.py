@@ -121,7 +121,16 @@ class Varredura:
 
     @classmethod
     def carregar(cls, caminho: str | Path) -> "Varredura":
-        return cls.de_dict(json.loads(Path(caminho).read_text(encoding="utf-8")))
+        """Le o JSON. Se o objeto nao tem nome (campo 'objeto' generico), usa o do
+        arquivo renomeado a mao: '012_objeto_Controle remoto.json' -> 'Controle remoto'."""
+        caminho = Path(caminho)
+        v = cls.de_dict(json.loads(caminho.read_text(encoding="utf-8")))
+        if v.objeto in ("", "objeto"):
+            nome = caminho.stem.split("_", 1)[-1]                 # sem o numero 'NNN_'
+            nome = nome[len("objeto_"):] if nome.startswith("objeto_") else nome
+            if nome and nome != "objeto":
+                v.objeto = nome
+        return v
 
 
 def pasta_sessao(raiz: str | Path, momento: datetime | None = None) -> Path:

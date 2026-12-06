@@ -157,6 +157,18 @@ class TestDados(unittest.TestCase):
         np.testing.assert_allclose(w.diferenca, v.diferenca, atol=0.01)
         self.assertEqual(w.objeto, "caneta")
 
+    def test_nome_pelo_arquivo(self):
+        """Arquivo renomeado a mao da o nome ao objeto sem nome; 'vazio' e nomes proprios ficam."""
+        sim = Simulador(ANEL, semente=1)
+        with tempfile.TemporaryDirectory() as d:
+            for objeto, arquivo, esperado in (("objeto", "012_objeto_Controle remoto.json", "Controle remoto"),
+                                              ("objeto", "011_objeto.json", "objeto"),
+                                              ("vazio", "001_vazio.json", "vazio"),
+                                              ("caneta", "002_outro nome.json", "caneta")):
+                v = sim.varredura([], n=1, objeto=objeto)
+                with self.subTest(arquivo=arquivo):
+                    self.assertEqual(Varredura.carregar(v.salvar(Path(d) / arquivo)).objeto, esperado)
+
 
 class TestFormas(unittest.TestCase):
     def test_modelo_direto(self):
