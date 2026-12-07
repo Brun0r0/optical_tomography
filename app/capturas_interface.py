@@ -87,7 +87,6 @@ def main(saida: Path) -> None:
     QtWidgets.QFileDialog.getOpenFileNames = staticmethod(lambda *a, **k: (arquivos, ""))
     j = nova_janela("Simulador")
     esperar(app, lambda: j.ref is not None and not j.ocupado)
-    j.cb_metodo.setCurrentIndex(j.cb_metodo.findData("sart"))
     j.abrir_medidas()
     esperar(app, lambda: j.ajuste is not None and not j.ocupado)
     aba(j, "Coleta")

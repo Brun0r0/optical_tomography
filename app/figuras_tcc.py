@@ -27,7 +27,6 @@ from PySide6 import QtCore, QtGui, QtWidgets  # noqa: E402
 RAIZ = Path(__file__).resolve().parents[1]
 SESSOES = RAIZ / "dados" / "sessoes"
 SAIDA_PADRAO = RAIZ.parent / "TCC 2 - Gabriel_Brunoro" / "figuras" / "resultados"
-METODO = "sart"   # reconstrucao mostrada: lbp, sart ou escultura
 
 # (nome do arquivo de saida, calibracao(oes), medida com objeto), caminhos relativos a dados/sessoes
 S = "2026-12-06_153517/"
@@ -85,7 +84,6 @@ def main(saida: Path) -> None:
         j.resize(1700, 950)
         j.show()
         esperar(app, lambda: j.ref is not None and not j.ocupado)   # calibracao do simulador ao abrir
-        j.cb_metodo.setCurrentIndex(j.cb_metodo.findData(METODO))
         j.abrir_medidas()
         if not esperar(app, lambda: j.ajuste is not None and not j.ocupado):
             print(f"{nome}: o ajuste nao terminou")

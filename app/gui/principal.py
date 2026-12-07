@@ -34,8 +34,6 @@ FILTROS = [("Nenhum", None), ("Celofane vermelho", (0.85, 0.10, 0.05)),
            ("Celofane verde", (0.10, 0.80, 0.10)), ("Celofane azul", (0.05, 0.15, 0.80))]
 CORES_INICIAIS = ["Branco", "Vermelho", "Verde", "Azul"]
 MAX_CORES = 8
-METODOS = [("LBP (retroprojeção linear)", "lbp"), ("SART (algébrica)", "sart"),
-           ("Escultura (raios livres)", "escultura")]
 MODOS_RAIOS = [("Todos os raios válidos", "todos"), ("Só o LED escolhido", "led"), ("Sem raios", "nenhum")]
 FORMAS_SIM = ["Círculo", "Quadrado", "Retângulo", "Elipse", "Triângulo"]
 MIN_RAIOS = 40   # abaixo disso a reconstrucao nao tem sentido (normal: ~100 a 140)
@@ -85,7 +83,6 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         self._id_ajuste = 0
         self._tarefas: set[Tarefa] = set()
         self._passos = 0
-        self._k_animacao = 0
         self._k_retro = 0
         self._componentes = 1
         self.descartados: tuple[int, ...] = ()   # fotodiodos (0..15) inconsistentes na medida atual
@@ -96,7 +93,6 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
 
         self._montar()
         self._timer_ajuste = QtCore.QTimer(self, singleShot=True, interval=250, timeout=self._ajustar)
-        self._timer_animacao = QtCore.QTimer(self, interval=180, timeout=self._passo_animacao)
         self._timer_retro = QtCore.QTimer(self, interval=700, timeout=self._passo_retro)
         self.cb_fonte.setCurrentText(fonte_inicial)
         self.trocar_fonte(self.cb_fonte.currentText())
@@ -156,28 +152,18 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         lr = QtWidgets.QVBoxLayout(caixa_rec)
         linha = QtWidgets.QHBoxLayout()
         lr.addLayout(linha)
-        self.cb_metodo = _combo(METODOS)
         self.cb_res = _combo(["16", "24", "32", "48"])
         self.cb_res.setCurrentText("32")
-        self.sp_iter = _spin(1, 200, 20)
-        self.sp_limiar = _spin(0.1, 0.9, 0.5, 0.05, decimais=2)
-        self.bt_animar = QtWidgets.QPushButton("Animar SART", clicked=self.animar_sart)
         self.bt_retro = QtWidgets.QPushButton("Retroprojeção LED a LED", clicked=self.retroprojetar_por_led)
         self.bt_retro.setToolTip("Mostra a imagem nascendo do sinograma: a sombra de cada LED é espalhada "
                                  "ao longo dos seus raios, um LED por vez.")
         self.chk_forma = QtWidgets.QCheckBox("Forma ajustada", checked=True)
-        for rotulo, w in (("Método:", self.cb_metodo), ("Pixels:", self.cb_res), ("Iterações:", self.sp_iter),
-                          ("Limiar da silhueta:", self.sp_limiar)):
-            linha.addWidget(QtWidgets.QLabel(rotulo))
-            linha.addWidget(w)
-        linha.addWidget(self.bt_animar)
+        linha.addWidget(QtWidgets.QLabel("Pixels:"))
+        linha.addWidget(self.cb_res)
         linha.addWidget(self.bt_retro)
         linha.addWidget(self.chk_forma)
         linha.addStretch()
-        for w in (self.cb_metodo, self.cb_res):
-            w.currentIndexChanged.connect(lambda *_: self.atualizar_reconstrucao())
-        for w in (self.sp_iter, self.sp_limiar):
-            w.valueChanged.connect(lambda *_: self.atualizar_reconstrucao())
+        self.cb_res.currentIndexChanged.connect(lambda *_: self.atualizar_reconstrucao())
         self.chk_forma.toggled.connect(lambda *_: self._desenhar_ajuste())
         self.vista_img = VistaImagem(self.anel)
         lr.addWidget(self.vista_img, 1)
@@ -738,35 +724,27 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
         valido = self._valido() if self.mascara is not None else None
         self.vista_anel.mostrar_raios(self.T, valido, self.cb_raios.currentData(), self.led_sel)
 
-    def atualizar_reconstrucao(self, iteracoes: int | None = None):
+    def atualizar_reconstrucao(self):
+        """Imagem pela LBP. SART e escultura ficam no nucleo (nucleo/reconstrucao.py), fora da interface."""
         if self.T is None:
             return
         g = self.anel.grade(int(self.cb_res.currentText()))
-        metodo = self.cb_metodo.currentData()
         valido = self._valido()
-        if metodo == "lbp":
-            img = rc.lbp(g, self.T, valido)
-            sil = rc.limiarizar(img, self.sp_limiar.value())
-        elif metodo == "sart":
-            img = rc.sart(g, self.T, valido, iteracoes=iteracoes or self.sp_iter.value())
-            sil = rc.limiarizar(img, self.sp_limiar.value())
-        else:
-            esc = rc.escultura(g, self.T, valido)
-            img, sil = esc.imagem(), esc.ocupado
+        img = rc.lbp(g, self.T, valido)
+        sil = rc.limiarizar(img)
         self.vista_img.mostrar(img, g.extensao(), (0.0, max(float(img.max()), 1e-6)))
         d = descritores(sil, g.pixel_mm, g.x, g.y)
         # quantos objetos: pela escultura (a LBP limiarizada se parte nos rastros dos raios)
-        sil_esc = sil if metodo == "escultura" else rc.escultura(g, self.T, valido).ocupado
-        self._componentes = rc.contar_objetos(sil_esc)
+        self._componentes = rc.contar_objetos(rc.escultura(g, self.T, valido).ocupado)
         # detalhes tecnicos: vao para o Registro junto com o ajuste (a tela mostra so a frase)
         if d.componentes == 0:
             self._desc_texto = "silhueta vazia (nenhum raio bloqueado)"
         else:
             self._desc_texto = (
-                f"silhueta ({self.cb_metodo.currentText().split(' (')[0]}): área {d.area_mm2:.0f} mm², "
+                f"silhueta (LBP): área {d.area_mm2:.0f} mm², "
                 f"diâmetro equivalente {d.diametro_equivalente_mm:.0f} mm, circularidade {d.circularidade:.2f}, "
                 f"alongamento {d.alongamento:.2f}, centro ({d.centro_mm[0]:+.0f}; {d.centro_mm[1]:+.0f}) mm, "
-                f"objetos separados (escultura): {self._componentes}")
+                f"objetos separados: {self._componentes}")
 
     def _parar_animacoes(self):
         if self._timer_retro.isActive():
@@ -775,29 +753,12 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
             self.vista_sino.destacar_linha(None)
             self._desenhar_raios()
             self._desenhar_ajuste()
-        self._timer_animacao.stop()
-
-    def animar_sart(self):
-        if self.T is None:
-            return
-        self._parar_animacoes()
-        self.cb_metodo.setCurrentIndex(1)
-        self._k_animacao = 0
-        self._timer_animacao.start()
-
-    def _passo_animacao(self):
-        self._k_animacao += 1
-        self.atualizar_reconstrucao(self._k_animacao)
-        self.statusBar().showMessage(f"SART: iteração {self._k_animacao} de {self.sp_iter.value()}")
-        if self._k_animacao >= self.sp_iter.value():
-            self._timer_animacao.stop()
 
     def retroprojetar_por_led(self):
         """A imagem LBP somando um LED por vez, com a linha do sinograma correspondente."""
         if self.T is None:
             return
         self._parar_animacoes()
-        self.cb_metodo.setCurrentIndex(0)
         self.vista_anel.mostrar_contorno(None)
         self.vista_img.mostrar_contorno(None)
         self._k_retro = -1
@@ -1012,9 +973,9 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
             self.log("Cores: " + texto + " T médio por cor: "
                      + ", ".join(f"{nome_cor(c)} {medias[c]:.2f} ({int((bloqueados & mascaras[c].valido).sum())} raios)"
                                  for c in cores_T) + ".")
-        # uma imagem SART por cor, na mesma escala
+        # uma imagem LBP por cor, na mesma escala
         g = self.anel.grade(int(self.cb_res.currentText()))
-        imagens = {c: rc.sart(g, Ts[c], mascaras[c].valido) for c in cores if mascaras[c].valido.sum() >= MIN_RAIOS}
+        imagens = {c: rc.lbp(g, Ts[c], mascaras[c].valido) for c in cores if mascaras[c].valido.sum() >= MIN_RAIOS}
         topo = max([float(img.max()) for img in imagens.values()] + [1e-6])
         for k, cor in enumerate(cores):
             if cor in imagens:
@@ -1098,7 +1059,6 @@ class JanelaPrincipal(QtWidgets.QMainWindow):
 
     # ================================================================ fechar
     def closeEvent(self, ev: QtGui.QCloseEvent):
-        self._timer_animacao.stop()
         self._timer_retro.stop()
         if self.fonte is not None:
             self.fonte.parar()
