@@ -8,7 +8,7 @@ Quanto aos objetivos específicos (\hyperref[subsec:objetivosEspecificos]{Seçã
 \begin{itemize}
     \item O circuito eletrônico foi projetado com o ESP32-S3, a fita de LEDs WS2812B e amplificadores de transimpedância com o LM324 em 3,3~V, o que dispensou a alimentação negativa e resultou em leituras mais estáveis, ao custo de uma faixa de tensão menor;
     \item O \textit{firmware} controla a sequência dos LEDs, lê os 16 canais e envia os dados ao computador por um protocolo de texto com verificação de erros, com uma varredura completa em cerca de 0,92~s;
-    \item O \textit{software} monta o sinograma, reconstrói a imagem pela retroprojeção linear e estima a forma, o tamanho e a posição do objeto. O borrifador de vidro de 40~mm foi estimado em cerca de 41~mm, e, na simulação, a forma foi reconhecida em 94\% dos casos com as características da placa real e em 96\% com o anel ideal;
+    \item O \textit{software} monta o sinograma, reconstrói a imagem pela retroprojeção linear e estima a forma, o tamanho e a posição do objeto. O borrifador de vidro de 40~mm foi estimado em cerca de 41~mm, e, na simulação, a forma foi reconhecida em 94\% dos casos com as características da placa real;
     \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores, acompanhar a retroprojeção LED a LED e montar objetos virtuais no simulador;
     \item Os ensaios identificaram as limitações do tomógrafo (\hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}), como o menor objeto detectável no centro, de cerca de 6~mm, a dificuldade de distinguir círculos de quadrados centrados e a influência da reflexão e da refração.
 \end{itemize}

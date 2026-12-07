@@ -139,7 +139,7 @@ Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância 
 
 \section{Simulação}\label{sec:res_simulacao}
 
-Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizado para avaliar o processamento com objetos de forma, tamanho e posição conhecidos. O simulador utilizou as características da placa real, tiradas da calibração dos ensaios (sinal, escuro, ruído e canais com leituras repetidas), e o mesmo número de varreduras dos ensaios. A \hyperref[fig:res_simulacao]{Figura \ref{fig:res_simulacao}} apresenta três exemplos, com a forma ajustada em azul-claro e a frase do resultado abaixo de cada imagem. Nos três casos, a forma, o tamanho e a posição foram identificados.
+O simulador integrado ao \textit{software} foi utilizado com objetos virtuais de forma, tamanho e posição conhecidos e com as características da placa real. A \hyperref[fig:res_simulacao]{Figura \ref{fig:res_simulacao}} apresenta três exemplos, em que a forma, o tamanho e a posição foram identificados.
 
 \begin{figure}[H]
     \legendanova
@@ -151,9 +151,7 @@ Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizad
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Exemplos do simulador com as características da placa real (a) círculo de 20~mm deslocado (b) quadrado de 20~mm próximo da borda (c) retângulo de 30~$\times$~15~mm no centro}
 \end{figure}
 
-Em uma avaliação com 72 objetos simulados (círculos, quadrados e retângulos de 10, 20 e 30~mm, no centro, deslocados e próximos da borda), a forma foi reconhecida em 94\% dos casos com as características da placa real e em 96\% com um anel ideal, sem defeitos. Todos os erros ocorreram com objetos no centro do anel, onde poucos raios passam pela borda, a mesma limitação observada no sugador de solda (\hyperref[subsec:res_sugador]{Seção \ref{subsec:res_sugador}}). No centro, o menor círculo detectado em todas as repetições foi o de 6~mm, de acordo com a região sem raios no centro do anel (\hyperref[subsec:reconstrucao]{Seção \ref{subsec:reconstrucao}}).
-
-Os resultados simulados são melhores que os reais, o que é esperado, pois o simulador segue o mesmo modelo utilizado no ajuste das formas, em que a luz segue em linha reta e é apenas absorvida, sem reflexão, refração ou interferências entre canais. Por isso, a simulação serve de apoio didático e de referência para o processamento, enquanto os ensaios reais mostram o desempenho do tomógrafo.
+Em uma avaliação com 72 objetos, a forma foi reconhecida em 94\% dos casos, e todos os erros ocorreram com objetos no centro do anel, como no sugador de solda (\hyperref[subsec:res_sugador]{Seção \ref{subsec:res_sugador}}). No centro, o menor círculo detectado foi o de 6~mm. Os resultados simulados são melhores que os reais porque o simulador não considera reflexão, refração ou interferências entre canais.
 
 \section{Limitações do protótipo}\label{sec:res_limitacoes}
 
@@ -171,5 +169,5 @@ As principais limitações observadas nos ensaios são:
 
 \section{Custo do protótipo}\label{sec:res_custo}
 
-O custo total dos materiais do protótipo foi de aproximadamente R\$ 354,00, detalhado no \hyperref[ap:apendicec]{Apêndice \ref{ap:apendicec}}. Os fotodiodos BPW34 representam cerca de metade desse valor (R\$ 183,68), seguidos pelo ESP32-S3 (R\$ 78,90) e pelo filamento da estrutura (R\$ 41,66); os componentes do circuito de amplificação somam menos de R\$ 16,00. Todos os componentes são encontrados no comércio de eletrônica, e a estrutura pode ser impressa em qualquer impressora 3D com filamento PLA. Esse valor é muito inferior ao de um tomógrafo comercial e também ao de equipamentos de tomografia voltados ao ensino, como os de raios-X citados por \citeonline{larsson_2023_kitchen}, o que torna o protótipo viável para ser replicado em escolas e universidades.
+O custo total dos materiais do protótipo foi de aproximadamente R\$ 354,00, detalhado no \hyperref[ap:apendicec]{Apêndice \ref{ap:apendicec}}. Esse valor é muito inferior ao de um tomógrafo comercial e também ao de equipamentos de tomografia voltados ao ensino, como os de raios-X citados por \citeonline{larsson_2023_kitchen}, o que torna o protótipo viável para ser replicado em escolas e universidades.
 \end{revisao}

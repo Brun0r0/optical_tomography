@@ -164,7 +164,7 @@
 %% trechos curtos: \revisar{...}; legenda de figura ou tabela nova: \legendanova dentro do ambiente.
 %% Versão final: troque \marcacaotrue por \marcacaofalse; o texto volta ao preto.
 \newif\ifmarcacao
-\marcacaotrue
+\marcacaofalse
 \ifmarcacao
   \newenvironment{revisao}{\color{blue}}{}
   \newcommand{\revisar}[1]{\textcolor{blue}{#1}}
