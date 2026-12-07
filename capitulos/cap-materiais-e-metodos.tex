@@ -125,8 +125,6 @@ Cada fotodiodo utiliza um único amplificador operacional, configurado como ampl
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema de pinos do amplificador operacional LM324}
 \end{figure}
 
-\newpage
-
 \subsubsection{Microcontrolador ESP32-S3}
 
 O ESP32-S3 é um microcontrolador da Espressif com CPU \textit{dual-core} de até 240~MHz \cite{expressif_esp32}. A placa de desenvolvimento utilizada (modelo N16R8) dispõe de 16~MB de memória \textit{flash} e 8~MB de PSRAM. O principal motivo da escolha é a quantidade de entradas analógicas: o ESP32-S3 integra dois conversores analógico-digitais (ADC1 e ADC2) do tipo SAR, com 10 canais cada e resolução de 12 bits, ou seja, 4096 níveis distintos \cite{espressif_adc_s3}.
@@ -147,8 +145,6 @@ A placa utilizada segue a disposição de pinos da placa de referência ESP32-S3
 
 A ordem dos GPIOs não segue a numeração dos fotodiodos. Essa associação fica registrada no \textit{firmware}, que informa ao \textit{software} a ordem utilizada.
 \end{revisao}
-
-\newpage
 
 \subsection{Estrutura mecânica}
 
@@ -216,8 +212,6 @@ Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se enca
 \end{figure}
 
 A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel e para acomodar com proximidade dos dispositivos emissores e receptores, foi estabelecido utilizar a parte inferior para a placa que detêm os quatro amplificadores e a ESP32-S3.
-
-\newpage
 
 \begin{figure}[H]
     \centering
@@ -314,8 +308,6 @@ Esta etapa descreve como o microcontrolador obtém os dados de um corte. É nece
 \begin{revisao}
 A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} apresenta a sequência de operações executada pelo \textit{firmware} para a coleta de uma varredura completa, isto é, de um sinograma.
 
-\newpage
-
 \begin{figure}[H]
     \centering
     \caption{Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
@@ -373,8 +365,6 @@ Com esses tempos, cada LED ocupa cerca de 54~ms, e uma varredura completa dos 16
 A calibração minimiza o efeito da luz ambiente e das diferenças entre os canais. Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a distância, o ângulo entre eles e a sensibilidade do próprio canal. Por esse motivo, a calibração não é feita por canal, mas por raio: para cada par LED-fotodiodo, o sistema guarda o sinal obtido com o anel vazio.
 
 Antes da tomografia, o usuário realiza a calibração sem objeto no anel, com 8 varreduras por padrão. Em cada varredura, o sinal de cada raio é a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz que não é originada pelos emissores. A referência de cada raio é a mediana dessas diferenças entre as varreduras, e a variação entre elas é guardada como uma estimativa do ruído daquele raio. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado, com 4 LEDs e 4 fotodiodos. Com o LED 1 aceso, cada fotodiodo registra a luz recebida (a); com todos os LEDs apagados, registra apenas o escuro (b). A diferença entre as duas leituras é a referência de cada raio, e o procedimento se repete para cada LED até completar a matriz de referência (c). Os fotodiodos vizinhos ao LED aceso não recebem luz direta e são tratados como pontos cegos.
-
-\newpage
 
 \begin{figure}[H]
     \centering
