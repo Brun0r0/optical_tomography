@@ -16,6 +16,7 @@ Durante as tomografias, o ajuste de forma também ignorou de zero a dois fotodio
 O sugador de solda foi posicionado com o corpo metálico na altura do corte, com diâmetro de 20~mm. O \textit{software} indicou um objeto quadrado de aproximadamente 15~mm de lado, no centro do anel (\hyperref[fig:res_sugador]{Figura \ref{fig:res_sugador}}).
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Ensaio com o sugador de solda (a) objeto (b) resultado no \textit{software}}
     \begin{tabular}{cc}
@@ -35,6 +36,7 @@ A posição foi identificada corretamente, e a área do quadrado estimado (cerca
 O borrifador de vidro, com diâmetro de 40~mm, é um objeto translúcido. O \textit{software} indicou um objeto redondo de aproximadamente 41~mm, no centro do anel (\hyperref[fig:res_borrifador]{Figura \ref{fig:res_borrifador}}), o resultado mais próximo da medida real entre os ensaios.
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Ensaio com o borrifador de vidro (a) objeto (b) resultado no \textit{software}}
     \begin{tabular}{cc}
@@ -54,6 +56,7 @@ Apesar de o vidro ser translúcido, a opacidade estimada foi de 0,89, ou seja, o
 A placa ilhada foi posicionada de pé no anel, de modo que o corte é uma faixa de 1~$\times$~50~mm. O \textit{software} ajustou uma forma oval de aproximadamente 49~$\times$~8~mm e informou a detecção de dois objetos (\hyperref[fig:res_placa]{Figura \ref{fig:res_placa}}).
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Ensaio com a placa ilhada (a) objeto (b) resultado no \textit{software}}
     \begin{tabular}{cc}
@@ -73,6 +76,7 @@ O comprimento e a orientação da placa foram identificados corretamente (49~mm 
 O pote de fluxo de solda, com diâmetro de 58~mm, ocupa a maior parte do anel, de 75~mm de diâmetro. O \textit{software} indicou um objeto retangular de aproximadamente 51~$\times$~39~mm, no centro (\hyperref[fig:res_pote]{Figura \ref{fig:res_pote}}).
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Ensaio com o pote de fluxo de solda (a) objeto (b) resultado no \textit{software}}
     \begin{tabular}{cc}
@@ -92,6 +96,7 @@ Esse ensaio demonstra uma limitação do protótipo. Com o objeto ocupando quase
 O controle remoto, de seção retangular de 45~$\times$~20~mm, foi medido em dois ensaios distintos, com a mesma calibração. No primeiro, o \textit{software} indicou um objeto redondo de aproximadamente 41~mm, a 10~mm do centro, para baixo; no segundo, um objeto retangular de aproximadamente 37~$\times$~23~mm, no centro (\hyperref[fig:res_controle]{Figura \ref{fig:res_controle}}).
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Ensaios com o controle remoto (a) objeto (b) primeiro ensaio (c) segundo ensaio}
     \begin{tabular}{ccc}
@@ -112,6 +117,7 @@ O segundo ensaio se aproximou do objeto real: a forma retangular foi identificad
 A \hyperref[tab:res_resumo]{Tabela \ref{tab:res_resumo}} resume os ensaios com objetos reais.
 
 \begin{table}[H]
+    \legendanova
 \centering
 \caption{Comparação entre os objetos reais e os resultados do \textit{software}}
 \small
@@ -136,6 +142,7 @@ Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância 
 Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizado para avaliar o processamento com objetos de forma, tamanho e posição conhecidos. O simulador utilizou as características da placa real, ou seja, o sinal, o escuro, o ruído e os canais com leituras repetidas da calibração dos ensaios, e o mesmo procedimento dos ensaios: calibração com 8 varreduras e tomografia com 3 varreduras. A \hyperref[fig:res_simulacao]{Figura \ref{fig:res_simulacao}} apresenta três exemplos, com a forma ajustada em azul-claro e a frase do resultado abaixo de cada imagem. Nos três casos, a forma, o tamanho e a posição foram identificados.
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Exemplos do simulador com as características da placa real (a) círculo de 20~mm deslocado (b) quadrado de 20~mm próximo da borda (c) retângulo de 30~$\times$~15~mm no centro}
     \includegraphics[width=\linewidth]{figuras/resultados/simulacao_exemplos.png}

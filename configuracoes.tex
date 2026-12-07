@@ -159,12 +159,23 @@
 %% antes da entrega, troque a definição por \newcommand{\pendente}[1]{\errmessage{Pendente: #1}}.
 \newcommand{\pendente}[1]{\textcolor{red}{[PENDENTE: #1]}}
 
-%% Gabriel Brunoro (TCC2): texto novo aguardando revisão do autor (em azul).
-%% Parágrafos inteiros: \begin{revisao} ... \end{revisao}; trechos curtos: \revisar{...}.
-%% Depois de aprovar, apague as marcações. Para ver o texto final sem cor, troque as
-%% definições por \newenvironment{revisao}{}{} e \newcommand{\revisar}[1]{#1}.
-\newenvironment{revisao}{\color{blue}}{}
-\newcommand{\revisar}[1]{\textcolor{blue}{#1}}
+%% Gabriel Brunoro (TCC2): marcação das alterações em relação ao TCC 1 (versão para o orientador).
+%% Em azul: texto novo ou alterado. Parágrafos inteiros: \begin{revisao} ... \end{revisao};
+%% trechos curtos: \revisar{...}; legenda de figura ou tabela nova: \legendanova dentro do ambiente.
+%% Versão final: troque \marcacaotrue por \marcacaofalse; o texto volta ao preto.
+\newif\ifmarcacao
+\marcacaotrue
+\ifmarcacao
+  \newenvironment{revisao}{\color{blue}}{}
+  \newcommand{\revisar}[1]{\textcolor{blue}{#1}}
+  \DeclareCaptionFont{azul}{\color{blue}}
+  \newcommand{\legendanova}{\captionsetup{font={footnotesize,bf,singlespacing,azul},
+    labelfont={footnotesize,bf,singlespacing,azul},textfont={footnotesize,bf,singlespacing,azul}}}
+\else
+  \newenvironment{revisao}{}{}
+  \newcommand{\revisar}[1]{#1}
+  \newcommand{\legendanova}{}
+\fi
 
 %% Gabriel Brunoro (TCC2): bibliotecas TikZ usadas no diagrama de blocos do sistema
 \usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}

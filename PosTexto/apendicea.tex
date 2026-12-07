@@ -17,6 +17,7 @@ O circuito de aquisição é formado por 16 canais iguais ao amplificador de tra
 A fita de LEDs WS2812B é alimentada com 5~V, obtidos na placa do ESP32-S3 após o diodo de entrada da alimentação USB, e recebe os dados pelo GPIO 21. O terra é comum a todo o circuito, e o mesmo cabo USB alimenta o sistema e transmite os dados ao computador. A \hyperref[fig:esquema_ligacoes]{Figura \ref{fig:esquema_ligacoes}} apresenta as ligações entre os blocos do circuito, e a \hyperref[tab:ligacoes_fotodiodos]{Tabela \ref{tab:ligacoes_fotodiodos}}, o amplificador e o pino de cada fotodiodo.
 
 \begin{figure}[H]
+    \legendanova
     \centering
     \caption{Esquema de ligações do circuito de aquisição}
     \resizebox{\linewidth}{!}{%
@@ -70,6 +71,7 @@ A fita de LEDs WS2812B é alimentada com 5~V, obtidos na placa do ESP32-S3 após
 \end{figure}
 
 \begin{table}[H]
+    \legendanova
 \centering
 \caption{Amplificador e pino do ESP32-S3 de cada fotodiodo}
 \begin{tabular}{cccc}

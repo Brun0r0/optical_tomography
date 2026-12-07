@@ -223,10 +223,11 @@ O conceito da tomografia computadorizada óptica é similar ao tomógrafo de rai
 
 O tomógrafo óptico apresenta algumas vantagens em quesitos estruturais e expositivos. Sua elaboração mecânica não exige a rotação física do emissor e do receptor como é com tomógrafos de raios-X, caso a distribuição luminosa ocorra direcionalmente para o centro em um intervalo de espaço justo, e a distribuição de leitores também respeite isso, não é necessário nenhum movimento rotacional, o simples intercalamento do acendimento dos LEDs já satisfaz esse mecanismo. Para os sensores, há captura de dados em todos momentos que há um emissor ligado. A vantagem expositiva é simplesmente pelo fato de que a luz não é uma radiação ionizante, diferente dos raios-X que podem ter influências negativas na saúde caso a exposição seja continua.
 
-A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compara duas formas de obter uma projeção: em (a), diversos emissores produzem feixes paralelos que atravessam o objeto até um detector, como no modelo descrito por Radon; em (b), um único emissor ilumina o objeto e a luz é captada por vários detectores distribuídos em arco, situação semelhante à de um tomógrafo óptico com emissores e receptores dispostos em anel.
+\revisar{A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compara duas formas de obter uma projeção: em (a), diversos emissores produzem feixes paralelos que atravessam o objeto até um detector, como no modelo descrito por Radon; em (b), um único emissor ilumina o objeto e a luz é captada por vários detectores distribuídos em arco, situação semelhante à de um tomógrafo óptico com emissores e receptores dispostos em anel.}
 
 \begin{figure}[H]
     \centering
+    \legendanova
     \caption{Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
     \begin{tikzpicture}[font=\small,
         raio/.style={-{Stealth[length=3pt]}, red!80!black, line width=0.4pt},
@@ -252,7 +253,7 @@ A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compa
         \end{scope}
     \end{tikzpicture}
     \label{fig:feixes_distribuidos}
-    \fonte{\revisar{Autoria própria, baseado em \citeonline{kak_2001_principles}}}
+    \fonte{Autoria própria, baseado em \citeonline{kak_2001_principles}}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
 \end{figure}
 
@@ -323,10 +324,11 @@ O coeficiente de absorção é um parâmetro de origem no plano xy, pode-se repr
 
 No entanto, com apenas uma projeção, não se obtêm dados suficientemente significativos. Para uma compreensão mais detalhada sobre a estrutura interna ou externa de um objeto, é necessário obter ao menos algumas projeções de ângulos distintos, a fim de diferenciar os pesos de cada vetor de dados. Isso é melhor demonstrado no algoritmo conhecido como \textit{backprojection} ou retroprojeção.
 
-A obtenção desse conjunto de vetores de dados brutos de cada projeção, quando organizados em sua totalidade, forma uma matriz de dados, formalmente conhecida como sinograma (\hyperref[fig:sinograma_conceito]{Figura \ref{fig:sinograma_conceito}}). Nela, cada coluna corresponde à projeção $p(t,\theta)$ obtida em um ângulo $\theta$ da seção transversal $\mu(x,y)$ do objeto. Nota-se que um sinograma armazena os dados de apenas uma "fatia"\ do objeto. Logo, para objetos 3D, o processo consiste em reunir cada vez mais sinogramas até que as lâminas formem uma figura tridimensional. \revisar{Neste trabalho, cada aquisição trata de um único corte, e a reconstrução é bidimensional.} Sinogramas podem ser representados como imagens, nas quais cada pedaço de dados coletados, ou cada projeção, corresponde a uma pequena parte da rotação completa.
+A obtenção desse conjunto de vetores de dados brutos de cada projeção, quando organizados em sua totalidade, forma uma matriz de dados, formalmente conhecida como sinograma \revisar{(\hyperref[fig:sinograma_conceito]{Figura \ref{fig:sinograma_conceito}}). Nela, cada coluna corresponde à projeção $p(t,\theta)$ obtida em um ângulo $\theta$ da seção transversal $\mu(x,y)$ do objeto}. Nota-se que um sinograma armazena os dados de apenas uma "fatia"\ do objeto. Logo, para objetos 3D, o processo consiste em reunir cada vez mais sinogramas até que as lâminas formem uma figura tridimensional. \revisar{Neste trabalho, cada aquisição trata de um único corte, e a reconstrução é bidimensional.} Sinogramas podem ser representados como imagens, nas quais cada pedaço de dados coletados, ou cada projeção, corresponde a uma pequena parte da rotação completa.
 
 \begin{figure}[H]
     \centering
+    \legendanova
     \caption{Seção transversal de um objeto e seu sinograma}
     \includegraphics[width=0.6\linewidth]{figuras/referencial/sinograma_rigaku.png}
     \label{fig:sinograma_conceito}
