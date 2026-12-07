@@ -6,14 +6,14 @@ Este trabalho apresentou o desenvolvimento de um tomógrafo óptico educacional 
 Quanto aos objetivos específicos (\hyperref[subsec:objetivosEspecificos]{Seção \ref{subsec:objetivosEspecificos}}):
 
 \begin{itemize}
-    \item O circuito eletrônico foi projetado com o ESP32-S3, a fita de LEDs WS2812B e amplificadores de transimpedância com o LM324 em alimentação simples de 3,3~V. A troca do amplificador reduziu a faixa de tensão aproveitada, mas eliminou a necessidade de alimentação negativa e resultou em leituras mais estáveis;
-    \item O \textit{firmware} controla a sequência dos LEDs, mede o escuro e o aceso de cada LED com a média de 24 leituras por canal e envia os dados ao computador por um protocolo de texto com verificação de erros. Uma varredura completa leva cerca de 0,92~s;
-    \item O \textit{software} monta o sinograma, reconstrói a imagem do corte pela retroprojeção linear e estima a forma, o tamanho e a posição do objeto. No ensaio com o borrifador de vidro, o diâmetro estimado foi de cerca de 41~mm, para 40~mm reais, e, na simulação, a forma foi reconhecida em 96\% dos casos com o anel ideal e em 94\% com as características da placa real;
-    \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores utilizados, acompanhar a retroprojeção LED a LED, além de montar objetos virtuais no simulador;
-    \item Os ensaios com cinco objetos reais e a simulação identificaram as limitações do tomógrafo, apresentadas na \hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}: o menor objeto detectável no centro do anel, de cerca de 6~mm na simulação, a dificuldade de distinguir círculos de quadrados centrados, a perda de precisão com objetos muito finos ou muito grandes e a influência da reflexão e da refração.
+    \item O circuito eletrônico foi projetado com o ESP32-S3, a fita de LEDs WS2812B e amplificadores de transimpedância com o LM324 em 3,3~V, o que dispensou a alimentação negativa e resultou em leituras mais estáveis, ao custo de uma faixa de tensão menor;
+    \item O \textit{firmware} controla a sequência dos LEDs, lê os 16 canais e envia os dados ao computador por um protocolo de texto com verificação de erros, com uma varredura completa em cerca de 0,92~s;
+    \item O \textit{software} monta o sinograma, reconstrói a imagem pela retroprojeção linear e estima a forma, o tamanho e a posição do objeto. O borrifador de vidro de 40~mm foi estimado em cerca de 41~mm, e, na simulação, a forma foi reconhecida em 94\% dos casos com as características da placa real e em 96\% com o anel ideal;
+    \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores, acompanhar a retroprojeção LED a LED e montar objetos virtuais no simulador;
+    \item Os ensaios identificaram as limitações do tomógrafo (\hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}), como o menor objeto detectável no centro, de cerca de 6~mm, a dificuldade de distinguir círculos de quadrados centrados e a influência da reflexão e da refração.
 \end{itemize}
 
-As limitações encontradas decorrem principalmente do número reduzido de raios e dos fenômenos físicos que o modelo de reconstrução não considera. Elas também têm valor didático, pois mostram na prática por que os tomógrafos comerciais utilizam mais detectores, feixes mais estreitos e métodos de correção. Além disso, como os sinais analógicos são sensíveis a interferências, o \textit{software} identifica a cada medida os canais com leituras inconsistentes e obtém o resultado com os demais, e a gravação das medidas permite repetir a análise mesmo sem a placa conectada.
+As limitações encontradas decorrem principalmente do número reduzido de raios e dos fenômenos físicos que o modelo de reconstrução não considera. Elas também têm valor didático, pois mostram na prática por que os tomógrafos comerciais utilizam mais detectores, feixes mais estreitos e métodos de correção.
 \end{revisao}
 
 \section{Trabalhos futuros}\label{sec:trabalhos_futuros}

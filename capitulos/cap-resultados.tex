@@ -1,13 +1,13 @@
 \chapter{Resultados e discussão}\label{cap:resultados}
 
 \begin{revisao}
-Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, é apresentada uma figura com (a) a foto do objeto e (b) o resultado capturado do \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa e vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída pela retroprojeção linear, com a forma ajustada em azul-claro; e, abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
+Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, a figura mostra (a) a foto do objeto e (b) o resultado no \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa, vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída com a forma ajustada em azul-claro; abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
 
 \section{Calibração}\label{sec:res_calibracao}
 
 Em todas as calibrações da sessão de ensaios, com o anel vazio e 8 varreduras, a máscara de raios válidos manteve entre 107 e 142 dos 256 raios. Parte das exclusões é esperada pela própria geometria: os dois fotodiodos vizinhos de cada LED não recebem luz direta (pontos cegos), o que já remove 32 raios. As demais exclusões vieram de canais com sinal baixo, instáveis entre varreduras ou com leituras que não seguem a geometria do anel, identificados automaticamente pelo \textit{software} e exibidos na aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}). Mesmo com essas exclusões, os raios restantes cobriram todo o anel, e a reconstrução foi possível em todos os ensaios.
 
-Durante as tomografias, o ajuste de forma também ignorou de zero a dois fotodiodos por medida, por não concordarem com os demais. Esse comportamento confirma a sensibilidade dos sinais analógicos: um canal que se comporta bem com o anel vazio pode ser afetado por interferências quando há um objeto no anel. Como o \textit{software} identifica esses canais a cada medida, o resultado é obtido com as leituras dos demais.
+Durante as tomografias, o ajuste de forma também ignorou de zero a dois fotodiodos por medida, por não concordarem com os demais. Esse comportamento confirma a sensibilidade dos sinais analógicos: um canal que se comporta bem com o anel vazio pode ser afetado por interferências quando há um objeto no anel.
 
 \section{Objetos reais}\label{sec:res_objetos}
 
@@ -135,11 +135,11 @@ Controle remoto (2º ensaio) & 45 $\times$ 20~mm & retângulo, $\sim$37 $\times$
 \fonte{Autoria própria}
 \end{table}
 
-Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância foi obtida com o borrifador de vidro, um objeto de tamanho intermediário e seção circular. Os desvios se concentraram em três situações: superfícies metálicas, que refletem a luz; objetos muito finos ou muito grandes em relação ao anel; e a distinção entre círculo e quadrado para objetos no centro, onde poucos raios passam pela borda.
+Em todos os ensaios o objeto foi detectado e localizado. A melhor concordância foi obtida com o borrifador de vidro, um objeto de tamanho intermediário e seção circular. Os desvios dos demais ensaios são reunidos nas limitações (\hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}).
 
 \section{Simulação}\label{sec:res_simulacao}
 
-Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizado para avaliar o processamento com objetos de forma, tamanho e posição conhecidos. O simulador utilizou as características da placa real, ou seja, o sinal, o escuro, o ruído e os canais com leituras repetidas da calibração dos ensaios, e o mesmo procedimento dos ensaios: calibração com 8 varreduras e tomografia com 3 varreduras. A \hyperref[fig:res_simulacao]{Figura \ref{fig:res_simulacao}} apresenta três exemplos, com a forma ajustada em azul-claro e a frase do resultado abaixo de cada imagem. Nos três casos, a forma, o tamanho e a posição foram identificados.
+Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizado para avaliar o processamento com objetos de forma, tamanho e posição conhecidos. O simulador utilizou as características da placa real, tiradas da calibração dos ensaios (sinal, escuro, ruído e canais com leituras repetidas), e o mesmo número de varreduras dos ensaios. A \hyperref[fig:res_simulacao]{Figura \ref{fig:res_simulacao}} apresenta três exemplos, com a forma ajustada em azul-claro e a frase do resultado abaixo de cada imagem. Nos três casos, a forma, o tamanho e a posição foram identificados.
 
 \begin{figure}[H]
     \legendanova
@@ -151,7 +151,7 @@ Além dos ensaios reais, o simulador integrado ao \textit{software} foi utilizad
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Exemplos do simulador com as características da placa real (a) círculo de 20~mm deslocado (b) quadrado de 20~mm próximo da borda (c) retângulo de 30~$\times$~15~mm no centro}
 \end{figure}
 
-Em uma avaliação com 72 objetos simulados (círculos, quadrados e retângulos de 10, 20 e 30~mm, no centro, deslocados e próximos da borda), a forma foi reconhecida em 94\% dos casos com as características da placa real e em 96\% com um anel ideal, sem defeitos. Todos os erros ocorreram com objetos no centro do anel, onde poucos raios passam pela borda, a mesma limitação observada no sugador de solda (\hyperref[subsec:res_sugador]{Seção \ref{subsec:res_sugador}}). No centro, o menor círculo detectado em todas as repetições foi o de 6~mm, de acordo com a geometria do anel, em que nenhum raio passa a menos de cerca de 3,7~mm do centro.
+Em uma avaliação com 72 objetos simulados (círculos, quadrados e retângulos de 10, 20 e 30~mm, no centro, deslocados e próximos da borda), a forma foi reconhecida em 94\% dos casos com as características da placa real e em 96\% com um anel ideal, sem defeitos. Todos os erros ocorreram com objetos no centro do anel, onde poucos raios passam pela borda, a mesma limitação observada no sugador de solda (\hyperref[subsec:res_sugador]{Seção \ref{subsec:res_sugador}}). No centro, o menor círculo detectado em todas as repetições foi o de 6~mm, de acordo com a região sem raios no centro do anel (\hyperref[subsec:reconstrucao]{Seção \ref{subsec:reconstrucao}}).
 
 Os resultados simulados são melhores que os reais, o que é esperado, pois o simulador segue o mesmo modelo utilizado no ajuste das formas, em que a luz segue em linha reta e é apenas absorvida, sem reflexão, refração ou interferências entre canais. Por isso, a simulação serve de apoio didático e de referência para o processamento, enquanto os ensaios reais mostram o desempenho do tomógrafo.
 
@@ -160,16 +160,14 @@ Os resultados simulados são melhores que os reais, o que é esperado, pois o si
 As principais limitações observadas nos ensaios são:
 
 \begin{itemize}
-    \item \textbf{Resolução}: com 16 LEDs e 16 fotodiodos, apenas 256 raios atravessam o anel, e parte deles é excluída na calibração. Objetos com dimensões próximas ou menores que a largura dos feixes, como a espessura da placa, não são resolvidos;
-    \item \textbf{Região central}: nenhum raio passa a menos de cerca de 3,7~mm do centro, e, para objetos centrados, poucos raios passam pela borda, o que dificulta distinguir círculos de quadrados;
+    \item \textbf{Resolução}: apenas 256 raios atravessam o anel, e parte deles é excluída na calibração. Objetos mais finos que os feixes, como a placa, não são resolvidos na espessura;
+    \item \textbf{Região central}: o centro do anel não tem raios, e, para objetos centrados, poucos raios passam pela borda, o que dificulta distinguir círculos de quadrados;
     \item \textbf{Objetos grandes}: quando o objeto ocupa quase todo o anel, restam poucos raios livres para delimitar o contorno;
-    \item \textbf{Superfícies refletoras e curvas}: o modelo supõe que a luz segue em linha reta e só é absorvida; a reflexão em metais e a refração em vidros curvos desviam a luz e alteram as leituras;
+    \item \textbf{Superfícies refletoras e curvas}: a reflexão em metais e a refração em vidros curvos desviam a luz, o que o modelo de reconstrução não considera;
     \item \textbf{Objetos côncavos}: o contorno é definido pelos raios livres, de modo que concavidades não podem ser observadas;
-    \item \textbf{Sensibilidade dos sinais analógicos}: pequenas interferências alteram as leituras de alguns canais, o que é contornado pela máscara de raios válidos e pelo descarte de fotodiodos inconsistentes, mas reduz o número de raios disponíveis;
+    \item \textbf{Sensibilidade dos sinais analógicos}: interferências alteram as leituras de alguns canais, que são descartados, o que reduz o número de raios disponíveis;
     \item \textbf{Faixa de tensão}: com o LM324 em 3,3~V, a saída útil fica em cerca de 1,8~V, menor que a faixa do conversor.
 \end{itemize}
-
-Quanto ao tempo, uma varredura completa leva cerca de 0,92~s, e uma tomografia com 3 varreduras, cerca de 2,8~s, o que permite repetir as medidas rapidamente durante uma aula.
 
 \section{Custo do protótipo}\label{sec:res_custo}
 

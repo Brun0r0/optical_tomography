@@ -66,7 +66,9 @@ Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA
 \end{table}
 
 \begin{revisao}
-São utilizados 16 LEDs, acionados um por vez. \revisar{Por padrão a emissão é de luz branca (os três emissores ligados), mas a cor é configurável pelo usuário com valores RGB, com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}. Uma cor isolada reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. Essa redução não é igual para todas as cores: além da intensidade de cada emissor ser diferente, a sensibilidade do fotodiodo BPW34 cresce com o comprimento de onda até as proximidades de 900~nm (\hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}}), de modo que o azul produz o menor sinal e o vermelho, o maior. Por esse motivo, cada cor possui a sua própria calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}), e a comparação entre cores é uma das ferramentas educativas do \textit{software}, que permite observar como materiais coloridos ou translúcidos absorvem cada faixa do espectro de forma diferente.} O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), o que é suficiente para o uso didático. Outro fator que valida a utilização é o amplo espalhamento luminoso de cada emissor, necessário para que os receptores posicionados nas laterais também recebam luz.
+São utilizados 16 LEDs, acionados um por vez. \revisar{Por padrão a emissão é de luz branca (os três emissores ligados), mas a cor é configurável pelo usuário com valores RGB, com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}. Uma cor isolada reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. Essa redução não é igual para todas as cores: além da intensidade de cada emissor ser diferente, a sensibilidade do fotodiodo BPW34 cresce com o comprimento de onda até as proximidades de 900~nm (\hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}}), de modo que o azul produz o menor sinal e o vermelho, o maior. Por esse motivo, cada cor possui a sua própria calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}), e a comparação entre cores é uma das ferramentas educativas do \textit{software}, que permite observar como materiais coloridos ou translúcidos absorvem cada faixa do espectro de forma diferente.}
+
+O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), suficiente para o uso didático. Além disso, cada LED espalha a luz em um ângulo amplo, o que permite que os receptores posicionados nas laterais também recebam luz.
 
 A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mostra um trecho da fita utilizada, com a indicação dos terminais de alimentação (+5V e GND), de entrada (DIn) e de saída (DO) de dados.
 
@@ -135,7 +137,7 @@ Cada fotodiodo utiliza um único amplificador operacional, configurado como ampl
 \end{figure}
 \end{revisao}
 
-\subsubsection{Microcontrolador ESP32-S3}
+\subsubsection{Microcontrolador ESP32-S3}\label{subsec:esp32}
 
 \begin{revisao}
 O ESP32-S3 é um microcontrolador da Espressif com CPU \textit{dual-core} de até 240~MHz \cite{expressif_esp32}. A placa de desenvolvimento utilizada (modelo N16R8) dispõe de 16~MB de memória \textit{flash} e 8~MB de PSRAM. O principal motivo da escolha é a quantidade de entradas analógicas: o ESP32-S3 integra dois conversores analógico-digitais (ADC1 e ADC2) do tipo SAR, com 10 canais cada e resolução de 12 bits, ou seja, 4096 níveis distintos \cite{espressif_adc_s3}.
@@ -168,15 +170,15 @@ O \textit{firmware} é desenvolvido no Visual Studio Code com a extensão Platfo
 
 \begin{itemize}
 
-\item NumPy: Realizar cálculos matriciais da reconstrução.
+\item NumPy: realizar os cálculos matriciais da reconstrução.
 
-\item SciPy: Ajustar formas geométricas.
+\item SciPy: ajustar as formas geométricas.
 
-\item PySide6: Construir a interface gráfica.
+\item PySide6: construir a interface gráfica.
 
-\item pyqtgraph: Exibição do sinograma e das imagens em tempo real.
+\item pyqtgraph: exibir o sinograma e as imagens em tempo real.
 
-\item pySerial: Comunicação serial com o microcontrolador.
+\item pySerial: comunicar com o microcontrolador pela porta serial.
 
 \end{itemize}
 
@@ -228,7 +230,7 @@ Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se enca
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modelo estrutural do tomógrafo com as tampas}
 \end{figure}
 
-A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel e para acomodar com proximidade dos dispositivos emissores e receptores, foi estabelecido utilizar a parte inferior para a placa que detêm os quatro amplificadores e a ESP32-S3.
+A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel. A placa com os quatro amplificadores e o ESP32-S3 ficam na parte inferior, próximos dos emissores e receptores.
 
 \begin{figure}[H]
     \legendanova
@@ -316,15 +318,15 @@ No \textit{firmware}, o conversor analógico-digital é configurado com resoluç
 
 Na fase de proposta deste trabalho, foram realizados testes para validar a combinação entre o fotodiodo BPW34 e os LEDs da fita WS2812B. O fotodiodo, embora seja amplamente utilizado para infravermelho próximo, também responde na região da luz visível \cite{vishay2023}, o que torna sua escolha adequada. Nesses testes, com 10~cm de distância entre emissor e receptor, a leitura alcançou cerca de 91\% do valor obtido sob exposição máxima à luz (3~V frente a 3,3--3,4~V). Esses testes, contudo, foram realizados com uma montagem anterior, com dois estágios de amplificação.
 
-\revisar{Os testes foram repetidos na montagem atual, com um único estágio de transimpedância e o LM324 alimentado em 3,3~V. Entre o escuro total e a iluminação de um LED a 10~cm de distância, com a intensidade máxima da fita, obteve-se uma margem de 1,3~V. Esse valor corresponde a cerca de 39\% da alimentação de 3,3~V, ou a cerca de 72\% da faixa útil de 1,8~V do LM324. Mesmo com essa redução de resolução em relação à montagem anterior, a troca de amplificador foi mantida, pois dispensa a alimentação negativa e resulta em leituras com menos ruído.}
+\revisar{Os testes foram repetidos na montagem atual, com um único estágio de transimpedância e o LM324 alimentado em 3,3~V. Entre o escuro total e a iluminação de um LED a 10~cm de distância, com a intensidade máxima da fita, obteve-se uma margem de 1,3~V. Esse valor corresponde a cerca de 39\% da alimentação de 3,3~V, ou a cerca de 72\% da faixa útil de 1,8~V do LM324. A margem é menor que a da montagem anterior, mas suficiente para distinguir a sombra da luz.}
 
-Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente. Somado a isso, é importante destacar que ao utilizar o tomógrafo em ambientes com luz ambiente mais forte que o comum, se aproveita pouco da resolução disponível.
+Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente. Com luz ambiente forte, parte da faixa útil dos amplificadores já é ocupada antes de o LED acender, o que reduz a resolução disponível.
 \end{revisao}
 
 \section{Procedimento de aquisição dos dados}\label{sec:aquisicao}
 
 \begin{revisao}
-Esta etapa descreve como o microcontrolador obtém os dados de um corte. É necessário que a emissão e a leitura estejam sincronizadas, para evitar o envio de informações incorretas ao \textit{software} de reconstrução.
+Esta etapa descreve como o microcontrolador obtém e envia os dados de um corte.
 \end{revisao}
 
 \subsection{Sequência de operação}
@@ -369,15 +371,13 @@ A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} a
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
 \end{figure}
 
-O processo começa com a leitura de escuro, com todos os LEDs apagados, que registra a contribuição da luz ambiente e o nível de repouso de cada amplificador. Em seguida, cada LED é aceso individualmente. A luz que atravessa a região central do anel atinge os fotodiodos, cujas correntes são convertidas em tensão pelos amplificadores de transimpedância e lidas pelas 16 entradas analógicas do microcontrolador. Para cada LED, o \textit{firmware} envia ao \textit{software} uma linha com a média e o desvio padrão de cada canal, tanto aceso quanto no escuro. Ao final dos 16 LEDs, as 256 medições formam o sinograma do corte. O usuário pode solicitar várias varreduras seguidas, e o \textit{software} combina as varreduras pela mediana, o que reduz o efeito de leituras isoladas fora do comum. A leitura de escuro também pode ser repetida antes de cada LED, opção útil quando a luz ambiente varia durante a medição.
+O processo começa com a leitura de escuro, com todos os LEDs apagados, que registra a luz ambiente e o nível de repouso de cada amplificador. Em seguida, cada LED é aceso individualmente, e os 16 fotodiodos são lidos. Para cada LED, o \textit{firmware} envia uma linha com a média e o desvio padrão de cada canal, aceso e no escuro, e, ao final dos 16 LEDs, as 256 medições formam o sinograma do corte. Quando o usuário solicita várias varreduras seguidas, o \textit{software} as combina pela mediana, o que reduz o efeito de leituras isoladas fora do comum. A leitura de escuro também pode ser repetida antes de cada LED, opção útil quando a luz ambiente varia durante a medição.
 \end{revisao}
 
 \subsection{Sincronização}
 
 \begin{revisao}
-O acendimento do LED e a leitura dos fotodiodos precisam ocorrer de forma sincronizada, o que evita leituras durante a transição entre emissores. Falhas isoladas não comprometem significativamente o resultado, mas falhas repetidas causariam inconsistências visíveis na reconstrução.
-
-A sincronização é realizada no próprio \textit{firmware}: após acender um LED, o microcontrolador aguarda 30~ms para a estabilização do sinal e, em seguida, lê os 16 canais durante uma janela de 20~ms. Dentro dessa janela, os canais são lidos alternadamente (em rodízio), de modo que todos são medidos no mesmo intervalo de tempo, o que resulta em 24 leituras por canal. A média dessas leituras é o valor enviado ao \textit{software}, acompanhada do desvio padrão, que indica a estabilidade do sinal naquele raio. Somente então o próximo LED é acionado.
+O acendimento do LED e a leitura dos fotodiodos precisam ocorrer de forma sincronizada, para que nenhuma leitura seja feita durante a transição entre emissores. A sincronização é realizada no próprio \textit{firmware}: após acender um LED, o microcontrolador aguarda 30~ms para a estabilização do sinal e, em seguida, lê os 16 canais durante uma janela de 20~ms. Dentro dessa janela, os canais são lidos alternadamente (em rodízio), de modo que todos são medidos no mesmo intervalo de tempo, o que resulta em 24 leituras por canal. A média dessas leituras é o valor enviado ao \textit{software}, acompanhada do desvio padrão, que indica a estabilidade do sinal naquele raio. Somente então o próximo LED é acionado.
 
 A janela de 20~ms também tem outra função. O LED WS2812B controla o brilho por modulação por largura de pulso (PWM) interna, com frequência da ordem de 1~kHz, e por isso a luz emitida oscila rapidamente. Como a janela cobre vários períodos dessa modulação, a média elimina a oscilação que apareceria em leituras isoladas.
 
@@ -416,17 +416,28 @@ Durante a tomografia, o mesmo cálculo é feito com o objeto no anel, e a fraç�
 
 O valor de $T$ é limitado ao intervalo de 0 a 1: próximo de 1 quando o caminho está livre, próximo de 0 quando a luz é bloqueada e intermediário em materiais translúcidos.
 
-A calibração também define quais raios entram na reconstrução. Como os sinais analógicos são sensíveis, pequenas interferências podem alterar as leituras de um canal. Por isso, a cada calibração o \textit{software} analisa as estatísticas de cada raio e de cada canal e monta uma máscara de raios válidos, que registra o motivo de cada exclusão: sinal de referência abaixo de 30~mV, amplificador saturado, variação entre varreduras acima de 15\%, fotodiodos vizinhos ao LED aceso (pontos cegos, que não recebem luz direta), canais que repetem a leitura de outro canal e canais com a maioria dos raios inválidos. O usuário também pode excluir fotodiodos manualmente. Na interface, cada fotodiodo é exibido com uma cor de acordo com a sua situação, e o \textit{software} contorna os canais excluídos utilizando as leituras dos demais.
+A calibração também define quais raios entram na reconstrução. Como os sinais analógicos são sensíveis, pequenas interferências podem alterar as leituras de um canal. Por isso, a cada calibração o \textit{software} analisa as estatísticas de cada raio e de cada canal e monta uma máscara de raios válidos, que registra o motivo de cada exclusão:
+
+\begin{itemize}
+    \item sinal de referência abaixo de 30~mV;
+    \item amplificador saturado;
+    \item variação entre varreduras acima de 15\%;
+    \item fotodiodos vizinhos ao LED aceso (pontos cegos, que não recebem luz direta);
+    \item canais que repetem a leitura de outro canal;
+    \item canais com a maioria dos raios inválidos.
+\end{itemize}
+
+O usuário também pode excluir fotodiodos manualmente. Na interface, cada fotodiodo é exibido com uma cor de acordo com a sua situação, e o \textit{software} contorna os canais excluídos utilizando as leituras dos demais.
 
 Ao realizar uma nova calibração, o \textit{software} a compara com a anterior e avisa o usuário quando a variação é grande, o que indica um objeto esquecido no anel ou uma mudança na luz ambiente. Além disso, todas as medidas podem ser gravadas em arquivo, com as leituras brutas de cada raio. Esse registro serve de apoio quando algo não funciona como esperado, pois permite repetir o processamento, comparar sessões diferentes e identificar a origem de um resultado inesperado.
 
 \subsection{Comunicação com o computador}\label{subsec:comunicacao}
 
-Os dados são transmitidos ao computador por comunicação serial através da porta USB do ESP32-S3, a mesma que alimenta o sistema. A comunicação sem fio foi descartada por dois motivos: o protótipo já depende do cabo USB para alimentação, e o uso do Wi-Fi impediria a leitura dos canais do ADC2. O volume de dados é pequeno (256 medições por corte), de modo que a velocidade da comunicação serial não limita o sistema.
+Os dados são transmitidos ao computador por comunicação serial através da porta USB do ESP32-S3, a mesma que alimenta o sistema. A comunicação sem fio foi descartada porque o protótipo já depende do cabo USB para alimentação e porque o Wi-Fi impediria a leitura dos canais do ADC2, (\hyperref[subsec:esp32]{Seção \ref{subsec:esp32}}). O volume de dados é pequeno (256 medições por corte), de modo que a velocidade da comunicação serial não limita o sistema.
 
 A comunicação utiliza a taxa de 115200~bits por segundo, com mensagens em texto, uma por linha. O computador envia comandos simples, como \texttt{SCAN} (realizar varreduras), \texttt{CFG} (alterar a cor, o brilho, a janela e a espera), \texttt{AMB} (medir a luz ambiente), \texttt{LED} (acender um LED específico) e \texttt{PARAR}. O microcontrolador responde com linhas no formato \texttt{\$TIPO,campos*XX}, inspirado nas sentenças do padrão NMEA utilizado em receptores GPS: o símbolo \texttt{\$} marca o início da mensagem, os campos são separados por vírgulas e \texttt{XX} é uma soma de verificação, calculada pela operação OU exclusivo (XOR) entre os caracteres da mensagem. Uma varredura é composta por uma linha de início, com os parâmetros utilizados, uma linha para cada LED, com as 16 médias e os 16 desvios do aceso e do escuro em milivolts, e uma linha de fim, com o tempo total.
 
-O formato em texto foi escolhido no lugar de um formato binário por ser legível diretamente em um monitor serial, o que facilita o diagnóstico e o uso didático, já que o estudante pode acompanhar os valores enviados pelo microcontrolador. A soma de verificação permite ao \textit{software} descartar linhas corrompidas. Como cada varredura gera apenas 18 linhas, o formato em texto não limita a velocidade da aquisição.
+O formato em texto foi escolhido no lugar de um formato binário por ser legível diretamente em um monitor serial, o que facilita o diagnóstico e o uso didático, já que o estudante pode acompanhar os valores enviados pelo microcontrolador. A soma de verificação permite ao \textit{software} descartar linhas corrompidas.
 \end{revisao}
 
 \section{Processamento dos dados}\label{sec:processamento}
@@ -441,14 +452,16 @@ O processamento computacional mais intenso é realizado no computador, e não no
 \revisar{O sinograma é formado no \textit{software} à medida que os dados são recebidos. Cada linha enviada pelo microcontrolador, correspondente a um LED aceso, é convertida nas 16 transmitâncias daquele LED com os valores de calibração e incorporada ao sinograma de forma contínua, que é exibido em tempo real durante a aquisição. Como a geometria é em leque, cada linha do sinograma corresponde a um LED (uma projeção) e cada coluna, ao ângulo do raio dentro do leque. O sinograma exibe a sombra ($1 - T$), de modo que um objeto fora do centro desenha uma curva semelhante a uma senoide de linha a linha. Essa abordagem também distribui o uso do processador ao longo da aquisição, em vez de concentrá-lo em um único momento.}
 \end{revisao}
 
-\subsection{Reconstrução}
+\subsection{Reconstrução}\label{subsec:reconstrucao}
 
 \begin{revisao}
-A proposta deste trabalho previa a reconstrução por retroprojeção filtrada, apresentada na \hyperref[cap:referencial]{fundamentação teórica}. Com apenas 16 projeções em leque e raios que não são igualmente espaçados, optou-se pela retroprojeção linear, que trabalha diretamente com a geometria real do anel.
+Pelos motivos apresentados na \hyperref[subsec:retroprojecao]{Seção \ref{subsec:retroprojecao}}, a retroprojeção filtrada prevista na proposta foi substituída pela retroprojeção linear, que trabalha diretamente com a geometria real do anel.
 
-O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$, ou seja, o LED 1 fica na parte inferior do anel ($-90^\circ$) e a numeração segue no sentido anti-horário, e o fotodiodo $k$ fica deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
+O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$, ou seja, o LED 1 fica na parte inferior do anel ($-90^\circ$) e a numeração segue no sentido anti-horário. O fotodiodo $k$ fica deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, e todos ficam sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm).
 
-Na retroprojeção linear (\textit{Linear Back Projection} -- LBP), a sombra ($1 - T$) de cada raio é distribuída de volta sobre os \textit{pixels} que ele atravessa, de acordo com a matriz $A$, e o valor de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). A imagem resultante é borrada, mas mostra de forma direta onde as sombras dos LEDs se cruzam, que é a região ocupada pelo objeto. Na interface, a imagem pode ser formada LED a LED, o que permite acompanhar a contribuição de cada projeção. O código do projeto também contém, fora da interface, outros métodos de reconstrução, cuja avaliação fica como trabalho futuro.
+A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
+
+Na retroprojeção linear (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}), o valor distribuído pelos \textit{pixels} de cada raio é a sua sombra ($1 - T$), com os pesos da matriz $A$. A imagem resultante é borrada, mas mostra de forma direta onde as sombras dos LEDs se cruzam, que é a região ocupada pelo objeto. Na interface, a imagem pode ser formada LED a LED, o que permite acompanhar a contribuição de cada projeção. O código do projeto também contém, fora da interface, outros métodos de reconstrução, cuja avaliação fica como trabalho futuro.
 
 A \hyperref[fig:esquema_reconstrucao]{Figura \ref{fig:esquema_reconstrucao}} resume essas etapas com um objeto simulado de 20~mm: (a) o anel, com a numeração dos LEDs e a grade de \textit{pixels} (representada com 16$\times$16 para facilitar a visualização); (b) os raios do LED 1, em vermelho os bloqueados pelo objeto; (c) a retroprojeção apenas do LED 1, em que a sombra de cada raio bloqueado se espalha por todo o seu caminho; e (d) a retroprojeção dos 16 LEDs, em que as sombras se cruzam sobre o objeto, com a forma ajustada em azul-claro.
 
@@ -462,7 +475,7 @@ A \hyperref[fig:esquema_reconstrucao]{Figura \ref{fig:esquema_reconstrucao}} res
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Etapas da reconstrução (a) anel e grade de \textit{pixels} (b) raios do LED 1 (c) retroprojeção do LED 1 (d) retroprojeção dos 16 LEDs}
 \end{figure}
 
-Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério de informação bayesiano (\textit{Bayesian Information Criterion} -- BIC), que penaliza os modelos com mais parâmetros. Como um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas com poucos raios, o círculo é preferido, a menos que outra forma o supere com folga. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Quando os raios que atravessam o anel sem perder luz dividem a região ocupada em mais de uma parte, o \textit{software} indica, no lugar da forma, o número de objetos detectados. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
+Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério BIC, com a preferência pelo círculo descrita na \hyperref[subsec:bic]{Seção \ref{subsec:bic}}. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Quando os raios que atravessam o anel sem perder luz dividem a região ocupada em mais de uma parte, o \textit{software} indica, no lugar da forma, o número de objetos detectados. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
 
 O mesmo processamento é aplicado a um simulador integrado ao \textit{software}, que calcula as leituras de objetos virtuais posicionados pelo usuário. O simulador pode utilizar os defeitos e o ruído medidos na placa real, de modo que os resultados simulados se aproximam dos reais.
 \end{revisao}

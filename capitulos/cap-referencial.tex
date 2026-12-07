@@ -348,7 +348,7 @@ A \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Seção transversal e sinograma por software MATLAB}
 \end{figure}
 
-\subsubsection{Retroprojeção e retroprojeção filtrada}
+\subsubsection{Retroprojeção e retroprojeção filtrada}\label{subsec:retroprojecao}
 
 O método de reconstrução de imagens, conhecido como retroprojeção (\textit{backprojection}), ainda é amplamente utilizado em ambientes profissionais. Uma das vantagens de seu uso é que ele não requer cálculos complexos, ao contrário do método algébrico, no qual, à medida que o número de \textit{voxels} (\textit{pixels} 3D) aumenta, mais equações são necessárias. Além disso, a retroprojeção não se baseia diretamente no conceito matemático da transformada inversa de Radon, que envolve a presença de um emissor para um receptor.
 
@@ -425,7 +425,7 @@ A retroprojeção linear (\textit{Linear Back Projection}, LBP) é o método mai
     \label{eq:lbp}
 \end{equation}
 
-\subsubsection{Seleção de modelos pelo critério BIC}
+\subsubsection{Seleção de modelos pelo critério BIC}\label{subsec:bic}
 
 Para estimar a forma do objeto, diferentes modelos geométricos podem ser ajustados às medidas, como um círculo ou um retângulo. Um modelo com mais parâmetros sempre se ajusta igual ou melhor aos dados, mesmo quando a melhora vem apenas do ruído. O critério de informação bayesiano (\textit{Bayesian Information Criterion}, BIC), proposto por \citeonline{schwarz_1978_estimating}, compensa esse efeito ao penalizar o número de parâmetros. Para erros com distribuição normal, ele pode ser calculado pela \hyperref[eq:bic]{Equação \ref{eq:bic}}, onde $n$ é o número de medidas, $k$ é o número de parâmetros do modelo e $RSS$ é a soma dos quadrados dos resíduos.
 
