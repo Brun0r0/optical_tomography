@@ -4,7 +4,7 @@
 
 A luz visível é uma onda eletromagnética cujo comprimento de onda ($\lambda$) varia entre 400 nm e 700 nm. O espectro da luz visível é delimitado pelas cores violeta, no extremo de menor comprimento de onda, e vermelha, no extremo de maior comprimento de onda (\hyperref[fig:espectro_luz_visivel]{Figura \ref{fig:espectro_luz_visivel}}). A luz ultravioleta e a luz infravermelha fazem parte do espectro eletromagnético da luz, mas encontram-se fora da faixa visível para o olho humano.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \caption{Espectro da luz visível}
     \centering
     \includegraphics[width=1\linewidth]{figuras/referencial/espectro_luz_visivel.png}
@@ -29,7 +29,7 @@ A interação da luz com diferentes superfícies, opacidades e meios de propaga�
 
 O fenômeno da reflexão é caracterizado pelo retorno da luz ao meio de origem. As características da reflexão variam conforme o tipo de superfície sobre a qual a luz incide. Superfícies planas refletem a luz com a mesma angulação ($\theta$) da incidência (\hyperref[fig:reflexao_espelho]{Figura \ref{fig:reflexao_espelho}}), e esse tipo de reflexão é conhecido como reflexão especular. Exemplos típicos desse fenômeno são encontrados em espelhos lisos. Quando a reflexão ocorre em superfícies irregulares, o fenômeno é chamado de reflexão difusa, caracterizando-se pelo espalhamento da luz incidente em diferentes direções.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Reflexão da luz ao incidir em um espelho}
     \includegraphics[width=0.3\linewidth]{figuras/referencial/reflexao_espelho.png}
@@ -54,7 +54,7 @@ n_1 \; \cdot \; \sin{\theta_1} = n_2 \; \cdot \; \sin{\theta_2}
 \label{eq:snell_law}
 \end{equation}
 
-\begin{figure}[!htb]
+\begin{figure}[H]
 \centering
 \caption{Refração da luz ao incidir do meio (ar) para o meio líquido (água) visto (a) na realidade (b) figura representativa}
 \includegraphics[width=0.7\linewidth]{figuras/referencial/refracao_example.png}
@@ -102,7 +102,7 @@ A difração é um fenômeno que ocorre quando uma onda, como a luz, passa por u
 
 O grau de difração varia de acordo com o tamanho da abertura ou do obstáculo em relação ao comprimento de onda que incide. Quando a abertura é muito maior que o comprimento de onda a difração é quase imperceptível. Para aberturas comparáveis ao comprimento de onda a difração se torna um fenômeno bastante visível, com padrões de intensidades alternados (regiões claras e escuras). A \hyperref[fig:difracao_example]{Figura \ref{fig:difracao_example}} demonstra visualmente o comportamento da onda na prática.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Efeito da difração com ondas em aberturas (a) grandes (b) pequenas}
     \includegraphics[width=0.7\linewidth]{figuras/referencial/difracao_example.png}
@@ -190,7 +190,7 @@ Sendo $v_R$ a tensão do ruído no sensor
 
 A tomografia é uma técnica elaborada com intuito de reconstruir estruturas e fragmentos de estudo utilizando como fundamento a aquisição de múltiplas projeções, preferencialmente que a aquisição destas projeções ocorra com uma variação circular uniforme em torno do objeto analisado (\hyperref[fig:tomografia_example]{Figura \ref{fig:tomografia_example}}). O termo nasceu principalmente da vontade humana de utilizar o método para visualizar o corpo humano internamente em prol da medicina.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Exemplo de funcionamento de aparelho de tomografia computadorizada por raio-x}
     \includegraphics[width=0.7\linewidth]{figuras/referencial/tomografia_example.png}
@@ -225,7 +225,7 @@ O tomógrafo óptico apresenta algumas vantagens em quesitos estruturais e expos
 
 A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compara duas formas de obter uma projeção: em (a), diversos emissores produzem feixes paralelos que atravessam o objeto até um detector, como no modelo descrito por Radon; em (b), um único emissor ilumina o objeto e a luz é captada por vários detectores distribuídos em arco, situação semelhante à de um tomógrafo óptico com emissores e receptores dispostos em anel.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Formas de obtenção de projeções (a) feixes paralelos (b) emissor único com detectores distribuídos}
     \begin{tikzpicture}[font=\small,
@@ -267,7 +267,7 @@ O desenvolvimento algorítmico da tomografia tem como base um conceito matemáti
 O sistema que ele definiu se apoiava na concepção de um receptor para cada emissor. As variáveis $s$ e $\theta$ da função $p(s,\theta)$ são respectivamente a distância do ponto lido ao centro e o ângulo de incidência em relação ao eixo x.
 
 % Imagem da transformada de radon
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Projeção pela transformada de Radon}
     \includegraphics[width=0.5\linewidth]{figuras/referencial/radon_projection.png}
@@ -297,7 +297,7 @@ A projeção é o conjunto de valores obtidos no receptor após os raios-X atrav
 
 O software utilizado para realizar esta projeção provém da função da transformada de Radon disponibilizada pela MathWorks.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Projeção de figura geométrica por software MATLAB}
     \includegraphics[width=0.6\linewidth]{figuras/referencial/projecao_exemplo.png}
@@ -325,7 +325,7 @@ No entanto, com apenas uma projeção, não se obtêm dados suficientemente sign
 
 A obtenção desse conjunto de vetores de dados brutos de cada projeção, quando organizados em sua totalidade, forma uma matriz de dados, formalmente conhecida como sinograma (\hyperref[fig:sinograma_conceito]{Figura \ref{fig:sinograma_conceito}}). Nela, cada coluna corresponde à projeção $p(t,\theta)$ obtida em um ângulo $\theta$ da seção transversal $\mu(x,y)$ do objeto. Nota-se que um sinograma armazena os dados de apenas uma "fatia"\ do objeto. Logo, para objetos 3D, o processo consiste em reunir cada vez mais sinogramas até que as lâminas formem uma figura tridimensional. \revisar{Neste trabalho, cada aquisição trata de um único corte, e a reconstrução é bidimensional.} Sinogramas podem ser representados como imagens, nas quais cada pedaço de dados coletados, ou cada projeção, corresponde a uma pequena parte da rotação completa.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Seção transversal de um objeto e seu sinograma}
     \includegraphics[width=0.6\linewidth]{figuras/referencial/sinograma_rigaku.png}
@@ -337,7 +337,7 @@ A obtenção desse conjunto de vetores de dados brutos de cada projeção, quand
 
 A \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}} ilustra claramente a distinção entre os diferentes filetes de dados do sinograma. Ao analisar o objeto geométrico submetido ao processo tomográfico, observa-se que o quadrado, que possui uma área maior, corresponde visualmente à maior parte do sinograma exibido à direita. No entanto, o pequeno círculo localizado no canto superior direito do quadrado também é claramente perceptível na formação do sinograma, aparecendo como uma mancha branca irregular. A característica dessa mancha está relacionada ao nome dado a essa matriz de dados, "sinograma", devido à forma senoidal que é observada em algumas imagens como a \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}}.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Seção transversal e sinograma por software MATLAB}
     \includegraphics[width=0.6\linewidth]{figuras/referencial/sinograma_matlab.png}
@@ -361,7 +361,7 @@ O conceito geral da retroprojeção baseia-se na distribuição dos pesos obtido
 
 Esse processo pode ser visualizado na \hyperref[fig:retroprojecao_peso]{Figura \ref{fig:retroprojecao_peso}} onde algumas densidades do objeto $u(s, \theta)$ são maiores que em outros pontos, mas na distribuição de pesos não é interpretado dessa forma, é visto como um valor distribuído igualmente entre todos pontos da matriz de dados brutos.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Distribuição de pesos na matriz de visualização}
     \includegraphics[width=0.8\linewidth]{figuras/referencial/retroprojecao_algoritmo1.png}
@@ -372,7 +372,7 @@ Esse processo pode ser visualizado na \hyperref[fig:retroprojecao_peso]{Figura \
 
 Com base nesse processo, quanto maior o número de amostras de ângulos diferentes, melhor é a distinção das densidades na estrutura. Na \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola}}, demonstra-se o processo de transformação de um objeto em sinograma. Utilizando o algoritmo de retroprojeção, restaura-se a imagem, obtendo a \hyperref[fig:radon_reconstruction]{Figura \ref{fig:radon_reconstruction}}. Embora a imagem seja visível, ela apresenta um ruído considerável. Isso ocorre porque, apesar das maiores densidades influenciarem determinados \textit{pixels} a se destacarem, ainda afetam as áreas de borda, resultando em uma suavização indesejada.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Reconstrução de objeto com retroprojeção (sem filtros) por software MATLAB}
     \includegraphics[width=0.6\linewidth]{figuras/referencial/reconstrucao_radon.png}
@@ -391,7 +391,7 @@ O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois de
     \label{eq:alg_ret_prop_filt}
 \end{equation}
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Reconstrução de objeto com retroprojeção filtrada por software MATLAB}
     \includegraphics[width=0.35\linewidth]{figuras/referencial/reconstruction_backprojection_ramp.png}

@@ -14,7 +14,7 @@ O tomógrafo é composto pela integração de três partes: o \textit{hardware},
 
 A \hyperref[fig:diagrama_blocos]{Figura \ref{fig:diagrama_blocos}} apresenta o fluxo de sinais entre essas partes. O mesmo cabo USB que alimenta o microcontrolador é utilizado para a transmissão dos dados, o que dispensa fontes de alimentação externas.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Diagrama de blocos do tomógrafo óptico}
     \begin{tikzpicture}[
@@ -50,7 +50,7 @@ Os componentes eletrônicos foram selecionados de acordo com as necessidades do 
 
 Produzido pela empresa World Semi, o componente é apresentado no formato de fita de LED com alimentação de 5~V e possibilita o controle individual de cada emissor (LED) pelo microcontrolador. Cada LED possui emissores vermelho, verde e azul, com as características apresentadas na \hyperref[tab:cores]{Tabela \ref{tab:cores}}.
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Características das cores emitidas pelos LEDs}
 \begin{tabular}{ccccc}
 Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA) & Tensão (V) \\ \hline
@@ -66,7 +66,7 @@ São utilizados 16 LEDs, acionados um por vez. \revisar{Por padrão a emissão �
 
 A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mostra um trecho da fita utilizada, com a indicação dos terminais de alimentação (+5V e GND), de entrada (DIn) e de saída (DO) de dados.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Trecho da fita de LED endereçável WS2812B}
     \includegraphics[width=0.6\linewidth]{figuras/componentes/led_enderecavel.jpeg}
@@ -77,7 +77,7 @@ A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mos
 
 O controle da fita é realizado pelo microcontrolador com a biblioteca FastLED, em linguagem C++. O fluxo de dados na fita é unidirecional, indicado por uma seta que aponta o sentido adequado (\hyperref[fig:fita_led_enderecavel]{Figura \ref{fig:fita_led_enderecavel}.a}). O funcionamento sequencial da fita é evidenciado na \hyperref[fig:fita_led_enderecavel]{Figura \ref{fig:fita_led_enderecavel}.b}, que demonstra que a saída do LED (U1) é a entrada do LED (U2).
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \caption{Fita endereçável modelo WS2812B (a) modelo real (b) esquema eletrônico}
     \centering
     \includegraphics[width=0.7\linewidth]{figuras/componentes/ws2812b_diagram.png}
@@ -90,7 +90,7 @@ O controle da fita é realizado pelo microcontrolador com a biblioteca FastLED, 
 
 Produzido pela empresa Vishay, este sensor analógico de luz oferece alta sensibilidade e resposta rápida. O fabricante o caracteriza como um fotodiodo PIN de silício (\hyperref[fig:foto_bpw34]{Figura \ref{fig:foto_bpw34}}). O termo ``PIN'' refere-se à construção do diodo, em que P (positivo), I (intrínseco, ou não dopado) e N (negativo) indicam a estrutura do material semicondutor. A camada intrínseca reduz a capacitância da junção, o que permite operação em frequências elevadas. São utilizados 16 fotodiodos, que, combinados aos 16 emissores, configuram um tomógrafo de 16$\times$16, totalizando 256 medições por corte.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \caption{Fotodiodo PIN modelo BPW34 (a) aspecto visual 3D (b) diagrama parte superior}
     \centering
     \includegraphics[width=0.7\linewidth]{figuras/componentes/bpw34_view.png}
@@ -101,7 +101,7 @@ Produzido pela empresa Vishay, este sensor analógico de luz oferece alta sensib
 
 Informações importantes para a escolha do fotossensor incluem a faixa espectral de operação e o ângulo de captação. O BPW34 responde de $\lambda_{min} = 430$~nm até $\lambda_{max} = 1100$~nm, ou seja, atua tanto no espectro da luz visível quanto em parte do infravermelho próximo, com ângulo de meia sensibilidade de $\pm 65^\circ$ \cite{vishay2023}. A \hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}} apresenta a sensibilidade espectral relativa no espectro de atuação.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \caption{Gráfico da sensibilidade espectral por comprimento de onda}
     \centering
     \includegraphics[width=0.45\linewidth]{figuras/componentes/bpw34_espectro.png}
@@ -116,7 +116,7 @@ O LM324 é um circuito integrado com quatro amplificadores operacionais independ
 
 Cada fotodiodo utiliza um único amplificador operacional, configurado como amplificador de transimpedância (\hyperref[subsec:eletronica]{Seção \ref{subsec:eletronica}}). Dessa forma, os 16 canais são atendidos por quatro circuitos integrados LM324.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Esquema de pinos do amplificador operacional LM324}
     \includegraphics[width=0.6\linewidth]{figuras/componentes/lm324_esquema.png}
@@ -136,7 +136,7 @@ Para obter os 16 canais necessários, são utilizados canais dos dois conversore
 \begin{revisao}
 A placa utilizada segue a disposição de pinos da placa de referência ESP32-S3-DevKitC-1 \cite{espressif_devkitc1}. A \hyperref[fig:esp32_pinagem]{Figura \ref{fig:esp32_pinagem}} indica as ligações do projeto: os 16 fotodiodos ocupam os GPIOs 1 a 17 que possuem entrada analógica, sendo nove canais do ADC1 (GPIOs 1 a 10) e sete do ADC2 (GPIOs 11 a 17), e o GPIO 21 envia os dados para a fita de LEDs. Os amplificadores são alimentados pelo pino de 3,3~V da placa, e a fita de LEDs, pelo pino de 5~V, que vem diretamente da porta USB.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Pinagem do ESP32-S3 com as ligações dos fotodiodos e da fita de LEDs}
     \input{figuras/componentes/esp32_pinagem.tex}
@@ -186,7 +186,7 @@ O tomógrafo computadorizado possui uma estrutura visual característica: um ane
 
 O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Modelo estrutural do tomógrafo sem tampas}
     \includegraphics[width=0.4\linewidth]{figuras/estrutura/tomografo_estrutura_sem_tampas.png}
@@ -197,7 +197,7 @@ O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura com
 
 Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se encaixam na estrutura principal: uma que envolve o anel e oculta as conexões dos LEDs e dos fotodiodos (\hyperref[fig:tomografo_estrutura_tampas]{Figura \ref{fig:tomografo_estrutura_tampas}.a}) e outra que fecha a base, ocultando o microcontrolador e a placa dos amplificadores (\hyperref[fig:tomografo_estrutura_tampas]{Figura \ref{fig:tomografo_estrutura_tampas}.b}). A \hyperref[fig:tomografo_estrutura]{Figura \ref{fig:tomografo_estrutura}} mostra o conjunto montado.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \caption{Tampas de ocultação (a) do anel (b) da base}
     \centering
     \includegraphics[width=0.85\linewidth]{figuras/estrutura/tomografo_estrutura_tampas.png}
@@ -206,7 +206,7 @@ Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se enca
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Tampas de ocultação (a) do anel (b) da base}
 \end{figure}
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Modelo estrutural do tomógrafo com as tampas}
     \includegraphics[width=0.35\linewidth]{figuras/estrutura/tomografo_estrutura.png}
@@ -219,7 +219,7 @@ A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta
 
 \newpage
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
     \begin{tabular}{cc}
@@ -236,7 +236,7 @@ A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta
 Com as tampas instaladas, a fiação e a eletrônica ficam ocultas, e apenas os LEDs e os fotodiodos permanecem visíveis na face interna do anel, como mostra a \hyperref[fig:prototipo_real]{Figura \ref{fig:prototipo_real}}.
 \end{revisao}
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Protótipo montado com as tampas (a) vista frontal (b) vista traseira}
     \begin{tabular}{cc}
@@ -253,7 +253,7 @@ Com as tampas instaladas, a fiação e a eletrônica ficam ocultas, e apenas os 
 
 O fotodiodo BPW34 fornece uma corrente elétrica muito baixa, na ordem de nanoamperes a microamperes. Para que o sinal seja lido pelo microcontrolador, essa corrente precisa ser convertida em uma tensão dentro da faixa de entrada do conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo, conforme a \hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}.
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Esquema do amplificador de transimpedância}
     \includegraphics[width=0.45\linewidth]{figuras/eletronica/tia_circuito.png}
@@ -316,7 +316,7 @@ A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} a
 
 \newpage
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
     \begin{tikzpicture}[
@@ -376,7 +376,7 @@ Antes da tomografia, o usuário realiza a calibração sem objeto no anel, com 8
 
 \newpage
 
-\begin{figure}[!h]
+\begin{figure}[H]
     \centering
     \caption{Calibração por raio em um tomógrafo simplificado (a) LED 1 aceso (b) LEDs apagados (c) referência de cada raio}
     \includegraphics[width=\linewidth]{figuras/eletronica/calibracao_raios.png}
@@ -434,7 +434,7 @@ Na retroprojeção linear (\textit{Linear Back Projection} -- LBP), a sombra ($1
 
 A \hyperref[fig:esquema_reconstrucao]{Figura \ref{fig:esquema_reconstrucao}} resume essas etapas com um objeto simulado de 20~mm: (a) o anel, com a numeração dos LEDs e a grade de \textit{pixels} (representada com 16$\times$16 para facilitar a visualização); (b) os raios do LED 1, em vermelho os bloqueados pelo objeto; (c) a retroprojeção apenas do LED 1, em que a sombra de cada raio bloqueado se espalha por todo o seu caminho; e (d) a retroprojeção dos 16 LEDs, em que as sombras se cruzam sobre o objeto, com a forma ajustada em azul-claro.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Etapas da reconstrução (a) anel e grade de \textit{pixels} (b) raios do LED 1 (c) retroprojeção do LED 1 (d) retroprojeção dos 16 LEDs}
     \includegraphics[width=\linewidth]{figuras/software/esquema_reconstrucao.png}
@@ -453,7 +453,7 @@ O mesmo processamento é aplicado a um simulador integrado ao \textit{software},
 \begin{revisao}
 A interface foi projetada com foco educativo, alinhada ao objetivo do trabalho. Além de realizar a tomografia, ela permite alterar as configurações da coleta e do processamento e observar o efeito de cada escolha, tanto com o protótipo conectado quanto com o simulador ou com medidas gravadas anteriormente. A interface é organizada em uma janela principal, com o anel, a reconstrução e um painel de abas à direita (Coleta, Cores, Simulador, Calibração e Registro). A \hyperref[fig:interface_principal]{Figura \ref{fig:interface_principal}} apresenta a janela principal com uma medida real do borrifador de vidro, utilizado nos ensaios.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Janela principal da interface com uma medida real}
     \begin{tikzpicture}
@@ -495,7 +495,7 @@ Os números da \hyperref[fig:interface_principal]{Figura \ref{fig:interface_prin
 
 A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}) mostra como a máscara de raios válidos foi montada e permite ajustar os critérios utilizados.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Aba Calibração da interface}
     \begin{tikzpicture}
@@ -527,7 +527,7 @@ A numeração da aba calibração na \hyperref[fig:interface_calibracao]{Figura 
 
 A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) repete a calibração e a tomografia em uma lista de cores e compara quanta luz de cada cor atravessa o objeto. No exemplo, um objeto simulado de celofane vermelho deixa passar a maior parte da luz vermelha e quase nada da azul.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Aba Cores da interface, com um objeto simulado de celofane vermelho}
     \begin{tikzpicture}
@@ -559,7 +559,7 @@ A numeração da aba Cores na \hyperref[fig:interface_cores]{Figura \ref{fig:int
 
 A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}) permite montar objetos virtuais e realizar a tomografia sem o protótipo, o que facilita o uso em sala de aula e a comparação entre o resultado esperado e o obtido.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
     \centering
     \caption{Aba Simulador da interface, com um quadrado virtual fora do centro}
     \begin{tikzpicture}
@@ -611,7 +611,7 @@ Para avaliar o protótipo, foram realizados os ensaios a seguir, cujos resultado
 
 A \hyperref[tab:objetos_ensaio]{Tabela \ref{tab:objetos_ensaio}} resume os objetos reais utilizados.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \centering
 \caption{Objetos utilizados nos ensaios}
 \begin{tabular}{llll}
