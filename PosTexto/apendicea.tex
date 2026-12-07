@@ -11,4 +11,88 @@
     \label{ap:apendicea}
 
 \newpage
-\pendente{esquemático completo (16 TIAs com LM324, ligações aos pinos ADC da ESP32-S3 e à fita WS2812B)}
+\begin{revisao}
+O circuito de aquisição é formado por 16 canais iguais ao amplificador de transimpedância da \hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}: cada fotodiodo BPW34 é ligado à entrada inversora de um amplificador, com o resistor de 1~M$\Omega$ e o capacitor de 22~pF em paralelo na realimentação, e a entrada não inversora é ligada ao terra. Os 16 canais são distribuídos em quatro circuitos integrados LM324 (U1 a U4), com quatro amplificadores cada, alimentados com 3,3~V da placa do ESP32-S3 no pino 4 e com o terra no pino 11. A saída de cada amplificador é ligada diretamente a um pino do conversor analógico-digital do ESP32-S3.
+
+A fita de LEDs WS2812B é alimentada com 5~V, obtidos na placa do ESP32-S3 após o diodo de entrada da alimentação USB, e recebe os dados pelo GPIO 21. O terra é comum a todo o circuito, e o mesmo cabo USB alimenta o sistema e transmite os dados ao computador. A \hyperref[fig:esquema_ligacoes]{Figura \ref{fig:esquema_ligacoes}} apresenta as ligações entre os blocos do circuito, e a \hyperref[tab:ligacoes_fotodiodos]{Tabela \ref{tab:ligacoes_fotodiodos}}, o amplificador e o pino de cada fotodiodo.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Esquema de ligações do circuito de aquisição}
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        ci/.style={draw, thick, minimum width=3cm, minimum height=1.3cm, align=center, font=\small},
+        placa/.style={draw, thick, minimum width=2.8cm, minimum height=8.4cm, align=center, font=\small},
+        bloco/.style={draw, rounded corners, minimum width=2.6cm, minimum height=1.6cm, align=center, font=\small},
+        seta/.style={-{Stealth}, thick},
+        fio/.style={thick},
+        rot/.style={font=\scriptsize}
+    ]
+        % amplificadores
+        \node[ci] (u1) at (0,0)    {LM324 (U1)\\{\scriptsize fotodiodos 11 a 14}};
+        \node[ci] (u2) at (0,-2.2) {LM324 (U2)\\{\scriptsize fotodiodos 1, 2, 15 e 16}};
+        \node[ci] (u3) at (0,-4.4) {LM324 (U3)\\{\scriptsize fotodiodos 3 a 6}};
+        \node[ci] (u4) at (0,-6.6) {LM324 (U4)\\{\scriptsize fotodiodos 7 a 10}};
+        % placa
+        \node[placa] (esp) at (5.8,-3.3) {ESP32-S3\\DevKitC-1\\(N16R8)};
+        % fita e computador
+        \node[bloco] (fita) at (10.7,-0.6) {Fita WS2812B\\16 LEDs};
+        \node[bloco] (pc) at (10.7,-5.5) {Computador};
+        % barramento de 3,3 V
+        \draw[fio] (5.0,0.9) -- (5.0,1.5) -- (1.9,1.5) -- (1.9,-6.2);
+        \node[rot, above] at (3.45,1.5) {3,3~V};
+        % barramento de terra
+        \draw[fio] (5.8,-7.5) -- (5.8,-8.1) -- (-1.9,-8.1) -- (-1.9,0.4);
+        \node[rot, below] at (2.0,-8.1) {GND};
+        \foreach \y in {0, -2.2, -4.4, -6.6} {
+            % alimentacao: pino 4 (3,3 V) e pino 11 (GND)
+            \draw[fio] (1.9,\y+0.4) -- (1.5,\y+0.4);
+            \fill (1.9,\y+0.4) circle (1.5pt);
+            \draw[fio] (-1.9,\y+0.4) -- (-1.5,\y+0.4);
+            \fill (-1.9,\y+0.4) circle (1.5pt);
+            % entradas (fotodiodos) e saidas (GPIO)
+            \draw[seta] (-3.5,\y-0.25) -- node[rot, above, pos=0.3] {4$\times$ BPW34} (-1.5,\y-0.25);
+            \draw[seta] (1.5,\y-0.25) -- node[rot, above, pos=0.62] {4 saídas} (4.4,\y-0.25);
+        }
+        \node[rot, above] at (1.7,0.4) {4};
+        \node[rot, above] at (-1.7,0.4) {11};
+        % ligacoes da fita
+        \draw[fio] (7.2,-0.1) -- node[rot, above] {5~V} (9.4,-0.1);
+        \draw[seta] (7.2,-0.6) -- node[rot, above] {GPIO 21 (dados)} (9.4,-0.6);
+        \draw[fio] (7.2,-1.1) -- node[rot, below] {GND} (9.4,-1.1);
+        % computador
+        \draw[{Stealth}-{Stealth}, thick] (7.2,-5.5) -- node[rot, above] {USB} (pc.west);
+    \end{tikzpicture}%
+    }
+    \label{fig:esquema_ligacoes}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema de ligações do circuito de aquisição}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Amplificador e pino do ESP32-S3 de cada fotodiodo}
+\begin{tabular}{cccc}
+\toprule
+Fotodiodo & Amplificador & GPIO & Conversor \\ \midrule
+1  & U2 & 7  & ADC1 \\
+2  & U2 & 6  & ADC1 \\
+3  & U3 & 5  & ADC1 \\
+4  & U3 & 4  & ADC1 \\
+5  & U3 & 2  & ADC1 \\
+6  & U3 & 1  & ADC1 \\
+7  & U4 & 15 & ADC2 \\
+8  & U4 & 16 & ADC2 \\
+9  & U4 & 17 & ADC2 \\
+10 & U4 & 8  & ADC1 \\
+11 & U1 & 13 & ADC2 \\
+12 & U1 & 14 & ADC2 \\
+13 & U1 & 12 & ADC2 \\
+14 & U1 & 11 & ADC2 \\
+15 & U2 & 10 & ADC1 \\
+16 & U2 & 9  & ADC1 \\ \bottomrule
+\end{tabular}
+\label{tab:ligacoes_fotodiodos}
+\fonte{Autoria própria}
+\end{table}
+\end{revisao}
