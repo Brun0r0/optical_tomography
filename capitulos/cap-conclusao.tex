@@ -8,8 +8,8 @@ Quanto aos objetivos específicos (\hyperref[subsec:objetivosEspecificos]{Seçã
 \begin{itemize}
     \item O circuito eletrônico foi projetado com o ESP32-S3, a fita de LEDs WS2812B e amplificadores de transimpedância com o LM324 em alimentação simples de 3,3~V. A troca do amplificador reduziu a faixa de tensão aproveitada, mas eliminou a necessidade de alimentação negativa e resultou em leituras mais estáveis;
     \item O \textit{firmware} controla a sequência dos LEDs, mede o escuro e o aceso de cada LED com a média de 24 leituras por canal e envia os dados ao computador por um protocolo de texto com verificação de erros. Uma varredura completa leva cerca de 0,92~s;
-    \item O \textit{software} monta o sinograma, reconstrói a imagem do corte pela retroprojeção linear, pelo SART e pela escultura baseada na silhueta e estima a forma, o tamanho e a posição do objeto. No ensaio com o borrifador de vidro, o diâmetro estimado foi de cerca de 41~mm, para 40~mm reais, e, na simulação, a forma foi reconhecida em 96\% dos casos com o anel ideal e em 94\% com as características da placa real;
-    \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores utilizados, comparar os métodos de reconstrução, acompanhar o SART iteração a iteração e a retroprojeção LED a LED, além de montar objetos virtuais no simulador;
+    \item O \textit{software} monta o sinograma, reconstrói a imagem do corte pela retroprojeção linear e estima a forma, o tamanho e a posição do objeto. No ensaio com o borrifador de vidro, o diâmetro estimado foi de cerca de 41~mm, para 40~mm reais, e, na simulação, a forma foi reconhecida em 96\% dos casos com o anel ideal e em 94\% com as características da placa real;
+    \item As ferramentas educativas permitem alterar a cor e o brilho dos LEDs, escolher os emissores e receptores utilizados, acompanhar a retroprojeção LED a LED, além de montar objetos virtuais no simulador;
     \item Os ensaios com cinco objetos reais e a simulação identificaram as limitações do tomógrafo, apresentadas na \hyperref[sec:res_limitacoes]{Seção \ref{sec:res_limitacoes}}: o menor objeto detectável no centro do anel, de cerca de 6~mm na simulação, a dificuldade de distinguir círculos de quadrados centrados, a perda de precisão com objetos muito finos ou muito grandes e a influência da reflexão e da refração.
 \end{itemize}
 
@@ -27,6 +27,6 @@ A partir dos resultados e das limitações observadas, as seguintes melhorias s�
     \item \textbf{Mais LEDs e fotodiodos no anel}: aumentariam o número de raios, reduzindo o tamanho mínimo detectável e a região central sem raios;
     \item \textbf{Amplificador operacional com saída \textit{rail-to-rail}}: aproveitaria toda a faixa do conversor com alimentação simples, aumentando o contraste entre sombra e luz;
     \item \textbf{Versão do \textit{software} no navegador (Web Serial)}: permitiria utilizar o tomógrafo sem instalar programas, o que favorece a replicação em escolas;
-    \item \textbf{Retroprojeção filtrada como método adicional}: completaria a comparação entre os métodos de reconstrução apresentados ao usuário.
+    \item \textbf{Outros métodos de reconstrução}: a retroprojeção filtrada, a técnica algébrica de reconstrução simultânea e a reconstrução por silhueta poderiam ser avaliadas com os mesmos ensaios e comparadas à retroprojeção linear na interface. As duas últimas já estão incluídas de forma experimental no código do projeto.
 \end{itemize}
 \end{revisao}

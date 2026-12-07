@@ -1,7 +1,7 @@
 \chapter{Resultados e discussão}\label{cap:resultados}
 
 \begin{revisao}
-Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, é apresentada uma figura com (a) a foto do objeto e (b) o resultado capturado do \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa e vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída pelo método SART, com a forma ajustada em azul-claro; e, abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
+Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, é apresentada uma figura com (a) a foto do objeto e (b) o resultado capturado do \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa e vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída pela retroprojeção linear, com a forma ajustada em azul-claro; e, abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
 
 \section{Calibração}\label{sec:res_calibracao}
 
@@ -66,7 +66,7 @@ A placa ilhada foi posicionada de pé no anel, de modo que o corte é uma faixa 
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com a placa ilhada (a) objeto (b) resultado no \textit{software}}
 \end{figure}
 
-O comprimento e a orientação da placa foram identificados corretamente (49~mm contra 50~mm reais), mas a espessura foi estimada em 8~mm, contra 1~mm reais. Esse ensaio mostra o limite de resolução do protótipo: com \textit{pixels} de cerca de 2,3~mm e feixes de luz com cerca de 3~mm de largura, um objeto de 1~mm não é resolvido na direção da espessura, e a sua sombra se espalha por uma faixa mais larga. A indicação de dois objetos também decorre dessa limitação: a sombra fina e alongada fica fragmentada na imagem reconstruída, e partes dela são interpretadas como objetos separados. Ainda assim, um objeto bem abaixo do tamanho de um \textit{pixel} foi detectado, pois bloqueia os raios que o atravessam ao longo do comprimento.
+O comprimento e a orientação da placa foram identificados corretamente (49~mm contra 50~mm reais), mas a espessura foi estimada em 8~mm, contra 1~mm reais. Esse ensaio mostra o limite de resolução do protótipo: com \textit{pixels} de cerca de 2,3~mm e feixes de luz com cerca de 3~mm de largura, um objeto de 1~mm não é resolvido na direção da espessura, e a sua sombra se espalha por uma faixa mais larga. A indicação de dois objetos também decorre dessa limitação: como a região ocupada é fina e alongada, alguns raios que passam sem perder luz a dividem em partes, que são interpretadas como objetos separados. Ainda assim, um objeto bem abaixo do tamanho de um \textit{pixel} foi detectado, pois bloqueia os raios que o atravessam ao longo do comprimento.
 
 \subsection{Pote de fluxo de solda}\label{subsec:res_pote}
 

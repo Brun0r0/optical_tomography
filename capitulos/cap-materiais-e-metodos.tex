@@ -9,7 +9,7 @@ O tomógrafo é composto pela integração de três partes: o \textit{hardware},
 \begin{itemize}
     \item \textit{Hardware}: anel com 16 emissores (LEDs endereçáveis) e 16 receptores (fotodiodos) intercalados, e uma placa com 16 amplificadores de transimpedância que convertem a corrente dos fotodiodos em tensão para as entradas analógicas do microcontrolador.
     \item \textit{Firmware}: aciona os emissores um por vez, realiza a leitura dos 16 canais analógicos de forma sincronizada com cada emissão e envia os dados ao computador.
-    \item \textit{Software}: recebe os dados pela comunicação serial USB, monta o sinograma, \revisar{reconstrói a imagem do corte por diferentes métodos, estima a forma, o tamanho e a posição do objeto e oferece a interface de controle e as ferramentas educativas ao usuário.}
+    \item \textit{Software}: recebe os dados pela comunicação serial USB, monta o sinograma, \revisar{reconstrói a imagem do corte pela retroprojeção linear, estima a forma, o tamanho e a posição do objeto e oferece a interface de controle e as ferramentas educativas ao usuário.}
 \end{itemize}
 
 A \hyperref[fig:diagrama_blocos]{Figura \ref{fig:diagrama_blocos}} apresenta o fluxo de sinais entre essas partes. O mesmo cabo USB que alimenta o microcontrolador é utilizado para a transmissão dos dados, o que dispensa fontes de alimentação externas.
@@ -422,19 +422,13 @@ O processamento computacional mais intenso é realizado no computador, e não no
 \subsection{Reconstrução}
 
 \begin{revisao}
-A proposta deste trabalho previa a reconstrução por retroprojeção filtrada, apresentada na \hyperref[cap:referencial]{fundamentação teórica}. Com apenas 16 projeções em leque e raios que não são igualmente espaçados, e para aproveitar o caráter educativo do \textit{software}, optou-se por métodos que trabalham diretamente com a geometria real do anel e que permitem comparar diferentes formas de reconstruir a mesma medida.
+A proposta deste trabalho previa a reconstrução por retroprojeção filtrada, apresentada na \hyperref[cap:referencial]{fundamentação teórica}. Com apenas 16 projeções em leque e raios que não são igualmente espaçados, optou-se pela retroprojeção linear, que trabalha diretamente com a geometria real do anel.
 
-O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$ e o fotodiodo $k$, deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições e é utilizada por todos os métodos. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
+O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$ e o fotodiodo $k$, deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
 
-Três métodos de reconstrução estão disponíveis:
+Na retroprojeção linear (\textit{Linear Back Projection} -- LBP), a sombra ($1 - T$) de cada raio é distribuída de volta sobre os \textit{pixels} que ele atravessa, de acordo com a matriz $A$, e o valor de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). A imagem resultante é borrada, mas mostra de forma direta onde as sombras dos LEDs se cruzam, que é a região ocupada pelo objeto. Na interface, a imagem pode ser formada LED a LED, o que permite acompanhar a contribuição de cada projeção. O código do projeto também contém, fora da interface, outros métodos de reconstrução, cuja avaliação fica como trabalho futuro.
 
-\begin{itemize}
-    \item \textbf{Retroprojeção linear} (\textit{Linear Back Projection} -- LBP): a sombra ($1 - T$) de cada raio é distribuída de volta sobre os \textit{pixels} que ele atravessa. É o método mais simples e rápido, que mostra a ideia central da retroprojeção, mas produz uma imagem borrada.
-    \item \textbf{Reconstrução algébrica simultânea} (\textit{Simultaneous Algebraic Reconstruction Technique} -- SART): método iterativo que parte de uma imagem vazia e a corrige a cada passo, comparando as projeções calculadas com as medidas. Utiliza a atenuação $-\ln T$, de acordo com a lei de Beer-Lambert, e realiza 20 iterações por padrão.
-    \item \textbf{Escultura por raios livres}: todo raio que atravessa o anel praticamente sem perda de luz ($T \geq 0{,}8$) indica que não há objeto ao longo do seu caminho, e os \textit{pixels} atravessados por ele são apagados. O que resta é a silhueta do objeto, semelhante ao conceito de casco visual.
-\end{itemize}
-
-Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério de informação bayesiano (\textit{Bayesian Information Criterion} -- BIC), que penaliza os modelos com mais parâmetros. Como um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas com poucos raios, o círculo é preferido, a menos que outra forma o supere com folga. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
+Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério de informação bayesiano (\textit{Bayesian Information Criterion} -- BIC), que penaliza os modelos com mais parâmetros. Como um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas com poucos raios, o círculo é preferido, a menos que outra forma o supere com folga. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Quando os raios que atravessam o anel sem perder luz dividem a região ocupada em mais de uma parte, o \textit{software} indica, no lugar da forma, o número de objetos detectados. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
 
 O mesmo processamento é aplicado a um simulador integrado ao \textit{software}, que calcula as leituras de objetos virtuais posicionados pelo usuário. O simulador pode utilizar os defeitos e o ruído medidos na placa real, de modo que os resultados simulados se aproximam dos reais.
 \end{revisao}
@@ -450,17 +444,17 @@ A interface foi projetada com foco educativo, alinhada ao objetivo do trabalho. 
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_principal.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-            \node[marcador] at (0.010,0.977) {1};
-            \node[marcador] at (0.022,0.880) {2};
-            \node[marcador] at (0.336,0.932) {3};
-            \node[marcador] at (0.354,0.880) {4};
-            \node[marcador] at (0.334,0.067) {5};
-            \node[marcador] at (0.793,0.940) {6};
-            \node[marcador] at (0.793,0.800) {7};
-            \node[marcador] at (0.793,0.533) {8};
-            \node[marcador] at (0.793,0.468) {9};
-            \node[marcador] at (0.793,0.300) {10};
-            \node[marcador] at (0.010,0.050) {11};
+            \node[marcador] at (0.013,0.977) {1};
+            \node[marcador] at (0.028,0.880) {2};
+            \node[marcador] at (0.424,0.932) {3};
+            \node[marcador] at (0.447,0.880) {4};
+            \node[marcador] at (0.421,0.067) {5};
+            \node[marcador] at (0.739,0.940) {6};
+            \node[marcador] at (0.739,0.800) {7};
+            \node[marcador] at (0.739,0.533) {8};
+            \node[marcador] at (0.739,0.468) {9};
+            \node[marcador] at (0.739,0.300) {10};
+            \node[marcador] at (0.013,0.050) {11};
         \end{scope}
     \end{tikzpicture}
     \label{fig:interface_principal}
@@ -473,7 +467,7 @@ Os números da \hyperref[fig:interface_principal]{Figura \ref{fig:interface_prin
 \begin{enumerate}
     \item barra superior: escolha da fonte dos dados (placa, simulador ou arquivo), porta serial, conexão, abertura de medidas gravadas e leitura da luz ambiente;
     \item anel: os LEDs (círculos) e os fotodiodos (quadrados) nas posições reais, com os raios coloridos de acordo com a transmitância (verde quando a luz passa e vermelho quando é bloqueada). Clicar em um LED mostra apenas os seus raios, e clicar em um fotodiodo o exclui da reconstrução. A cor de cada fotodiodo indica a sua situação: azul para os válidos, cinza para os excluídos na calibração e laranja para os ignorados na medida atual;
-    \item controles da reconstrução: método (LBP, SART ou escultura), número de \textit{pixels}, iterações do SART, limiar da silhueta, os botões de animação do SART e de retroprojeção LED a LED, que mostram a imagem se formando passo a passo, e a opção de exibir a forma ajustada;
+    \item controles da reconstrução: número de \textit{pixels}, botão de retroprojeção LED a LED, que mostra a imagem se formando passo a passo, e opção de exibir a forma ajustada;
     \item imagem reconstruída, com a forma ajustada sobreposta (contorno azul-claro) e as posições dos LEDs e fotodiodos;
     \item frase com o resultado: forma, tamanho e posição estimados do objeto;
     \item abas do painel lateral;
@@ -492,11 +486,11 @@ A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interfac
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_calibracao.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-            \node[marcador] at (0.793,0.867) {1};
-            \node[marcador] at (0.793,0.799) {2};
-            \node[marcador] at (0.793,0.744) {3};
-            \node[marcador] at (0.793,0.644) {4};
-            \node[marcador] at (0.793,0.333) {5};
+            \node[marcador] at (0.739,0.867) {1};
+            \node[marcador] at (0.739,0.799) {2};
+            \node[marcador] at (0.739,0.744) {3};
+            \node[marcador] at (0.739,0.644) {4};
+            \node[marcador] at (0.739,0.333) {5};
         \end{scope}
     \end{tikzpicture}
     \label{fig:interface_calibracao}
@@ -514,11 +508,11 @@ A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) r
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_cores.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-            \node[marcador] at (0.793,0.841) {1};
-            \node[marcador] at (0.793,0.778) {2};
-            \node[marcador] at (0.793,0.644) {3};
-            \node[marcador] at (0.793,0.606) {4};
-            \node[marcador] at (0.793,0.500) {5};
+            \node[marcador] at (0.739,0.841) {1};
+            \node[marcador] at (0.739,0.778) {2};
+            \node[marcador] at (0.739,0.644) {3};
+            \node[marcador] at (0.739,0.606) {4};
+            \node[marcador] at (0.739,0.500) {5};
         \end{scope}
     \end{tikzpicture}
     \label{fig:interface_cores}
@@ -536,12 +530,12 @@ A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_si
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_simulador.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
-            \node[marcador] at (0.793,0.903) {1};
-            \node[marcador] at (0.793,0.767) {2};
-            \node[marcador] at (0.793,0.599) {3};
-            \node[marcador] at (0.793,0.556) {4};
-            \node[marcador] at (0.163,0.522) {5};
-            \node[marcador] at (0.334,0.067) {6};
+            \node[marcador] at (0.739,0.903) {1};
+            \node[marcador] at (0.739,0.767) {2};
+            \node[marcador] at (0.739,0.599) {3};
+            \node[marcador] at (0.739,0.556) {4};
+            \node[marcador] at (0.206,0.522) {5};
+            \node[marcador] at (0.421,0.067) {6};
         \end{scope}
     \end{tikzpicture}
     \label{fig:interface_simulador}

@@ -401,7 +401,7 @@ O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois de
 \end{figure}
 
 \begin{revisao}
-A retroprojeção filtrada foi o método previsto na proposta deste trabalho. Ela, porém, parte de projeções completas e igualmente espaçadas, como as obtidas com feixes paralelos. Em um anel com poucos emissores e receptores fixos, os raios formam leques e o número total de raios é pequeno, o que favorece métodos que tratam cada raio individualmente. Esses métodos também tornam visível cada etapa do cálculo, o que se alinha ao objetivo educativo do projeto. As subseções a seguir apresentam os conceitos utilizados.
+A retroprojeção filtrada foi o método previsto na proposta deste trabalho. Ela, porém, parte de projeções completas e igualmente espaçadas, como as obtidas com feixes paralelos. Em um anel com poucos emissores e receptores fixos, os raios formam leques e o número total de raios é pequeno, o que favorece a retroprojeção aplicada a cada raio individualmente, sem filtro. Esse método também torna visível cada etapa do cálculo, o que se alinha ao objetivo educativo do projeto. As subseções a seguir apresentam os conceitos utilizados.
 
 \subsubsection{Geometria em leque e formulação algébrica}
 
@@ -416,27 +416,12 @@ Uma alternativa é dividir a seção transversal em uma grade de \textit{pixels}
 
 \subsubsection{Retroprojeção linear}
 
-A retroprojeção linear (\textit{Linear Back Projection}, LBP) é o método mais simples sobre essa formulação e é bastante utilizado em tomografia de processos industriais. O valor de cada raio é distribuído pelos \textit{pixels} que ele atravessa, proporcionalmente ao comprimento $a_{ij}$, e o resultado de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). O cálculo é rápido e mostra de forma direta onde as sombras se cruzam, porém a imagem resultante é borrada, pelo mesmo motivo já discutido para a retroprojeção sem filtro.
+A retroprojeção linear (\textit{Linear Back Projection}, LBP) é o método mais simples sobre essa formulação. O valor de cada raio é distribuído pelos \textit{pixels} que ele atravessa, proporcionalmente ao comprimento $a_{ij}$, e o resultado de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). O cálculo é rápido e mostra de forma direta onde as sombras se cruzam, porém a imagem resultante é borrada, pelo mesmo motivo já discutido para a retroprojeção sem filtro.
 
 \begin{equation}
     x_j = \frac{\sum_{i} a_{ij} \, p_i}{\sum_{i} a_{ij}}
     \label{eq:lbp}
 \end{equation}
-
-\subsubsection{Técnica algébrica de reconstrução simultânea}
-
-O método algébrico procura os valores dos \textit{pixels} que satisfazem o sistema $p = Ax$. Como o sistema costuma ter mais incógnitas que equações e contém ruído, a solução é obtida de forma iterativa. Na técnica algébrica de reconstrução (\textit{Algebraic Reconstruction Technique}, ART), a imagem é corrigida raio a raio. Na técnica simultânea (\textit{Simultaneous Algebraic Reconstruction Technique}, SART), proposta por \citeonline{andersen_1984_sart}, as correções de todos os raios são calculadas e aplicadas de uma só vez, o que reduz o ruído da reconstrução. A \hyperref[eq:sart]{Equação \ref{eq:sart}} apresenta uma iteração do método, onde $k$ é o número da iteração e $\lambda$ é um fator de relaxação que controla o tamanho de cada correção.
-
-\begin{equation}
-    x_j^{(k+1)} = x_j^{(k)} + \frac{\lambda}{\sum_{i} a_{ij}} \sum_{i} a_{ij} \, \frac{p_i - \sum_{n} a_{in} \, x_n^{(k)}}{\sum_{n} a_{in}}
-    \label{eq:sart}
-\end{equation}
-
-Para que a soma da \hyperref[eq:sistema_algebrico]{Equação \ref{eq:sistema_algebrico}} tenha sentido físico, a projeção deve crescer de forma linear com o material atravessado. Pela lei de Beer-Lambert (\hyperref[eq:beer_lambert_xy]{Equação \ref{eq:beer_lambert_xy}}), isso ocorre com o logaritmo da fração de luz transmitida, $p_i = -\ln(I/I_0)$, e não com a fração em si. Nesse caso, os valores $x_j$ representam o coeficiente de atenuação $\mu$ de cada \textit{pixel}.
-
-\subsubsection{Reconstrução por silhueta}
-
-Quando o objeto é opaco, cada raio é praticamente bloqueado ou livre. Um raio que chega livre ao receptor indica que nenhum ponto do seu caminho pertence ao objeto. Ao apagar todos os \textit{pixels} atravessados por raios livres, o que resta é uma região que certamente contém o objeto, conhecida como casco visual (\textit{visual hull}) \cite{laurentini_1994_visual}. O casco visual é sempre maior ou igual ao objeto real, e uma concavidade só pode ser recuperada se algum raio conseguir passar por ela. Concavidades que nenhum raio alcança ficam preenchidas na reconstrução.
 
 \subsubsection{Seleção de modelos pelo critério BIC}
 
@@ -447,7 +432,7 @@ Para estimar a forma do objeto, diferentes modelos geométricos podem ser ajusta
     \label{eq:bic}
 \end{equation}
 
-O modelo escolhido é o de menor BIC. Segundo \citeonline{kass_1995_bayes}, uma diferença de BIC acima de 10 entre dois modelos é considerada evidência muito forte a favor do modelo de menor valor.
+O modelo escolhido é o de menor BIC.
 \end{revisao}
 
 
@@ -459,7 +444,7 @@ O projeto “\textit{Tomography in School}” (\textit{Science on Stage Europe})
 A tese de Vendruscolo \cite{vendruscolo2016} apresenta o desenvolvimento de um tomógrafo óptico operando na faixa do infravermelho próximo (NIR) para a análise de escoamentos multifásicos. Embora o foco seja industrial, o arranjo com múltiplos emissores e sensores ao redor da amostra é conceitualmente semelhante ao utilizado neste trabalho. No entanto, o sistema de Vendruscolo emprega equipamentos eletrônicos de maior desempenho, capazes de operar em altas frequências de amostragem, o que aumenta a complexidade e o custo da implementação. Um ponto de diferenciação importante é o método de emissão: enquanto o tomógrafo NIR utiliza fontes discretas controladas individualmente, o protótipo aqui apresentado faz uso de LEDs endereçáveis RGB, que permitem modulação de cor, intensidade e sequência de ativação de forma simplificada, mantendo o sistema de baixo custo e mais adequado ao contexto educacional.
 
 \begin{revisao}
-\citeonline{rahim_2004_optical} desenvolveram um sistema de tomografia óptica para a medição de processos industriais utilizando LEDs como fonte de luz e fotodiodos de silício como receptores, com o objetivo de mostrar que sensores ópticos de baixo custo são suficientes para monitorar materiais em escoamento. Em trabalho posterior, \citeonline{rahim_2008_fan} empregaram a projeção em leque com fibras ópticas, em que um emissor ilumina vários receptores de uma vez, o mesmo princípio adotado neste trabalho. Na tomografia de processos, a reconstrução costuma ser feita pela retroprojeção linear, que também é um dos métodos aqui implementados. A diferença está na finalidade: os trabalhos de Rahim priorizam a velocidade de aquisição para acompanhar processos industriais, enquanto este trabalho prioriza a visualização de cada etapa da reconstrução para o ensino.
+\citeonline{rahim_2004_optical} desenvolveram um sistema de tomografia óptica para a medição de processos industriais utilizando LEDs como fonte de luz e fotodiodos de silício como receptores, com o objetivo de mostrar que sensores ópticos de baixo custo são suficientes para monitorar materiais em escoamento. Em trabalho posterior, \citeonline{rahim_2008_fan} empregaram a projeção em leque com fibras ópticas, em que um emissor ilumina vários receptores de uma vez, o mesmo princípio adotado neste trabalho. Na tomografia de processos, a reconstrução costuma ser feita pela retroprojeção linear, que também é o método adotado neste trabalho. A diferença está na finalidade: os trabalhos de Rahim priorizam a velocidade de aquisição para acompanhar processos industriais, enquanto este trabalho prioriza a visualização de cada etapa da reconstrução para o ensino.
 
 O projeto \textit{Kitchen-Based Light Tomography} \cite{larsson_2023_kitchen} propõe um kit de tomografia com luz visível, de baixo custo e código aberto, montado com uma câmera comum, lanternas de LED e uma tela de papel como detector, controlados por um Raspberry Pi. O objetivo é semelhante ao deste trabalho: permitir que estudantes e pesquisadores pratiquem os conceitos da tomografia antes de utilizarem equipamentos de raios-X, de custo muito mais elevado. Entretanto, assim como no projeto \textit{Tomography in School}, as projeções são obtidas pela rotação da amostra em uma base motorizada, enquanto o protótipo aqui proposto mantém a amostra parada e varia apenas o emissor aceso.
 \end{revisao}
