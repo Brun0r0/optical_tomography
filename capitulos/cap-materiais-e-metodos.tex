@@ -71,7 +71,7 @@ A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mos
     \caption{Trecho da fita de LED endereçável WS2812B}
     \includegraphics[width=0.6\linewidth]{figuras/componentes/led_enderecavel.jpeg}
     \label{fig:led_enderecavel_foto}
-    \fonte{\pendente{confirmar fonte: autoria própria ou referência}}
+    \fonte{Autoria própria}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Trecho da fita de LED endereçável WS2812B}
 \end{figure}
 
@@ -99,17 +99,6 @@ Produzido pela empresa Vishay, este sensor analógico de luz oferece alta sensib
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fotodiodo PIN modelo BPW34 (a) aspecto visual 3D (b) diagrama parte superior}
 \end{figure}
 
-A \hyperref[fig:bpw34_foto]{Figura \ref{fig:bpw34_foto}} apresenta o aspecto real do componente.
-
-\begin{figure}[!htb]
-    \centering
-    \caption{Fotodiodo BPW34}
-    \includegraphics[width=0.2\linewidth]{figuras/componentes/bpw34_foto.png}
-    \label{fig:bpw34_foto}
-    \fonte{\pendente{confirmar fonte; imagem com baixa resolução (161$\times$131 px), substituir por foto própria se possível}}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fotodiodo BPW34}
-\end{figure}
-
 Informações importantes para a escolha do fotossensor incluem a faixa espectral de operação e o ângulo de captação. O BPW34 responde de $\lambda_{min} = 430$~nm até $\lambda_{max} = 1100$~nm, ou seja, atua tanto no espectro da luz visível quanto em parte do infravermelho próximo, com ângulo de meia sensibilidade de $\pm 65^\circ$ \cite{vishay2023}. A \hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}} apresenta a sensibilidade espectral relativa no espectro de atuação.
 
 \begin{figure}[!htb]
@@ -123,7 +112,7 @@ Informações importantes para a escolha do fotossensor incluem a faixa espectra
 
 \subsubsection{Amplificador operacional LM324}
 
-O LM324 é um circuito integrado com quatro amplificadores operacionais independentes, projetado para operar com fonte de alimentação simples, em uma faixa de 3~V a 32~V. A faixa de tensão de modo comum na entrada inclui o terra, e a saída pode variar de \revisar{aproximadamente} 0~V até aproximadamente $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}. O componente possui 14 pinos: 12 destinados aos quatro amplificadores, um para a alimentação positiva ($V_{CC}$) e um para o terra (GND), conforme o esquema da \hyperref[fig:pinos_lm324]{Figura \ref{fig:pinos_lm324}}. \revisar{Na figura, as entradas invertida e não-invertida correspondem às entradas inversora e não inversora, e o pino 11, indicado como alimentação negativa, é ligado ao terra, já que o circuito utiliza alimentação simples.}
+O LM324 é um circuito integrado com quatro amplificadores operacionais independentes, projetado para operar com fonte de alimentação simples, em uma faixa de 3~V a 32~V. A faixa de tensão de modo comum na entrada inclui o terra, e a saída pode variar de \revisar{aproximadamente} 0~V até aproximadamente $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}. O componente possui 14 pinos: 12 destinados aos quatro amplificadores, um para a alimentação positiva ($V_{CC}$) e um para o terra (GND), conforme o esquema da \hyperref[fig:pinos_lm324]{Figura \ref{fig:pinos_lm324}}.
 
 Cada fotodiodo utiliza um único amplificador operacional, configurado como amplificador de transimpedância (\hyperref[subsec:eletronica]{Seção \ref{subsec:eletronica}}). Dessa forma, os 16 canais são atendidos por quatro circuitos integrados LM324.
 
@@ -135,6 +124,8 @@ Cada fotodiodo utiliza um único amplificador operacional, configurado como ampl
     \fonte{\revisar{Adaptado de} \citeonline{PHILIPS_SEMICONDUCTORS_1995}}
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Esquema de pinos do amplificador operacional LM324}
 \end{figure}
+
+\newpage
 
 \subsubsection{Microcontrolador ESP32-S3}
 
@@ -157,13 +148,31 @@ A placa utilizada segue a disposição de pinos da placa de referência ESP32-S3
 A ordem dos GPIOs não segue a numeração dos fotodiodos. Essa associação fica registrada no \textit{firmware}, que informa ao \textit{software} a ordem utilizada.
 \end{revisao}
 
+\newpage
+
 \subsection{Estrutura mecânica}
 
 A estrutura que sustenta os LEDs, os fotodiodos e a eletrônica é confeccionada em impressora 3D com filamento PLA (ácido polilático). Como a estrutura não está sujeita a cargas ou temperaturas elevadas, esse material é adequado ao protótipo. Para reduzir reflexões de luz no interior do anel, que alterariam as leituras dos fotodiodos, foi selecionado filamento preto fosco.
 
 \subsection{Software e ferramentas}
 
-\revisar{O \textit{firmware} é desenvolvido no Visual Studio Code com a extensão PlatformIO, que gerencia a compilação, a gravação na placa e as bibliotecas, utilizando o \textit{framework} Arduino para ESP32 e a biblioteca FastLED, para o controle da fita de LEDs. O \textit{software} do computador também é desenvolvido no Visual Studio Code, em Python 3.12, com as bibliotecas NumPy, para os cálculos matriciais da reconstrução; SciPy, para o ajuste das formas geométricas; PySide6, para a interface gráfica; pyqtgraph, para a exibição do sinograma e das imagens em tempo real; e pySerial, para a comunicação serial com o microcontrolador.} O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
+O \textit{firmware} é desenvolvido no Visual Studio Code com a extensão PlatformIO, que gerencia a compilação, a gravação na placa e as bibliotecas, utilizando o \textit{framework} Arduino para ESP32 e a biblioteca FastLED, para o controle da fita de LEDs. O \textit{software} do computador também é desenvolvido no Visual Studio Code, em Python 3.12, com as bibliotecas:
+
+\begin{itemize}
+
+\item NumPy: Realizar cálculos matriciais da reconstrução.
+
+\item SciPy: Ajustar formas geométricas.
+
+\item PySide6: Construir a interface gráfica.
+
+\item pyqtgraph: Exibição do sinograma e das imagens em tempo real.
+
+\item pySerial: Comunicação serial com o microcontrolador.
+
+\end{itemize}
+
+O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
 
 \section{Montagem do sistema}\label{sec:montagem}
 
@@ -173,18 +182,7 @@ A montagem do sistema compreende os elementos físicos do projeto. Na parte mec�
 
 \subsection{Mecânica}\label{subsec:mecanica}
 
-A primeira versão da estrutura, apresentada na proposta deste trabalho (\hyperref[fig:estrutura_antiga]{Figura \ref{fig:estrutura_antiga}}), posicionava o anel na horizontal. Na versão atual, a estrutura foi remodelada para se aproximar visualmente de um tomógrafo real e para acomodar a eletrônica na própria base.
-
-\begin{figure}[!htb]
-    \centering
-    \caption{Primeira versão da estrutura do tomógrafo (proposta)}
-    \includegraphics[width=0.6\linewidth]{figuras/estrutura/tomografo_estrutura_old.png}
-    \label{fig:estrutura_antiga}
-    \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Primeira versão da estrutura do tomógrafo (proposta)}
-\end{figure}
-
-O tomógrafo computadorizado possui uma estrutura visual característica: um anel (\textit{gantry}) por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
+O tomógrafo computadorizado possui uma estrutura visual característica: um anel por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
 
 O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
 
@@ -217,14 +215,16 @@ Para ocultar a fiação e a eletrônica, foram modeladas duas tampas que se enca
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modelo estrutural do tomógrafo com as tampas}
 \end{figure}
 
-A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel e a eletrônica instalada na base.
+A \hyperref[fig:prototipo_montado]{Figura \ref{fig:prototipo_montado}} apresenta o protótipo impresso, ainda sem as tampas, com os LEDs e fotodiodos fixados no anel e para acomodar com proximidade dos dispositivos emissores e receptores, foi estabelecido utilizar a parte inferior para a placa que detêm os quatro amplificadores e a ESP32-S3.
+
+\newpage
 
 \begin{figure}[!htb]
     \centering
     \caption{Protótipo impresso sem as tampas (a) vista em perspectiva (b) vista frontal}
     \begin{tabular}{cc}
-        \includegraphics[width=0.42\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios.png} &
-        \includegraphics[width=0.42\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios_2.png} \\
+        \includegraphics[width=0.36\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios.png} &
+        \includegraphics[width=0.40\linewidth]{figuras/prototipo/prototipo_sem_tampas_com_fios_2.png} \\
         (a) & (b)
     \end{tabular}
     \label{fig:prototipo_montado}
@@ -240,8 +240,8 @@ Com as tampas instaladas, a fiação e a eletrônica ficam ocultas, e apenas os 
     \centering
     \caption{Protótipo montado com as tampas (a) vista frontal (b) vista traseira}
     \begin{tabular}{cc}
-        \includegraphics[width=0.42\linewidth]{figuras/estrutura/tomografo_real_frente_montado.png} &
-        \includegraphics[width=0.42\linewidth]{figuras/estrutura/tomografo_real_montado_2.png} \\
+        \includegraphics[width=0.36\linewidth]{figuras/estrutura/tomografo_real_frente_montado.png} &
+        \includegraphics[width=0.36\linewidth]{figuras/estrutura/tomografo_real_montado_2.png} \\
         (a) & (b)
     \end{tabular}
     \label{fig:prototipo_real}
@@ -303,7 +303,7 @@ Na fase de proposta deste trabalho, foram realizados testes para validar a combi
 
 \revisar{Os testes foram repetidos na montagem atual, com um único estágio de transimpedância e o LM324 alimentado em 3,3~V. Entre o escuro total e a iluminação de um LED a 10~cm de distância, com a intensidade máxima da fita, obteve-se uma margem de 1,3~V. Esse valor corresponde a cerca de 39\% da alimentação de 3,3~V, ou a cerca de 72\% da faixa útil de 1,8~V do LM324. Mesmo com essa redução de resolução em relação à montagem anterior, a troca de amplificador foi mantida, pois dispensa a alimentação negativa e resulta em leituras com menos ruído.}
 
-Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente.
+Durante esses testes também se observou que, sob iluminação artificial alimentada pela rede elétrica, o sinal dos fotodiodos apresenta uma componente de 120~Hz. Por esse motivo, o protótipo é utilizado em ambiente com pouca luz e o procedimento de calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}) desconta a contribuição da luz ambiente. Somado a isso, é importante destacar que ao utilizar o tomógrafo em ambientes com luz ambiente mais forte que o comum, se aproveita pouco da resolução disponível.
 
 \section{Procedimento de aquisição dos dados}\label{sec:aquisicao}
 
@@ -313,6 +313,8 @@ Esta etapa descreve como o microcontrolador obtém os dados de um corte. É nece
 
 \begin{revisao}
 A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} apresenta a sequência de operações executada pelo \textit{firmware} para a coleta de uma varredura completa, isto é, de um sinograma.
+
+\newpage
 
 \begin{figure}[!htb]
     \centering
@@ -370,15 +372,17 @@ Com esses tempos, cada LED ocupa cerca de 54~ms, e uma varredura completa dos 16
 \begin{revisao}
 A calibração minimiza o efeito da luz ambiente e das diferenças entre os canais. Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a distância, o ângulo entre eles e a sensibilidade do próprio canal. Por esse motivo, a calibração não é feita por canal, mas por raio: para cada par LED-fotodiodo, o sistema guarda o sinal obtido com o anel vazio.
 
-Antes da tomografia, o usuário realiza a calibração sem objeto no anel, com 8 varreduras por padrão. Em cada varredura, o sinal de cada raio é a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz que não é originada pelos emissores. A referência de cada raio é a mediana dessas diferenças entre as varreduras, e a variação entre elas é guardada como uma estimativa do ruído daquele raio. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra as duas leituras em um tomógrafo simplificado de 4$\times$4.
+Antes da tomografia, o usuário realiza a calibração sem objeto no anel, com 8 varreduras por padrão. Em cada varredura, o sinal de cada raio é a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz que não é originada pelos emissores. A referência de cada raio é a mediana dessas diferenças entre as varreduras, e a variação entre elas é guardada como uma estimativa do ruído daquele raio. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado, com 4 LEDs e 4 fotodiodos. Com o LED 1 aceso, cada fotodiodo registra a luz recebida (a); com todos os LEDs apagados, registra apenas o escuro (b). A diferença entre as duas leituras é a referência de cada raio, e o procedimento se repete para cada LED até completar a matriz de referência (c). Os fotodiodos vizinhos ao LED aceso não recebem luz direta e são tratados como pontos cegos.
+
+\newpage
 
 \begin{figure}[!h]
     \centering
-    \caption{Modo de calibração de sensores com LEDs (a) ligados (b) desligados}
-    \includegraphics[width=0.8\linewidth]{figuras/eletronica/calibracao.png}
+    \caption{Calibração por raio em um tomógrafo simplificado (a) LED 1 aceso (b) LEDs apagados (c) referência de cada raio}
+    \includegraphics[width=\linewidth]{figuras/eletronica/calibracao_raios.png}
     \label{fig:calib_fotodiodos}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Modo de calibração de sensores com LEDs (a) ligados (b) desligados}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Calibração por raio em um tomógrafo simplificado (a) LED 1 aceso (b) LEDs apagados (c) referência de cada raio}
 \end{figure}
 
 Durante a tomografia, o mesmo cálculo é feito com o objeto no anel, e a fração de luz que atravessa cada raio, chamada transmitância ($T$), é dada pela \hyperref[eq:transmitancia_calib]{Equação \ref{eq:transmitancia_calib}}.
@@ -424,9 +428,20 @@ O processamento computacional mais intenso é realizado no computador, e não no
 \begin{revisao}
 A proposta deste trabalho previa a reconstrução por retroprojeção filtrada, apresentada na \hyperref[cap:referencial]{fundamentação teórica}. Com apenas 16 projeções em leque e raios que não são igualmente espaçados, optou-se pela retroprojeção linear, que trabalha diretamente com a geometria real do anel.
 
-O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$ e o fotodiodo $k$, deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
+O primeiro passo é o modelo do anel. O LED $k$ está na posição angular $-90^\circ + 22{,}5^\circ\,(k-1)$, ou seja, o LED 1 fica na parte inferior do anel ($-90^\circ$) e a numeração segue no sentido anti-horário, e o fotodiodo $k$ fica deslocado de $11{,}25^\circ$, entre os LEDs $k$ e $k+1$, todos sobre uma circunferência de 37,5~mm de raio. Como o LED e o fotodiodo não são pontuais, cada raio é tratado como um feixe com largura, representado por 5 sub-raios que ligam a região emissora do LED (3~mm) à área sensível do fotodiodo (2,7~mm). A região do anel é dividida em uma grade de $n \times n$ \textit{pixels}, de 32$\times$32 por padrão (\textit{pixels} de aproximadamente 2,3~mm), com opções de 16 a 48 \textit{pixels} por lado. A partir desse modelo, o \textit{software} calcula a matriz do sistema ($A$), com 256 linhas (uma por raio) e uma coluna por \textit{pixel}, em que cada elemento é o comprimento médio do raio dentro do \textit{pixel}. Essa matriz relaciona a imagem às medições. Uma consequência dessa geometria é que nenhum raio passa a menos de cerca de 3,7~mm do centro do anel, o que limita os detalhes que podem ser vistos nessa região.
 
 Na retroprojeção linear (\textit{Linear Back Projection} -- LBP), a sombra ($1 - T$) de cada raio é distribuída de volta sobre os \textit{pixels} que ele atravessa, de acordo com a matriz $A$, e o valor de cada \textit{pixel} é dividido pela soma dos pesos que ele recebeu (\hyperref[eq:lbp]{Equação \ref{eq:lbp}}). A imagem resultante é borrada, mas mostra de forma direta onde as sombras dos LEDs se cruzam, que é a região ocupada pelo objeto. Na interface, a imagem pode ser formada LED a LED, o que permite acompanhar a contribuição de cada projeção. O código do projeto também contém, fora da interface, outros métodos de reconstrução, cuja avaliação fica como trabalho futuro.
+
+A \hyperref[fig:esquema_reconstrucao]{Figura \ref{fig:esquema_reconstrucao}} resume essas etapas com um objeto simulado de 20~mm: (a) o anel, com a numeração dos LEDs e a grade de \textit{pixels} (representada com 16$\times$16 para facilitar a visualização); (b) os raios do LED 1, em vermelho os bloqueados pelo objeto; (c) a retroprojeção apenas do LED 1, em que a sombra de cada raio bloqueado se espalha por todo o seu caminho; e (d) a retroprojeção dos 16 LEDs, em que as sombras se cruzam sobre o objeto, com a forma ajustada em azul-claro.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Etapas da reconstrução (a) anel e grade de \textit{pixels} (b) raios do LED 1 (c) retroprojeção do LED 1 (d) retroprojeção dos 16 LEDs}
+    \includegraphics[width=\linewidth]{figuras/software/esquema_reconstrucao.png}
+    \label{fig:esquema_reconstrucao}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Etapas da reconstrução (a) anel e grade de \textit{pixels} (b) raios do LED 1 (c) retroprojeção do LED 1 (d) retroprojeção dos 16 LEDs}
+\end{figure}
 
 Além da imagem, o \textit{software} estima a forma do objeto. Para isso, ajusta às transmitâncias medidas os modelos de círculo, quadrado, retângulo, elipse e triângulo, com posição, tamanho, rotação e opacidade livres, e escolhe o modelo pelo critério de informação bayesiano (\textit{Bayesian Information Criterion} -- BIC), que penaliza os modelos com mais parâmetros. Como um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas com poucos raios, o círculo é preferido, a menos que outra forma o supere com folga. Se um fotodiodo não concorda com nenhuma forma, ele é ignorado naquela medida e destacado em laranja na interface. Quando os raios que atravessam o anel sem perder luz dividem a região ocupada em mais de uma parte, o \textit{software} indica, no lugar da forma, o número de objetos detectados. Por fim, o resultado é apresentado em uma frase, como ``Objeto redondo de $\sim$41~mm, no centro''.
 
@@ -498,7 +513,17 @@ A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interfac
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Calibração da interface}
 \end{figure}
 
-Na \hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}: (1) critérios da máscara: fotodiodos cegos de cada lado do LED, sinal mínimo e variação máxima entre varreduras; (2) botão para incluir de volta os fotodiodos excluídos manualmente; (3) resumo dos raios válidos e dos motivos de exclusão; (4) tabela com a situação de cada fotodiodo, o GPIO correspondente e o número de raios válidos; (5) matriz da calibração, com a diferença entre aceso e escuro de cada raio (linha = LED, coluna = fotodiodo).
+A numeração da aba calibração na \hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}} indica: 
+
+\begin{enumerate}
+
+\item critérios da máscara: fotodiodos cegos de cada lado do LED, sinal mínimo e variação máxima entre varreduras;
+\item botão para incluir de volta os fotodiodos excluídos manualmente;
+\item resumo dos raios válidos e dos motivos de exclusão;
+\item tabela com a situação de cada fotodiodo, o GPIO correspondente e o número de raios válidos;
+\item matriz da calibração, com a diferença entre aceso e escuro de cada raio (linha = LED, coluna = fotodiodo).
+
+\end{enumerate}
 
 A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) repete a calibração e a tomografia em uma lista de cores e compara quanta luz de cada cor atravessa o objeto. No exemplo, um objeto simulado de celofane vermelho deixa passar a maior parte da luz vermelha e quase nada da azul.
 
@@ -520,7 +545,17 @@ A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) r
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Cores da interface, com um objeto simulado de celofane vermelho}
 \end{figure}
 
-Na \hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}: (1) seletor de cor, com cores prontas ou definidas por valores RGB; (2) lista de cores do ensaio; (3) botões de calibração e de tomografia em todas as cores da lista; (4) conclusão do ensaio, indicando a cor que mais e a que menos atravessa o objeto; (5) sinal de cada fotodiodo na calibração em cada cor, que mostra o menor sinal do azul, de acordo com a sensibilidade do BPW34. Abaixo desse gráfico, um segundo gráfico apresenta a transmitância média do objeto em cada cor.
+A numeração da aba Cores na \hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}} indica:
+
+\begin{enumerate}
+
+\item seletor de cor, com cores prontas ou definidas por valores RGB;
+\item lista de cores do ensaio;
+\item botões de calibração e de tomografia em todas as cores da lista;
+\item conclusão do ensaio, indicando a cor que mais e a que menos atravessa o objeto;
+\item sinal de cada fotodiodo na calibração em cada cor, que mostra o menor sinal do azul, de acordo com a sensibilidade do BPW34. Abaixo desse gráfico, um segundo gráfico apresenta a transmitância média do objeto em cada cor.
+
+\end{enumerate}
 
 A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}) permite montar objetos virtuais e realizar a tomografia sem o protótipo, o que facilita o uso em sala de aula e a comparação entre o resultado esperado e o obtido.
 
@@ -543,7 +578,20 @@ A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_si
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Simulador da interface, com um quadrado virtual fora do centro}
 \end{figure}
 
-Na \hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}: (1) opção de utilizar os defeitos e o ruído medidos na placa real; (2) parâmetros do objeto: forma, posição, tamanho, rotação, opacidade e filtro de cor; (3) botões para colocar o objeto no anel ou esvaziá-lo; (4) lista dos objetos no anel; (5) objeto virtual desenhado no anel (em cinza), com o contorno ajustado pelo \textit{software}; (6) resultado obtido, que pode ser comparado com o objeto montado. A aba Registro, não mostrada, guarda o histórico de mensagens da sessão, como os avisos de calibração e os detalhes de cada ajuste.
+A numeração da aba Simulador na \hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}} indica:
+
+\begin{enumerate}
+
+\item opção de utilizar os defeitos e o ruído medidos na placa real;
+\item parâmetros do objeto: forma, posição, tamanho, rotação, opacidade e filtro de cor;
+\item botões para colocar o objeto no anel ou esvaziá-lo;
+\item lista dos objetos no anel;
+\item objeto virtual desenhado no anel (em cinza), com o contorno ajustado pelo \textit{software};
+\item resultado obtido, que pode ser comparado com o objeto montado.
+
+\end{enumerate}
+
+A aba Registro, não mostrada, guarda o histórico de mensagens da sessão, como os avisos de calibração e os detalhes de cada ajuste.
 \end{revisao}
 
 \section{Protocolo de ensaios}\label{sec:protocolo_ensaios}
