@@ -12,7 +12,7 @@
 
 \newpage
 \begin{revisao}
-A \hyperref[tab:custos]{Tabela \ref{tab:custos}} apresenta os materiais utilizados na montagem do protótipo, com as quantidades e os preços pagos.
+A \hyperref[tab:custos]{Tabela \ref{tab:custos}} apresenta os materiais utilizados na montagem do protótipo. Como vários componentes são vendidos em pacotes, o preço unitário foi calculado a partir do preço do pacote, e o total considera apenas a quantidade utilizada. Os fotodiodos BPW34 foram cedidos por um professor, e por isso foi considerado o seu preço de mercado. Para o filamento PLA, foram considerados os 250~g utilizados na impressão da versão final da estrutura e das tampas, de um rolo de 1~kg; as versões anteriores, impressas até se chegar ao modelo final, consumiram cerca de metade do rolo e não estão incluídas.
 
 \begin{table}[!htb]
 \centering
@@ -21,16 +21,18 @@ A \hyperref[tab:custos]{Tabela \ref{tab:custos}} apresenta os materiais utilizad
 \begin{tabular}{p{7.2cm}ccc}
 \toprule
 Material & Quantidade & Preço unitário (R\$) & Total (R\$) \\ \midrule
-Placa de desenvolvimento ESP32-S3-DevKitC-1 (N16R8) & 1 & \pendente{} & \pendente{} \\
-Fita de LEDs WS2812B (segmento com 16 LEDs) & 1 & \pendente{} & \pendente{} \\
-Fotodiodo BPW34 & 16 & \pendente{} & \pendente{} \\
-Amplificador operacional LM324 & 4 & \pendente{} & \pendente{} \\
-Resistor de 1~M$\Omega$ & 16 & \pendente{} & \pendente{} \\
-Capacitor de 22~pF & 16 & \pendente{} & \pendente{} \\
-Filamento PLA (estrutura e tampas) & \pendente{} & \pendente{} & \pendente{} \\
-Placa, fios e conectores & \pendente{} & \pendente{} & \pendente{} \\
-Cabo USB & 1 & \pendente{} & \pendente{} \\ \midrule
-\multicolumn{3}{l}{\textbf{Total}} & \pendente{} \\ \bottomrule
+Placa de desenvolvimento ESP32-S3-DevKitC-1 (N16R8) & 1 & 78,90 & 78,90 \\
+LED endereçável WS2812B (fita, pacote com 30 por R\$ 16,64) & 16 & 0,55 & 8,80 \\
+Fotodiodo BPW34 (preço de mercado) & 16 & 11,48 & 183,68 \\
+Amplificador operacional LM324 (pacote com 10 por R\$ 29,80) & 4 & 2,98 & 11,92 \\
+Resistor de 1~M$\Omega$ (pacote com 20 por R\$ 1,00) & 16 & 0,05 & 0,80 \\
+Capacitor de 22~pF (pacote com 100 por R\$ 19,00) & 16 & 0,19 & 3,04 \\
+Filamento PLA (estrutura e tampas; rolo de 1~kg por R\$ 166,65) & 250~g & 166,65/kg & 41,66 \\
+Placa de circuito & 2 & 1,29 & 2,58 \\
+Conector de 8 pinos (2 macho e 2 fêmea) & 4 & 0,50 & 2,00 \\
+Fios & -- & -- & 2,00 \\
+Cabo USB & 1 & 19,00 & 19,00 \\ \midrule
+\multicolumn{3}{l}{\textbf{Total}} & \textbf{354,38} \\ \bottomrule
 \end{tabular}
 \label{tab:custos}
 \fonte{Autoria própria}
