@@ -1742,7 +1742,7 @@ FUNCTION {article}
   publisher "publisher" bibinfo.check output
   address "address" bibinfo.check output
   format.volume output "," * write
-  format.number output "," * write
+  number empty$ 'skip$ { format.number output "," * write } if$
   format.pages output "," * write
   non.iso.date 
   format.issn output new.block

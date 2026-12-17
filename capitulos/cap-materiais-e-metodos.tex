@@ -5,7 +5,7 @@ Este capítulo descreve o desenvolvimento do tomógrafo computadorizado óptico 
 
 \section{Visão geral do sistema}\label{sec:visao_geral}
 
-O tomógrafo é composto pela integração de três partes: o \textit{hardware}, responsável pela emissão e captação física da luz; o \textit{firmware}, executado no microcontrolador; e o \textit{software}, executado em um computador externo, responsável pela interpretação dos dados e pela reconstrução das imagens.
+O tomógrafo é composto pela integração de três partes: o \textit{hardware}, responsável pela emissão e captação física da luz, o \textit{firmware}, executado no microcontrolador e o \textit{software}, executado em um computador externo, responsável pela interpretação dos dados e pela reconstrução das imagens.
 
 \begin{itemize}
     \item \textit{Hardware}: anel com 16 emissores (LEDs endereçáveis) e 16 receptores (fotodiodos) intercalados, e uma placa com 16 amplificadores de transimpedância que convertem a corrente dos fotodiodos em tensão para as entradas analógicas do microcontrolador.
@@ -66,9 +66,9 @@ Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA
 \end{table}
 
 \begin{revisao}
-São utilizados 16 LEDs, acionados um por vez. \revisar{Por padrão a emissão é de luz branca (os três emissores ligados), mas a cor é configurável pelo usuário com valores RGB, com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}. Uma cor isolada reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. Essa redução não é igual para todas as cores: além da intensidade de cada emissor ser diferente, a sensibilidade do fotodiodo BPW34 cresce com o comprimento de onda até as proximidades de 900~nm (\hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}}), de modo que o azul produz o menor sinal e o vermelho, o maior. Por esse motivo, cada cor possui a sua própria calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}), e a comparação entre cores é uma das ferramentas educativas do \textit{software}, que permite observar como materiais coloridos ou translúcidos absorvem cada faixa do espectro de forma diferente.}
+São utilizados 16 LEDs, acionados um por vez. Por padrão, a emissão é de luz branca (os três emissores ligados), mas a cor é configurável pelo usuário, com valores RGB, com base na \hyperref[tab:cores]{Tabela \ref{tab:cores}}. Uma cor isolada reduz a intensidade luminosa e, consequentemente, a diferença entre as leituras com e sem obstrução. Essa redução não é igual para todas as cores: além da intensidade de cada emissor ser diferente, a sensibilidade do fotodiodo BPW34 cresce com o comprimento de onda até as proximidades de 900~nm (\hyperref[fig:bpw34_grafico]{Figura \ref{fig:bpw34_grafico}}), de modo que o azul produz o menor sinal e o vermelho, o maior. Por esse motivo, cada cor possui a sua própria calibração (\hyperref[subsec:calibracao]{Seção \ref{subsec:calibracao}}), e a comparação entre cores é uma das ferramentas educativas do \textit{software}, que permite observar como materiais coloridos ou translúcidos absorvem cada faixa do espectro de forma diferente.
 
-O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu s$), suficiente para o uso didático. Além disso, cada LED espalha a luz em um ângulo amplo, o que permite que os receptores posicionados nas laterais também recebam luz.
+O tempo de acendimento dos emissores está na faixa de microssegundos ($\mu$s), suficiente para o uso didático. Além disso, cada LED espalha a luz em um ângulo amplo, o que permite que os receptores posicionados nas laterais também recebam luz.
 
 A \hyperref[fig:led_enderecavel_foto]{Figura \ref{fig:led_enderecavel_foto}} mostra um trecho da fita utilizada, com a indicação dos terminais de alimentação (+5V e GND), de entrada (DIn) e de saída (DO) de dados.
 
@@ -182,6 +182,8 @@ O \textit{firmware} é desenvolvido no Visual Studio Code com a extensão Platfo
 
 \end{itemize}
 
+O código-fonte do \textit{firmware} e do \textit{software}, assim como os modelos da estrutura, estão disponíveis no repositório descrito no \hyperref[ap:apendiceb]{Apêndice \ref{ap:apendiceb}}.
+
 O desenvolvimento foi realizado em um computador com processador Intel Core i5 de 10ª geração, placa de vídeo AMD Radeon RX 5500 XT e 16~GB de memória RAM.
 \end{revisao}
 
@@ -196,7 +198,7 @@ A montagem do sistema compreende os elementos físicos do projeto. Na parte mec�
 \begin{revisao}
 O tomógrafo computadorizado possui uma estrutura visual característica: um anel por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
 
-O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
+O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A disposição em anel mantém todos os emissores e receptores à mesma distância do centro, de modo que cada LED observa o objeto sob a mesma geometria, apenas girada, como nos tomógrafos de feixe em leque. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
 \end{revisao}
 
 \begin{figure}[H]
@@ -266,7 +268,7 @@ Com as tampas instaladas, a fiação e a eletrônica ficam ocultas, e apenas os 
 \subsection{Eletrônica}\label{subsec:eletronica}
 
 \begin{revisao}
-O fotodiodo BPW34 fornece uma corrente muito baixa, de nanoamperes a microamperes, que precisa ser convertida em tensão para ser lida pelo conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo (\hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}).
+O fotodiodo BPW34 fornece uma corrente muito baixa, de nanoamperes a microamperes, que precisa ser convertida em tensão para ser lida pelo conversor analógico-digital. Essa conversão é feita por um amplificador de transimpedância (\textit{Transimpedance Amplifier} -- TIA) para cada fotodiodo (\hyperref[fig:transimpedenacia_esquema]{Figura \ref{fig:transimpedenacia_esquema}}). O esquemático elétrico completo do circuito de aquisição é apresentado no \hyperref[ap:apendicea]{Apêndice \ref{ap:apendicea}}.
 \end{revisao}
 
 \begin{figure}[H]
@@ -286,11 +288,13 @@ A entrada não inversora é ligada ao terra e, pela realimentação negativa, a 
     \label{eq:transimp_formula}
 \end{equation}
 
-Foi utilizado $R_f = 1$~M$\Omega$, que gera 1~V por microampere. Em paralelo, o capacitor $C_f = 22$~pF garante a estabilidade e forma um filtro passa-baixas com frequência de corte $f_c = 1/(2\pi R_f C_f) \approx 7{,}2$~kHz, que atenua ruídos sem limitar a velocidade de aquisição.
+Foi utilizado $R_f = 1$~M$\Omega$, que gera 1~V por microampere. Em paralelo, o capacitor $C_f = 22$~pF garante a estabilidade e forma um filtro passa-baixas com frequência de corte $f_c = 1/(2\pi R_f C_f) \approx 7{,}2$~kHz, que atenua ruídos sem limitar a velocidade de aquisição. Além desse filtro analógico, o ruído é reduzido digitalmente pela média das leituras de cada raio e pela mediana entre varreduras, descritas na \hyperref[sec:aquisicao]{Seção \ref{sec:aquisicao}}.
 
-Os amplificadores são alimentados com 3,3~V pela própria placa do ESP32-S3, o que dispensa fontes adicionais e garante que a saída nunca ultrapasse o limite de entrada do microcontrolador. Como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil fica em aproximadamente 0 a 1,8~V. Essa redução não compromete o objetivo, pois a informação essencial é a fração da luz que chega ao fotodiodo, e não o seu valor absoluto. A montagem da proposta usava dois estágios e um amplificador com alimentação simétrica; o único estágio com o LM324 em 3,3~V dispensa a fonte negativa e resultou em leituras mais estáveis (\hyperref[subsec:testes_preliminares]{Seção \ref{subsec:testes_preliminares}}).
+Os amplificadores são alimentados com 3,3~V pela própria placa do ESP32-S3, o que dispensa fontes adicionais e garante que a saída nunca ultrapasse o limite de entrada do microcontrolador. Como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil fica em aproximadamente 0 a 1,8~V. Essa redução não compromete o objetivo, pois a informação essencial é a fração da luz que chega ao fotodiodo, e não o seu valor absoluto. 
 
-No \textit{firmware}, o conversor é configurado com 12 bits e atenuação de 11~dB, que corresponde a uma faixa de entrada de aproximadamente 0 a 3,1~V \cite{espressif_adc_s3} e cobre com folga a saída dos amplificadores. As leituras já são convertidas em milivolts pela biblioteca do ESP32, com a calibração de fábrica do conversor.
+%A montagem da proposta usava dois estágios e um amplificador com alimentação simétrica; o único estágio com o LM324 em 3,3~V dispensa a fonte negativa e resultou em leituras mais estáveis (\hyperref[subsec:testes_preliminares]{Seção \ref{subsec:testes_preliminares}}).
+
+No \textit{firmware}, o conversor é configurado com 12 bits e atenuação de 11~dB, que corresponde a uma faixa de entrada de aproximadamente 0 a 3,1~V \cite{espressif_adc_s3} e cobre com folga a saída dos amplificadores. A denominação 11~dB segue a documentação do fabricante e se refere à razão entre tensões ($20\log$), e não entre potências. As leituras já são convertidas em milivolts pela biblioteca do ESP32, com a calibração de fábrica do conversor.
 
 % A camada de amplificação de tensão (segundo estágio) prevista no TCC1 foi removida:
 % o próprio amplificador de transimpedância, com Rf = 1 MOhm, já entrega a tensão necessária.
@@ -325,11 +329,11 @@ A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} a
         node distance=0.45cm
     ]
         \node[borda] (ini) {Comando de varredura\\recebido do computador};
-        \node[etapa, below=of ini] (esc) {Apagar todos os LEDs, esperar 30~ms e medir os 16 canais por 20~ms (escuro)};
+        \node[etapa, below=of ini] (esc) {Apagar todos os LEDs, esperar 30~ms e medir os 16 canais por 20~ms (estado escuro)};
         \node[etapa, below=of esc] (k1) {$k = 1$};
         \node[etapa, below=of k1] (acende) {Acender somente o LED $k$ com a cor e o brilho configurados};
         \node[etapa, below=of acende] (espera) {Esperar 30~ms (estabilização)};
-        \node[etapa, below=of espera] (mede) {Medir os 16 canais por 20~ms, em rodízio (aceso)};
+        \node[etapa, below=of espera] (mede) {Medir os 16 canais por 20~ms, em rodízio (estado aceso)};
         \node[etapa, below=of mede] (envia) {Enviar a linha do LED $k$: médias e desvios do aceso e do escuro};
         \node[decisao, below=of envia] (dec) {$k < 16$?};
         \node[borda, below=of dec] (fim) {Apagar os LEDs e\\enviar o fim da varredura};
@@ -350,7 +354,7 @@ A \hyperref[fig:fluxograma_hard_micro]{Figura \ref{fig:fluxograma_hard_micro}} a
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Fluxograma de tarefas entre componentes eletrônicos e microcontrolador}
 \end{figure}
 
-O processo começa com a leitura de escuro, com todos os LEDs apagados, que registra a luz ambiente e o nível de repouso de cada amplificador. Em seguida, cada LED é aceso individualmente, e os 16 fotodiodos são lidos. Para cada LED, o \textit{firmware} envia uma linha com a média e o desvio padrão de cada canal, aceso e no escuro, e, ao final dos 16 LEDs, as 256 medições formam o sinograma do corte. Quando o usuário solicita várias varreduras seguidas, o \textit{software} as combina pela mediana, o que reduz o efeito de leituras isoladas fora do comum. A leitura de escuro também pode ser repetida antes de cada LED, opção útil quando a luz ambiente varia durante a medição.
+O processo começa com a leitura do estado escuro, com todos os LEDs apagados, que registra a luz ambiente e o nível de repouso de cada amplificador. Em seguida, cada LED é aceso individualmente, e os 16 fotodiodos são lidos. Para cada LED, o \textit{firmware} envia uma linha com a média e o desvio padrão de cada canal nos estados aceso e escuro, e, ao final dos 16 LEDs, as 256 medições formam o sinograma do corte. Quando o usuário solicita várias varreduras seguidas, o \textit{software} as combina pela mediana, o que reduz o efeito de leituras isoladas fora do comum. A leitura de escuro também pode ser repetida antes de cada LED, opção útil quando a luz ambiente varia durante a medição.
 \end{revisao}
 
 \subsection{Sincronização}
@@ -371,11 +375,11 @@ Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a di
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Calibração por raio em um tomógrafo simplificado (a) LED 1 aceso (b) LEDs apagados (c) referência de cada raio}
+    \caption{Calibração por raio em um tomógrafo simplificado (a) estado aceso do LED 1 (b) estado escuro (c) referência de cada raio}
     \includegraphics[width=\linewidth]{figuras/eletronica/calibracao_raios.png}
     \label{fig:calib_fotodiodos}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Calibração por raio em um tomógrafo simplificado (a) LED 1 aceso (b) LEDs apagados (c) referência de cada raio}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Calibração por raio em um tomógrafo simplificado (a) estado aceso do LED 1 (b) estado escuro (c) referência de cada raio}
 \end{figure}
 
 Durante a tomografia, o mesmo cálculo é feito com o objeto no anel, e a fração de luz que atravessa cada raio, a transmitância ($T$), é dada pela \hyperref[eq:transmitancia_calib]{Equação \ref{eq:transmitancia_calib}}, em que $V_{aceso}$ e $V_{escuro}$ são as tensões lidas com o LED $i$ aceso e com todos os LEDs apagados, no fotodiodo $j$. O valor de $T$ fica entre 0, quando a luz é bloqueada, e 1, quando o caminho está livre.
@@ -384,6 +388,8 @@ Durante a tomografia, o mesmo cálculo é feito com o objeto no anel, e a fraç�
     T_{ij} = \frac{(V_{aceso} - V_{escuro})_{ij}^{\,objeto}}{(V_{aceso} - V_{escuro})_{ij}^{\,vazio}}
     \label{eq:transmitancia_calib}
 \end{equation}
+
+Como cada raio é normalizado pela sua própria leitura com o anel vazio, a calibração também compensa a emissão não uniforme do LED nos diferentes ângulos e as diferenças de sensibilidade entre os fotodiodos.
 
 A calibração também monta uma máscara de raios válidos. Como os sinais analógicos são sensíveis a interferências, são excluídos:
 
@@ -408,7 +414,7 @@ Os dados são transmitidos por comunicação serial pela porta USB do ESP32-S3, 
     \item \texttt{PARAR}: interromper a operação.
 \end{itemize}
 
-O microcontrolador responde com linhas no formato \texttt{\$TIPO,campos*XX}, inspirado no padrão NMEA dos receptores GPS, em que \texttt{XX} é uma soma de verificação que permite descartar linhas corrompidas. Cada varredura tem uma linha de início, uma linha por LED, com as médias e os desvios do aceso e do escuro em milivolts, e uma linha de fim. O formato em texto foi escolhido por ser legível em um monitor serial, o que facilita o diagnóstico e permite ao estudante acompanhar os valores enviados.
+O microcontrolador responde com linhas no formato \texttt{\$TIPO,campos*XX}, inspirado no padrão NMEA (\textit{National Marine Electronics Association}) dos receptores GPS (\textit{Global Positioning System}), em que \texttt{XX} é uma soma de verificação que permite descartar linhas corrompidas. Cada varredura tem uma linha de início, uma linha por LED, com as médias e os desvios do aceso e do escuro em milivolts, e uma linha de fim. O formato em texto foi escolhido por ser legível em um monitor serial, o que facilita o diagnóstico e permite ao estudante acompanhar os valores enviados.
 \end{revisao}
 
 \section{Processamento dos dados}\label{sec:processamento}
@@ -482,19 +488,19 @@ Os números da \hyperref[fig:interface_principal]{Figura \ref{fig:interface_prin
     \item imagem reconstruída, com a forma ajustada em azul-claro;
     \item frase com o resultado;
     \item abas do painel lateral;
-    \item aba Coleta: varreduras, brilho e cor dos LEDs, tempos de leitura, LEDs utilizados e gravação das medidas;
+    \item aba \textit{Coleta}: varreduras, brilho e cor dos LEDs, tempos de leitura, LEDs utilizados e gravação das medidas;
     \item botões de calibração, tomografia, interrupção e desligamento dos LEDs;
     \item lista das medidas da sessão;
     \item sinograma em leque, preenchido durante a aquisição;
     \item barra de estado, com os detalhes do resultado e o progresso da medição.
 \end{enumerate}
 
-A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}) mostra como a máscara de raios válidos foi montada e permite ajustar os critérios utilizados.
+A aba \textit{Calibração} (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}) mostra como a máscara de raios válidos foi montada e permite ajustar os critérios utilizados.
 
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Aba Calibração da interface}
+    \caption{Aba \textit{Calibração} da interface}
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_calibracao.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
@@ -507,10 +513,10 @@ A aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interfac
     \end{tikzpicture}
     \label{fig:interface_calibracao}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Calibração da interface}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba \textit{Calibração} da interface}
 \end{figure}
 
-A numeração da aba calibração na \hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}} indica: 
+A numeração da aba \textit{Calibração} na \hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}} indica: 
 
 \begin{enumerate}
 
@@ -522,12 +528,12 @@ A numeração da aba calibração na \hyperref[fig:interface_calibracao]{Figura 
 
 \end{enumerate}
 
-A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) repete a calibração e a tomografia em uma lista de cores e compara quanta luz de cada cor atravessa o objeto. No exemplo, um objeto simulado de celofane vermelho deixa passar a maior parte da luz vermelha e quase nada da azul.
+A aba \textit{Cores} (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) repete a calibração e a tomografia em uma lista de cores e compara quanta luz de cada cor atravessa o objeto. No exemplo, um objeto simulado de celofane vermelho deixa passar a maior parte da luz vermelha e quase nada da azul.
 
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Aba Cores da interface, com um objeto simulado de celofane vermelho}
+    \caption{Aba \textit{Cores} da interface, com um objeto simulado de celofane vermelho}
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_cores.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
@@ -540,10 +546,10 @@ A aba Cores (\hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}}) r
     \end{tikzpicture}
     \label{fig:interface_cores}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Cores da interface, com um objeto simulado de celofane vermelho}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba \textit{Cores} da interface, com um objeto simulado de celofane vermelho}
 \end{figure}
 
-A numeração da aba Cores na \hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}} indica:
+A numeração da aba \textit{Cores} na \hyperref[fig:interface_cores]{Figura \ref{fig:interface_cores}} indica:
 
 \begin{enumerate}
 
@@ -555,12 +561,12 @@ A numeração da aba Cores na \hyperref[fig:interface_cores]{Figura \ref{fig:int
 
 \end{enumerate}
 
-A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}) permite montar objetos virtuais e realizar a tomografia sem o protótipo, o que facilita o uso em sala de aula e a comparação entre o resultado esperado e o obtido.
+A aba \textit{Simulador} (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}}) permite montar objetos virtuais e realizar a tomografia sem o protótipo, o que facilita o uso em sala de aula e a comparação entre o resultado esperado e o obtido.
 
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Aba Simulador da interface, com um quadrado virtual fora do centro}
+    \caption{Aba \textit{Simulador} da interface, com um quadrado virtual fora do centro}
     \begin{tikzpicture}
         \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{figuras/software/interface_simulador.png}};
         \begin{scope}[x={(img.south east)}, y={(img.north west)}]
@@ -574,10 +580,10 @@ A aba Simulador (\hyperref[fig:interface_simulador]{Figura \ref{fig:interface_si
     \end{tikzpicture}
     \label{fig:interface_simulador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba Simulador da interface, com um quadrado virtual fora do centro}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Aba \textit{Simulador} da interface, com um quadrado virtual fora do centro}
 \end{figure}
 
-A numeração da aba Simulador na \hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}} indica:
+A numeração da aba \textit{Simulador} na \hyperref[fig:interface_simulador]{Figura \ref{fig:interface_simulador}} indica:
 
 \begin{enumerate}
 
@@ -590,11 +596,11 @@ A numeração da aba Simulador na \hyperref[fig:interface_simulador]{Figura \ref
 
 \end{enumerate}
 
-A aba Registro, não mostrada, guarda o histórico de mensagens da sessão, como os avisos de calibração e os detalhes de cada ajuste.
+A aba \textit{Registro}, não mostrada, guarda o histórico de mensagens da sessão, como os avisos de calibração e os detalhes de cada ajuste.
 
 \section{Protocolo de ensaios}\label{sec:protocolo_ensaios}
 
-Para avaliar o protótipo, foram realizados os ensaios a seguir, cujos resultados são apresentados no \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}}. Os ensaios com objetos reais foram realizados em uma mesma sessão, com luz branca, brilho 60 (de 255), espera de 30~ms e janela de 20~ms. Antes de cada objeto foi feita uma nova calibração com o anel vazio (8 varreduras), e cada objeto foi medido com 3 varreduras. Em todos os ensaios, o tomógrafo permaneceu em pé, como na \hyperref[fig:prototipo_real]{Figura \ref{fig:prototipo_real}}, e o objeto ficou apoiado no anel, sem movimento durante a medida. Para uma leitura idealmente mais precisa, é indicado utilizar algum suporte para evitar qualquer tremulação durante a tomografia, assim como um tomógrafo real não obtém imagens satisfatórias quando os pacientes realizam movimentos. Todas as medidas foram gravadas em arquivo.
+Para avaliar o protótipo, foram realizados os ensaios a seguir, cujos resultados são apresentados no \hyperref[cap:resultados]{Capítulo \ref{cap:resultados}}. Os ensaios com objetos reais foram realizados em uma mesma sessão, com luz branca, brilho 60 (de 255), espera de 30~ms e janela de 20~ms. Antes do teste com cada objeto, foi feita uma nova calibração com o anel vazio (8 varreduras), e cada objeto foi medido com 3 varreduras. Em todos os ensaios, o tomógrafo permaneceu em pé, como na \hyperref[fig:prototipo_real]{Figura \ref{fig:prototipo_real}}, e o objeto ficou apoiado no anel, sem movimento durante a medida. Para uma leitura mais precisa, é indicado utilizar algum suporte para evitar qualquer tremulação durante a tomografia, assim como um tomógrafo real não obtém imagens satisfatórias quando os pacientes realizam movimentos. Todas as medidas foram gravadas em arquivo.
 
 \begin{enumerate}
     \item \textbf{Calibração}: leitura dos 16 canais com o anel vazio, montagem da máscara de raios válidos e verificação da estabilidade entre calibrações.
