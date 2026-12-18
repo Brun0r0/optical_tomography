@@ -55,7 +55,7 @@ Produzido pela empresa World Semi, o componente é apresentado no formato de fit
 
 \begin{table}[H]
 \caption{Características das cores emitidas pelos LEDs}
-\begin{tabular}{ccccc}
+\begin{tabular}{cccc}
 Cor emitida & Comprimento de onda (nm) & Intensidade de luz (mcd) & Corrente (mA) & Tensão (V) \\ \hline
 {Vermelho} & 620-630 & 550-700   & 20 & 1,8-2,2 \\
 {Verde}    & 515-530 & 1100-1400 & 20 & 3,0-3,2 \\
@@ -198,7 +198,7 @@ A montagem do sistema compreende os elementos físicos do projeto. Na parte mec�
 \begin{revisao}
 O tomógrafo computadorizado possui uma estrutura visual característica: um anel por onde passa o objeto a ser examinado. O protótipo reproduz esse formato com um anel vertical, de modo que o objeto (ou mesmo o dedo do usuário) atravessa a região de medição na horizontal, como em um equipamento real. A \hyperref[fig:estrutura_tomografo_sem_tampas]{Figura \ref{fig:estrutura_tomografo_sem_tampas}} apresenta o modelo da estrutura principal sem as tampas.
 
-O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. A disposição em anel mantém todos os emissores e receptores à mesma distância do centro, de modo que cada LED observa o objeto sob a mesma geometria, apenas girada, como nos tomógrafos de feixe em leque. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
+O anel possui diâmetro interno de 7,5~cm e largura de 5,5~cm, e a estrutura completa tem 17,5~cm de altura. Na face interna do anel, os 16 LEDs e os 16 fotodiodos são dispostos de forma intercalada e igualmente espaçada\revisar{, fixados sobre a parede lateral}. Para obter esse espaçamento, os LEDs foram cortados da fita e religados entre si por fios (\textit{jumpers}). A disposição em anel mantém todos os emissores e receptores à mesma distância do centro, de modo que cada LED observa o objeto sob a mesma geometria, apenas girada, como nos tomógrafos de feixe em leque. A parte inferior da estrutura forma uma base onde ficam o microcontrolador e a placa dos amplificadores.
 \end{revisao}
 
 \begin{figure}[H]
@@ -290,7 +290,7 @@ A entrada não inversora é ligada ao terra e, pela realimentação negativa, a 
 
 Foi utilizado $R_f = 1$~M$\Omega$, que gera 1~V por microampere. Em paralelo, o capacitor $C_f = 22$~pF garante a estabilidade e forma um filtro passa-baixas com frequência de corte $f_c = 1/(2\pi R_f C_f) \approx 7{,}2$~kHz, que atenua ruídos sem limitar a velocidade de aquisição. Além desse filtro analógico, o ruído é reduzido digitalmente pela média das leituras de cada raio e pela mediana entre varreduras, descritas na \hyperref[sec:aquisicao]{Seção \ref{sec:aquisicao}}.
 
-Os amplificadores são alimentados com 3,3~V pela própria placa do ESP32-S3, o que dispensa fontes adicionais e garante que a saída nunca ultrapasse o limite de entrada do microcontrolador. Como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil fica em aproximadamente 0 a 1,8~V. Essa redução não compromete o objetivo, pois a informação essencial é a fração da luz que chega ao fotodiodo, e não o seu valor absoluto. 
+Os amplificadores são alimentados com 3,3~V pela própria placa do ESP32-S3, o que dispensa fontes adicionais e garante que a saída nunca ultrapasse o limite de entrada do microcontrolador. A alimentação por fonte externa, no lugar da porta USB, também foi testada e apresentou resultados semelhantes, já que o circuito consome pouca corrente. Como a saída do LM324 alcança no máximo cerca de $V_{CC} - 1{,}5$~V \cite{PHILIPS_SEMICONDUCTORS_1995}, a faixa útil fica em aproximadamente 0 a 1,8~V. Essa redução não compromete o objetivo, pois a informação essencial é a fração da luz que chega ao fotodiodo, e não o seu valor absoluto. 
 
 %A montagem da proposta usava dois estágios e um amplificador com alimentação simétrica; o único estágio com o LM324 em 3,3~V dispensa a fonte negativa e resultou em leituras mais estáveis (\hyperref[subsec:testes_preliminares]{Seção \ref{subsec:testes_preliminares}}).
 
@@ -370,7 +370,7 @@ Com esses tempos, cada LED ocupa cerca de 54~ms, e uma varredura completa dos 16
 \subsection{Calibração}\label{subsec:calibracao}
 
 \begin{revisao}
-Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a distância, o ângulo e a sensibilidade do próprio canal. Por isso, a calibração é feita por raio: antes da tomografia, com o anel vazio e 8 varreduras por padrão, o sistema guarda para cada par LED-fotodiodo a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz ambiente. A referência de cada raio é a mediana dessas diferenças, e a variação entre as varreduras é guardada como estimativa do ruído. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado, com 4 LEDs e 4 fotodiodos.
+Cada fotodiodo recebe uma quantidade de luz diferente de cada LED, conforme a distância, o ângulo e a sensibilidade do próprio canal. Por isso, a calibração é feita por raio: antes da tomografia, com o anel vazio e 8 varreduras por padrão, o sistema guarda para cada par LED-fotodiodo a diferença entre a leitura com o LED aceso e a leitura de escuro, o que desconta a luz ambiente. A referência de cada raio é a mediana dessas diferenças, e a variação entre as varreduras é guardada como estimativa do ruído. A \hyperref[fig:calib_fotodiodos]{Figura \ref{fig:calib_fotodiodos}} ilustra o procedimento em um tomógrafo simplificado, com 4 LEDs e 4 fotodiodos. Em (a), com o LED 1 aceso, apenas os fotodiodos F2 e F3 recebem luz direta; F1 e F4, vizinhos do LED, ficam nos pontos cegos. Em (b), com todos os LEDs apagados, cada fotodiodo registra apenas a luz ambiente e o nível de repouso do amplificador. A diferença entre as duas leituras forma a referência de cada raio em (c), por exemplo $640 - 23 = 617$~mV para o par LED 1--F2.
 
 \begin{figure}[H]
     \legendanova
@@ -399,6 +399,8 @@ A calibração também monta uma máscara de raios válidos. Como os sinais anal
     \item fotodiodos vizinhos ao LED aceso (pontos cegos, sem luz direta);
     \item canais que repetem a leitura de outro canal ou com a maioria dos raios inválidos.
 \end{itemize}
+
+Os limiares de 30~mV e de 15\% foram definidos experimentalmente, a partir das leituras com o anel vazio, como valores que descartam os raios sem sinal útil sem excluir os raios com boa leitura. O limite de saturação acompanha a faixa útil do amplificador, de aproximadamente 1,8~V.
 
 O usuário também pode excluir fotodiodos manualmente, e o \textit{software} contorna os canais excluídos com as leituras dos demais. A cada nova calibração, o \textit{software} avisa quando a variação em relação à anterior é grande, o que indica um objeto esquecido no anel ou uma mudança na luz ambiente. Todas as medidas podem ser gravadas em arquivo, o que permite repetir o processamento e comparar sessões.
 
@@ -606,7 +608,7 @@ Para avaliar o protótipo, foram realizados os ensaios a seguir, cujos resultado
     \item \textbf{Calibração}: leitura dos 16 canais com o anel vazio, montagem da máscara de raios válidos e verificação da estabilidade entre calibrações.
     \item \textbf{Objeto cilíndrico opaco}: sugador de solda, medido na região do corpo metálico, que também permite observar o efeito da reflexão em superfícies metálicas.
     \item \textbf{Objeto translúcido}: borrifador de vidro, que deixa passar parte da luz, mas a desvia por refração na parede curva.
-    \item \textbf{Objeto fino}: placa de circuito ilhada de 5$\times$7~cm posicionada de pé no anel, com espessura abaixo do tamanho mínimo esperado, para avaliar o limite de detecção.
+    \item \textbf{Objeto fino}: placa de circuito ilhada de 5$\times$7~cm posicionada deitada no anel, com espessura abaixo do tamanho mínimo esperado, para avaliar o limite de detecção.
     \item \textbf{Objeto grande}: pote de fluxo de solda, que ocupa grande parte do anel, para demonstrar a limitação quando restam poucos raios livres.
     \item \textbf{Seção retangular e repetibilidade}: controle remoto, medido em dois ensaios distintos, para avaliar a distinção entre retângulo e círculo e a diferença entre medições do mesmo objeto.
     \item \textbf{Simulação}: objetos virtuais de forma, tamanho e posição conhecidos, para avaliar o acerto da forma, o erro de posição e o menor objeto detectável, sem as incertezas da medição real.
@@ -622,11 +624,29 @@ A \hyperref[tab:objetos_ensaio]{Tabela \ref{tab:objetos_ensaio}} resume os objet
 Objeto & Característica no corte & Seção esperada & Medida real \\ \hline
 Sugador de solda & corpo metálico, opaco & circular & diâmetro de 20~mm \\
 Borrifador de vidro & translúcido & circular & diâmetro de 40~mm \\
-Placa ilhada & fina, de pé no anel & retangular fina & 1 $\times$ 50~mm \\
+Placa ilhada & fina, deitada no anel & retangular fina & 1 $\times$ 50~mm \\
 Pote de fluxo de solda & opaco, grande & circular & diâmetro de 58~mm \\
 Controle remoto & opaco & retangular & 45 $\times$ 20~mm \\
 \end{tabular}
 \label{tab:objetos_ensaio}
 \fonte{Autoria própria}
 \end{table}
+
+A \hyperref[fig:objetos_posicionados]{Figura \ref{fig:objetos_posicionados}} mostra os objetos posicionados no anel durante os ensaios. Os objetos foram inseridos pela abertura do anel, com a região de interesse na altura do corte, e a placa ilhada foi presa deitada por uma garra de suporte.
+
+\begin{figure}[H]
+    \legendanova
+    \centering
+    \caption{Objetos posicionados no anel (a) sugador de solda (b) borrifador de vidro (c) placa ilhada (d) controle remoto}
+    \begin{tabular}{cccc}
+        \includegraphics[height=3cm]{figuras/testes/Objetos posicionados/sugador_de_solda.jpg} &
+        \includegraphics[height=3cm]{figuras/testes/Objetos posicionados/borrifador_de_vidro.jpg} &
+        \includegraphics[height=3cm]{figuras/testes/Objetos posicionados/placa_ilhada.jpg} &
+        \includegraphics[height=3cm]{figuras/testes/Objetos posicionados/controle.jpg} \\
+        (a) & (b) & (c) & (d)
+    \end{tabular}
+    \label{fig:objetos_posicionados}
+    \fonte{Autoria própria}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Objetos posicionados no anel (a) sugador de solda (b) borrifador de vidro (c) placa ilhada (d) controle remoto}
+\end{figure}
 \end{revisao}

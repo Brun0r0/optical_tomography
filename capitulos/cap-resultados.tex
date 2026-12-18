@@ -5,7 +5,7 @@ Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:pr
 
 \section{Calibração}\label{sec:res_calibracao}
 
-Em todas as calibrações da sessão de ensaios, com o anel vazio e 8 varreduras, a máscara de raios válidos manteve entre 107 e 142 dos 256 raios. Parte das exclusões é esperada pela própria geometria: os dois fotodiodos vizinhos de cada LED não recebem luz direta (pontos cegos), o que já remove 32 raios. As demais exclusões vieram de canais com sinal baixo, instáveis entre varreduras ou com leituras que não seguem a geometria do anel, identificados automaticamente pelo \textit{software} e exibidos na aba Calibração (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}). Mesmo com essas exclusões, os raios restantes cobriram todo o anel, e a reconstrução foi possível em todos os ensaios.
+Em todas as calibrações da sessão de ensaios, com o anel vazio e 8 varreduras, a máscara de raios válidos manteve entre 107 e 142 dos 256 raios. Parte das exclusões se repetiu em todas as calibrações: 98 raios, dos quais 32 são pontos cegos, esperados pela própria geometria, pois os dois fotodiodos vizinhos de cada LED não recebem luz direta. A maior parte dos demais pertence a quatro fotodiodos (2, 3, 10 e 16) com sinal muito baixo ou com leituras que não seguem a geometria do anel. A diferença entre as calibrações veio de outros 67 raios, que ora foram aceitos, ora excluídos, principalmente por instabilidade entre varreduras. Como essas calibrações foram feitas com poucos minutos de intervalo e sem nenhuma alteração no protótipo, essa variação indica a influência do meio, sobretudo da luz ambiente e de interferências nos sinais analógicos. A leitura com todos os LEDs apagados mostrou luz ambiente de até 584~mV em alguns fotodiodos, valor da mesma ordem do sinal dos LEDs (mediana de 537~mV nos raios válidos), e essa luz mudou ao longo da sessão: os fotodiodos 6 e 14, que passaram a receber luz ambiente durante os ensaios, estão entre os que alternaram entre aceitos e excluídos. Embora a leitura de escuro desconte a luz ambiente, ela reduz a faixa disponível para o sinal e aumenta a variação entre varreduras. Os canais excluídos são identificados automaticamente pelo \textit{software} e exibidos na aba \textit{Calibração} (\hyperref[fig:interface_calibracao]{Figura \ref{fig:interface_calibracao}}). Mesmo com essas exclusões, os raios restantes cobriram todo o anel, e a reconstrução foi possível em todos os ensaios.
 
 Durante as tomografias, o ajuste de forma também ignorou de zero a dois fotodiodos por medida, por não concordarem com os demais. Esse comportamento confirma a sensibilidade dos sinais analógicos: um canal que se comporta bem com o anel vazio pode ser afetado por interferências quando há um objeto no anel.
 
@@ -53,7 +53,7 @@ Apesar de o vidro ser translúcido, a opacidade estimada foi de 0,89, ou seja, o
 
 \subsection{Placa ilhada}\label{subsec:res_placa}
 
-A placa ilhada foi posicionada de pé no anel, de modo que o corte é uma faixa de 1~$\times$~50~mm. O \textit{software} ajustou uma forma oval de aproximadamente 49~$\times$~8~mm e informou a detecção de dois objetos (\hyperref[fig:res_placa]{Figura \ref{fig:res_placa}}).
+A placa ilhada foi posicionada deitada no anel, de modo que o corte é uma faixa de 1~$\times$~50~mm. O \textit{software} ajustou uma forma oval de aproximadamente 49~$\times$~8~mm e informou a detecção de dois objetos (\hyperref[fig:res_placa]{Figura \ref{fig:res_placa}}).
 
 \begin{figure}[H]
     \legendanova
