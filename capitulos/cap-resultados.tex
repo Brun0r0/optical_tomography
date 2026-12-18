@@ -1,7 +1,7 @@
 \chapter{Resultados e discussão}\label{cap:resultados}
 
 \begin{revisao}
-Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, a figura mostra (a) o objeto posicionado no anel (no caso do pote de fluxo de solda, apenas o objeto) e (b) o resultado no \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa, vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída com a forma ajustada em azul-claro; abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
+Este capítulo apresenta os resultados dos ensaios descritos na \hyperref[sec:protocolo_ensaios]{Seção \ref{sec:protocolo_ensaios}}. Para cada objeto real, exceto o pote de fluxo de solda, que tem apenas a foto do objeto e o resultado, a figura mostra (a) a foto do objeto, (b) o objeto posicionado no anel e (c) o resultado no \textit{software}: à esquerda, o anel com os raios (verde quando a luz passa, vermelho quando é bloqueada) e o contorno ajustado em magenta; à direita, a imagem reconstruída com a forma ajustada em azul-claro; abaixo, a frase com o resultado. Os resultados são comparados com as medidas reais dos objetos, tomadas na altura do corte.
 
 \section{Calibração}\label{sec:res_calibracao}
 
@@ -18,15 +18,17 @@ O sugador de solda foi posicionado com a parte cilíndrica do corpo metálico na
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Ensaio com o sugador de solda (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \caption{Ensaio com o sugador de solda (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
     \begin{tabular}{cc}
-        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos posicionados/sugador_de_solda.jpg}} &
-        \includegraphics[width=0.62\linewidth]{figuras/resultados/sugador_de_solda.png} \\
-        (a) & (b)
+        \includegraphics[height=4cm]{figuras/testes/Objetos reais/Sugador de solda_sem_fundo.png} &
+        \includegraphics[height=4cm]{figuras/testes/Objetos posicionados/sugador_de_solda.jpg} \\
+        (a) & (b) \\[0.5em]
+        \multicolumn{2}{c}{\includegraphics[width=0.62\linewidth]{figuras/resultados/sugador_de_solda.png}} \\
+        \multicolumn{2}{c}{(c)}
     \end{tabular}
     \label{fig:res_sugador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o sugador de solda (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o sugador de solda (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
 \end{figure}
 
 A posição foi identificada corretamente, e a área do quadrado estimado (cerca de 225~mm²) equivale à de um círculo de cerca de 17~mm, próximo dos 20~mm reais. A forma, porém, não corresponde ao objeto. Dois fatores contribuem para isso. O primeiro é a limitação geométrica já descrita: para um objeto no centro do anel, poucos raios passam pela borda, e um círculo e um quadrado do mesmo tamanho produzem medições muito parecidas. O segundo é a superfície metálica, que reflete parte da luz para fotodiodos fora da linha reta entre o LED e o receptor. Nesse ensaio, 59\% dos raios válidos leram mais luz que na calibração, a maior fração entre os objetos ensaiados (de 25\% a 45\% nos demais), o que é compatível com a reflexão no metal. Como o modelo de reconstrução supõe que a luz segue em linha reta e só pode ser absorvida, a luz refletida altera justamente as leituras da borda, que definem a forma.
@@ -38,15 +40,17 @@ O borrifador de vidro, com diâmetro de 40~mm, é um objeto translúcido. O \tex
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Ensaio com o borrifador de vidro (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \caption{Ensaio com o borrifador de vidro (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
     \begin{tabular}{cc}
-        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos posicionados/borrifador_de_vidro.jpg}} &
-        \includegraphics[width=0.62\linewidth]{figuras/resultados/borrifador_de_vidro.png} \\
-        (a) & (b)
+        \includegraphics[height=4cm]{figuras/testes/Objetos reais/Borrifador de vidro_sem_fundo.png} &
+        \includegraphics[height=4cm]{figuras/testes/Objetos posicionados/borrifador_de_vidro.jpg} \\
+        (a) & (b) \\[0.5em]
+        \multicolumn{2}{c}{\includegraphics[width=0.62\linewidth]{figuras/resultados/borrifador_de_vidro.png}} \\
+        \multicolumn{2}{c}{(c)}
     \end{tabular}
     \label{fig:res_borrifador}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o borrifador de vidro (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com o borrifador de vidro (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
 \end{figure}
 
 Apesar de o vidro ser translúcido, a opacidade estimada foi de 0,89, ou seja, o objeto se comportou quase como opaco. Esse resultado está de acordo com o fenômeno da refração: a luz atravessa o vidro, mas a parede curva desvia os raios, que deixam de chegar ao fotodiodo alinhado com o LED. O efeito é mais forte nas bordas, onde a luz incide de forma mais inclinada, e por isso o contorno do objeto aparece com nitidez na reconstrução. Para o objetivo de identificar a forma e o tamanho, esse desvio favorece o resultado; para medir quanto o material deixa passar a luz, ele indica que a transmitância de um objeto curvo não depende apenas do material.
@@ -58,15 +62,17 @@ A placa ilhada foi posicionada deitada no anel, de modo que o corte é uma faixa
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Ensaio com a placa ilhada (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \caption{Ensaio com a placa ilhada (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
     \begin{tabular}{cc}
-        \raisebox{0.5\height}{\includegraphics[height=4cm]{figuras/testes/Objetos posicionados/placa_ilhada.jpg}} &
-        \includegraphics[width=0.62\linewidth]{figuras/resultados/placa_ilhada.png} \\
-        (a) & (b)
+        \includegraphics[height=4cm]{figuras/testes/Objetos reais/Placa ilhada_sem_fundo.png} &
+        \includegraphics[height=4cm]{figuras/testes/Objetos posicionados/placa_ilhada.jpg} \\
+        (a) & (b) \\[0.5em]
+        \multicolumn{2}{c}{\includegraphics[width=0.62\linewidth]{figuras/resultados/placa_ilhada.png}} \\
+        \multicolumn{2}{c}{(c)}
     \end{tabular}
     \label{fig:res_placa}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com a placa ilhada (a) objeto posicionado no anel (b) resultado no \textit{software}}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaio com a placa ilhada (a) objeto (b) objeto posicionado no anel (c) resultado no \textit{software}}
 \end{figure}
 
 O comprimento e a orientação da placa foram identificados corretamente (49~mm contra 50~mm reais), mas a espessura foi estimada em 8~mm, contra 1~mm real. Esse ensaio mostra o limite de resolução do protótipo: com \textit{pixels} de cerca de 2,3~mm e feixes de luz com cerca de 3~mm de largura, um objeto de 1~mm não é resolvido na direção da espessura, e a sua sombra se espalha por uma faixa mais larga. A indicação de dois objetos também decorre dessa limitação: como a região ocupada é fina e alongada, alguns raios que passam sem perder luz a dividem em partes, que são interpretadas como objetos separados. Ainda assim, um objeto bem abaixo do tamanho de um \textit{pixel} foi detectado, pois bloqueia os raios que o atravessam ao longo do comprimento.
@@ -98,16 +104,18 @@ O controle remoto, de seção retangular de 45~$\times$~20~mm, foi medido em doi
 \begin{figure}[H]
     \legendanova
     \centering
-    \caption{Ensaios com o controle remoto (a) objeto posicionado no anel (b) primeiro ensaio (c) segundo ensaio}
-    \begin{tabular}{ccc}
-        \raisebox{0.4\height}{\includegraphics[height=3cm]{figuras/testes/Objetos posicionados/controle.jpg}} &
-        \includegraphics[width=0.38\linewidth]{figuras/resultados/controle_remoto_teste1.png} &
-        \includegraphics[width=0.38\linewidth]{figuras/resultados/controle_remoto_teste2.png} \\
-        (a) & (b) & (c)
+    \caption{Ensaios com o controle remoto (a) objeto (b) objeto posicionado no anel (c) primeiro ensaio (d) segundo ensaio}
+    \begin{tabular}{cc}
+        \includegraphics[height=4cm]{figuras/testes/Objetos reais/Controle remoto_sem_fundo.png} &
+        \includegraphics[height=4cm]{figuras/testes/Objetos posicionados/controle.jpg} \\
+        (a) & (b) \\[0.5em]
+        \includegraphics[width=0.46\linewidth]{figuras/resultados/controle_remoto_teste1.png} &
+        \includegraphics[width=0.46\linewidth]{figuras/resultados/controle_remoto_teste2.png} \\
+        (c) & (d)
     \end{tabular}
     \label{fig:res_controle}
     \fonte{Autoria própria}
-    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaios com o controle remoto (a) objeto posicionado no anel (b) primeiro ensaio (c) segundo ensaio}
+    \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Ensaios com o controle remoto (a) objeto (b) objeto posicionado no anel (c) primeiro ensaio (d) segundo ensaio}
 \end{figure}
 
 O segundo ensaio se aproximou do objeto real: a forma retangular foi identificada, com erro de cerca de 18\% na largura (37~mm contra 45~mm) e de 15\% na espessura (23~mm contra 20~mm). O primeiro ensaio, com o mesmo objeto e a mesma calibração, resultou em uma forma e uma posição diferentes. A comparação entre os dois mostra que o resultado depende da posição do objeto no anel, que muda quais raios passam pela borda, e da sensibilidade dos sinais analógicos, que varia entre medições. Esse ensaio também evidencia a importância da gravação das medidas: com as leituras brutas registradas em arquivo, foi possível reprocessar os dois ensaios e compará-los lado a lado.
