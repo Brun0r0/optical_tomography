@@ -153,7 +153,7 @@ Os principais atributos que indicam a qualidade de um sensor óptico para uma ap
 
 \subsubsection{Responsividade}
 
-A responsividade ($R$) é a relação entre a corrente ou tensão gerada e a potência óptica recebida. Ela está relacionada numericamente com o espectro de sensibilidade, sendo que os gráficos gerados geralmente são apresentados como $R(\lambda)$ (responsividade) \textit{versus} ($\lambda$), ($V_{ph}$) é a tensão gerada pela luz, assim como ($I_{ph}$) é a corrente gerada pela luz. O valor ($P_{opt}$) é chamado de potência óptica e corresponde ao produto da potência luminosa pela área útil.
+A responsividade ($R$) é a relação entre a corrente ou tensão gerada e a potência óptica recebida. Ela está relacionada numericamente com o espectro de sensibilidade, sendo que os gráficos gerados geralmente são apresentados como $R(\lambda)$ (responsividade) \textit{versus} ($\lambda$), ($V_{ph}$) é a tensão gerada pela luz, assim como ($I_{ph}$) é a corrente gerada pela luz. O valor ($P_{opt}$) é chamado de potência óptica e corresponde ao produto da potência luminosa pela área útil \cite[p.~35]{vendruscolo2016}.
 
 \vspace{0.5em}
 Responsividade para tensão:
@@ -175,7 +175,7 @@ Responsividade para corrente:
 
 \label{sec:potencia_ruido}
 
-É utilizada para determinar a menor potência que pode ser lida, levando em conta a relação sinal-ruído, e é dada pela \hyperref[eq:nep]{Equação \ref{eq:nep}},
+É utilizada para determinar a menor potência que pode ser lida, levando em conta a relação sinal-ruído \cite[p.~36]{vendruscolo2016}, e é dada pela \hyperref[eq:nep]{Equação \ref{eq:nep}},
 
 \begin{equation}
     NEP =  \frac{v_R}{R_V(\lambda)}\quad[\mathrm{W}],
@@ -222,9 +222,9 @@ Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnoló
 
 \subsection{Tomografia computadorizada óptica}
 
-O conceito da tomografia computadorizada óptica é similar ao tomógrafo de raios-X. O fator diferencial é a utilização de emissores e receptores que atuam com ondas eletromagnéticas no espectro luminoso. Dentre esse espectro, o que é comumente utilizado em projetos tomográficos é a luz infravermelha e a luz visível.
+O conceito da tomografia computadorizada óptica é similar ao tomógrafo de raios-X. O fator diferencial é a utilização de emissores e receptores que atuam com ondas eletromagnéticas no espectro luminoso. Dentre esse espectro, o que é comumente utilizado em projetos tomográficos é a luz infravermelha e a luz visível \cite[p.~41]{vendruscolo2016}.
 
-O tomógrafo óptico apresenta algumas vantagens em quesitos estruturais e expositivos. Sua elaboração mecânica não exige a rotação física do emissor e do receptor como é com tomógrafos de raios-X, caso a distribuição luminosa ocorra direcionalmente para o centro em um intervalo de espaço justo, e a distribuição de leitores também respeite isso, não é necessário nenhum movimento rotacional, o simples intercalamento do acendimento dos LEDs já satisfaz esse mecanismo. Para os sensores, há captura de dados em todos momentos que há um emissor ligado. A vantagem expositiva é simplesmente pelo fato de que a luz não é uma radiação ionizante, diferente dos raios-X que podem ter influências negativas na saúde caso a exposição seja repetitiva.
+O tomógrafo óptico apresenta algumas vantagens em quesitos estruturais e expositivos. Sua elaboração mecânica não exige a rotação física do emissor e do receptor como é com tomógrafos de raios-X, caso a distribuição luminosa ocorra direcionalmente para o centro em um intervalo de espaço justo, e a distribuição de leitores também respeite isso, não é necessário nenhum movimento rotacional, o simples intercalamento do acendimento dos LEDs já satisfaz esse mecanismo. Para os sensores, há captura de dados em todos momentos que há um emissor ligado \cite[p.~42]{vendruscolo2016}. A vantagem expositiva é simplesmente pelo fato de que a luz não é uma radiação ionizante, diferente dos raios-X que podem ter influências negativas na saúde caso a exposição seja repetitiva.
 
 \revisar{A \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} compara duas formas de obter uma projeção: em (a), diversos emissores produzem feixes paralelos que atravessam o objeto até um detector, como no modelo descrito por Radon; em (b), um único emissor ilumina o objeto e a luz é captada por vários detectores distribuídos em arco, situação semelhante à de um tomógrafo óptico com emissores e receptores dispostos em anel.}
 
@@ -268,7 +268,7 @@ O processo de obtenção de dados é bastante padronizado, embora exista um dife
 
 O desenvolvimento algorítmico da tomografia tem como base um conceito matemático conhecido como transformada de Radon. O método foi concebido pelo matemático Johann Radon em 1917 \cite{radon_1986}. Radon buscava uma forma matemática de reconstruir figuras em um plano cartesiano de forma a usar projeções como demonstrado na \hyperref[fig:radon_projection]{Figura \ref{fig:radon_projection}}. Na figura observa-se que um objeto $u(x,y)$ presente no plano xy é atravessado com setas paralelas entre si que simulam raios-X, após estes atravessarem a estrutura formam outro plano, os valores nesse plano são o resultado da transformação de Radon ou também chamado de projeção em termos da tomografia.
 
-O sistema que ele definiu se apoiava na concepção de um receptor para cada emissor. As variáveis $s$ e $\theta$ da função $p(s,\theta)$ são respectivamente a distância do ponto lido ao centro e o ângulo de incidência em relação ao eixo x.
+O sistema que ele definiu se apoiava na concepção de um receptor para cada emissor. As variáveis $s$ e $\theta$ da função $p(s,\theta)$ são respectivamente a distância do ponto lido ao centro e o ângulo de incidência em relação ao eixo x \cite[p.~42--43]{vendruscolo2016}.
 
 % Imagem da transformada de radon
 \begin{figure}[H]
@@ -356,7 +356,7 @@ A \hyperref[fig:sinograma_quadrado_bola]{Figura \ref{fig:sinograma_quadrado_bola
 
 O método de reconstrução de imagens, conhecido como retroprojeção (\textit{backprojection}), ainda é amplamente utilizado em ambientes profissionais. Uma das vantagens de seu uso é que ele não requer cálculos complexos, ao contrário do método algébrico, no qual, à medida que o número de \textit{voxels} (\textit{pixels} 3D) aumenta, mais equações são necessárias. Além disso, a retroprojeção não se baseia diretamente no conceito matemático da transformada inversa de Radon, que envolve a presença de um emissor para um receptor.
 
-O conceito geral da retroprojeção baseia-se na distribuição dos pesos obtidos a partir das projeções. Cada projeção gera um vetor de valores ($B$), no entanto, esse vetor isolado não traz informações significativas, pois um valor de alta densidade pode ter sobreposto um valor de baixa densidade. O que o algoritmo faz é espalhar o valor da projeção nos outros valores pela matriz do sinograma ($e$), de forma que pontos de alta densidade resultem em \textit{pixels} mais concentrados à medida que ocorre a rotação. A \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}} é o formato demonstrativo matemático do funcionamento do algoritmo, onde $r_u$ é a figura reconstruída.
+O conceito geral da retroprojeção baseia-se na distribuição dos pesos obtidos a partir das projeções. Para isso, utiliza-se uma matriz de pesos ($B$), específica de cada tomógrafo, em que cada linha indica os \textit{pixels} atravessados por um feixe entre emissor e receptor \cite[p.~44]{vendruscolo2016}. Uma projeção isolada não traz informações significativas, pois um valor de alta densidade pode ter sobreposto um valor de baixa densidade. O que o algoritmo faz é espalhar o valor da projeção nos outros valores pela matriz do sinograma ($e$), de forma que pontos de alta densidade resultem em \textit{pixels} mais concentrados à medida que ocorre a rotação. A \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}} é o formato demonstrativo matemático do funcionamento do algoritmo, onde $r_u$ é a imagem reconstruída sem filtro \cite[p.~44]{vendruscolo2016}.
 
 \vspace{0.5em}
 \begin{equation}
@@ -389,7 +389,7 @@ Com base nesse processo, quanto maior o número de amostras de ângulos diferent
 
 Nesse aspecto, complementa-se o algoritmo da retroprojeção com filtros para diminuir a suavização de bordas e reconstruir com um aspecto mais próximo do real. Os filtros mais conhecidos para retroprojeção são rampa, Hann, Ramachandran-Lakshminarayanan e Shepp-Logan. 
 
-O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois define bem as bordas, embora deixe alguns artefatos visuais (\hyperref[fig:reconstruction_back_ramp]{Figura \ref{fig:reconstruction_back_ramp}}) e pode ser representado matematicamente pela \hyperref[eq:alg_ret_prop_filt]{Equação \ref{eq:alg_ret_prop_filt}} que expõe ($r$) como resultado filtrado, ($(B^TB)^{-1}$) é o filtro rampa e ($W$) uma matriz suavizadora de ruídos de alta frequência.
+O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois define bem as bordas, embora deixe alguns artefatos visuais (\hyperref[fig:reconstruction_back_ramp]{Figura \ref{fig:reconstruction_back_ramp}}) e pode ser representado matematicamente pela \hyperref[eq:alg_ret_prop_filt]{Equação \ref{eq:alg_ret_prop_filt}} que expõe ($r$) como resultado filtrado, ($(B^TB)^{-1}$) é a representação espacial do filtro rampa e ($W$) uma matriz suavizadora de ruídos de alta frequência \cite[p.~45]{vendruscolo2016}.
 
 \vspace{0.5em}
 \begin{equation}
@@ -413,7 +413,7 @@ A retroprojeção filtrada foi o método previsto na proposta deste trabalho. El
 
 Na geometria em leque, um único emissor ilumina ao mesmo tempo vários receptores, como na \hyperref[fig:feixes_distribuidos]{Figura \ref{fig:feixes_distribuidos}} (b). Cada raio passa a ser definido pelo par emissor e receptor, e não mais por uma posição $s$ e um ângulo $\theta$ igualmente espaçados. Os raios em leque podem ser reorganizados em projeções paralelas, mas, com poucas posições de emissores, as projeções resultantes ficam incompletas \cite{kak_2001_principles}.
 
-Uma alternativa é dividir a seção transversal em uma grade de \textit{pixels} e considerar que cada raio $i$ atravessa o \textit{pixel} $j$ com um comprimento $a_{ij}$. O valor medido no raio passa a ser a soma das contribuições de cada \textit{pixel} atravessado, conforme a \hyperref[eq:sistema_algebrico]{Equação \ref{eq:sistema_algebrico}}, onde $x_j$ é o valor do \textit{pixel} $j$ e $p_i$ é a projeção do raio $i$. Os comprimentos $a_{ij}$ formam a matriz do sistema $A$, que guarda toda a geometria do anel, e o conjunto de raios forma o sistema $p = Ax$ \cite{kak_2001_principles}. Nessa forma, a retroprojeção da \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}} corresponde a $A^T p$.
+Uma alternativa é dividir a seção transversal em uma grade de \textit{pixels} e considerar que cada raio $i$ atravessa o \textit{pixel} $j$ com um comprimento $a_{ij}$. O valor medido no raio passa a ser a soma das contribuições de cada \textit{pixel} atravessado, conforme a \hyperref[eq:sistema_algebrico]{Equação \ref{eq:sistema_algebrico}}, onde $x_j$ é o valor do \textit{pixel} $j$ e $p_i$ é a projeção do raio $i$. Os comprimentos $a_{ij}$ formam a matriz do sistema $A$, que guarda toda a geometria do anel, e o conjunto de raios forma o sistema $p = Ax$ \cite{kak_2001_principles}. Nessa forma, a matriz $A$ desempenha o papel da matriz de pesos $B$ da \hyperref[eq:alg_ret_prop]{Equação \ref{eq:alg_ret_prop}}, e a retroprojeção corresponde a $A^T p$.
 
 \begin{equation}
     p_i = \sum_{j} a_{ij} \, x_j
