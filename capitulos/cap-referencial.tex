@@ -147,7 +147,7 @@ Os principais atributos que indicam a qualidade de um sensor óptico para uma ap
 
 \label{sec:espectro_sensibilidade}
 
-É um dos aspectos mais importantes a ser verificado antes de definir o componente e geralmente tem o valor tabelado no \textit{datasheet} do fabricante. Geralmente apresentado em forma de gráfico, esse valor demonstra a eficiência de leitura em diferentes comprimentos da onda eletromagnética. Caso o dispositivo escolhido tenha baixa eficiência na faixa de operação, isso afetará consequentemente outros parâmetros de leitura.
+É um dos aspectos mais importantes a ser verificado antes de definir o componente e geralmente tem o valor tabelado no \textit{datasheet} do fabricante. Geralmente apresentado em forma de gráfico, esse valor demonstra a eficiência de leitura em diferentes comprimentos da onda eletromagnética. Caso o dispositivo escolhido tenha baixa eficiência na faixa de operação, isso afetará consequentemente outros parâmetros de leitura \cite{saleh_2019_photonics}.
 
 % Aqui seria interessante demonstrar um exemplar de datasheet que contêm esses dados em gráficos.
 
@@ -169,7 +169,7 @@ Responsividade para corrente:
 
 \subsubsection{Corrente de escuro}
 
-É a corrente gerada na ausência de luz incidente. Esse valor varia conforme a temperatura e pode ser tratado como ruído em medições precisas. O valor é tabelado em \textit{datasheet}.
+É a corrente gerada na ausência de luz incidente. Esse valor varia conforme a temperatura e pode ser tratado como ruído em medições precisas \cite{hamamatsu_2023_si}. O valor é tabelado em \textit{datasheet}.
 
 \subsubsection{Potência equivalente de ruído ($NEP$)}
 
@@ -212,13 +212,13 @@ Os primeiros sistemas de tomografia utilizavam dispositivos mecânicos e analóg
 
 A tomografia computadorizada tem base na descoberta dos raios-X por Wilhelm Conrad Röntgen (1845–1923). Röntgen identificou a capacidade fluorescente de chapas fotográficas ao serem expostas por raios catódicos em seu estudo. Assim como constatou que tal radiação atravessava com facilidade tecidos humanos \cite{pietzsch_2019}.
 
-O acontecimento consolidou a radiologia como técnica fundamental em diagnósticos médicos, com a radiografia e a radioscopia. O processo era limitado: órgãos como o coração eram apagados na captura visual, devido aos bloqueios ocasionados por tecidos externos, como os pulmões. Nesse contexto, o pesquisador italiano Alessandro Vallebona foi o primeiro a construir um protótipo de aparelho que por movimentos mecânicos obtinha "fatias"\ conforme a variação do movimento.
+O acontecimento consolidou a radiologia como técnica fundamental em diagnósticos médicos, com a radiografia e a radioscopia. O processo era limitado: órgãos como o coração eram apagados na captura visual, devido aos bloqueios ocasionados por tecidos externos, como os pulmões. Nesse contexto, o pesquisador italiano Alessandro Vallebona foi o primeiro a construir um protótipo de aparelho que por movimentos mecânicos obtinha "fatias"\ conforme a variação do movimento \cite{buzzi_2013_tomografia}.
 
-O físico e matemático Allan M. Cormack desenvolveu o embasamento matemático necessário para a reconstrução de imagens internas a partir dos coeficientes de atenuação dos tecidos. Suas contribuições foram fundamentais na formulação dos princípios utilizados nos tomógrafos modernos, especialmente na detecção e diferenciação de estruturas internas \cite{carvalho2007historia}.
+O físico e matemático Allan M. Cormack desenvolveu o embasamento matemático necessário para a reconstrução de imagens internas a partir dos coeficientes de atenuação dos tecidos. Suas contribuições foram fundamentais na formulação dos princípios utilizados nos tomógrafos modernos, especialmente na detecção e diferenciação de estruturas internas \cite{cormack_1963, carvalho2007historia}.
 
 % Ainda preciso melhorar essa parte, buscar melhor contexto histórico e embasar melhor os fatos
 
-Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnológico, possibilitou-se a integração entre métodos radiológicos e processamento computacional. O engenheiro Godfrey N. Hounsfield identificou que o processo perdurava limitado na utilização de computadores na obtenção de imagens e em 1968 patenteou o dispositivo conhecido atualmente como tomógrafo computadorizado. Equipamento que combina a emissão de raios X com movimentos circulares e utiliza computadores para processar algoritmos matemáticos e gerar imagens em “fatias” do corpo humano. Atualmente, a tomografia computadorizada teve evoluções significativas comparadas aos da época, mas o princípio é o mesmo.
+Com a base matemática e algorítmica fornecida por Cormack e o avanço tecnológico, possibilitou-se a integração entre métodos radiológicos e processamento computacional. O engenheiro Godfrey N. Hounsfield identificou que o processo perdurava limitado na utilização de computadores na obtenção de imagens e em 1968 patenteou o dispositivo conhecido atualmente como tomógrafo computadorizado. Equipamento que combina a emissão de raios X com movimentos circulares e utiliza computadores para processar algoritmos matemáticos e gerar imagens em “fatias” do corpo humano \cite{hounsfield_1973, rubin2014computed}. Atualmente, a tomografia computadorizada teve evoluções significativas comparadas aos da época, mas o princípio é o mesmo.
 
 \subsection{Tomografia computadorizada óptica}
 
@@ -288,7 +288,7 @@ A transformada de Radon é utilizada para calcular as linhas individuais de cada
     \label{eq:trans_radon}
 \end{equation}
 
-A transformada de Radon é a técnica matemática desenvolvida para gerar as projeções. O que torna o método útil na tomografia é a transformada inversa de Radon, que utiliza os valores da projeção para reconstruir a função matemática original. Para seções bidimensionais, a \hyperref[eq:trans__inversa_radon]{Equação \ref{eq:trans__inversa_radon}} apresenta a demonstração matemática do método.
+A transformada de Radon é a técnica matemática desenvolvida para gerar as projeções. O que torna o método útil na tomografia é a transformada inversa de Radon, que utiliza os valores da projeção para reconstruir a função matemática original. Para seções bidimensionais, a \hyperref[eq:trans__inversa_radon]{Equação \ref{eq:trans__inversa_radon}} apresenta a demonstração matemática do método \cite{radon_1986, kak_2001_principles}.
 
 \begin{equation}
     f(x_1, x_2) = - \frac{1}{2\pi} \int_{0}^{\pi}{\int_{- \infty}^{\infty}{\left[\frac{p(s, \theta)}{s - x_1 \cdot \cos (\theta) - x_2 \cdot \sin (\theta)} \right]}ds \,d\theta}
@@ -387,9 +387,9 @@ Com base nesse processo, quanto maior o número de amostras de ângulos diferent
     \addcontentsline{loge}{figure}{\protect\numberline{\thefigure}Reconstrução de objeto com retroprojeção (sem filtros)}
 \end{figure}
 
-Nesse aspecto, complementa-se o algoritmo da retroprojeção com filtros para diminuir a suavização de bordas e reconstruir com um aspecto mais próximo do real. Os filtros mais conhecidos para retroprojeção são rampa, Hann, Ramachandran-Lakshminarayanan e Shepp-Logan. 
+Nesse aspecto, complementa-se o algoritmo da retroprojeção com filtros para diminuir a suavização de bordas e reconstruir com um aspecto mais próximo do real. Os filtros mais conhecidos para retroprojeção são rampa, Hann, Ramachandran-Lakshminarayanan e Shepp-Logan \cite{ramachandran_1971_three, shepp_1974_fourier, kak_2001_principles}. 
 
-O filtro rampa é comum por \textit{default} em softwares como o MATLAB, pois define bem as bordas, embora deixe alguns artefatos visuais (\hyperref[fig:reconstruction_back_ramp]{Figura \ref{fig:reconstruction_back_ramp}}) e pode ser representado matematicamente pela \hyperref[eq:alg_ret_prop_filt]{Equação \ref{eq:alg_ret_prop_filt}} que expõe ($r$) como resultado filtrado, ($(B^TB)^{-1}$) é a representação espacial do filtro rampa e ($W$) uma matriz suavizadora de ruídos de alta frequência \cite[p.~45]{vendruscolo2016}.
+O filtro rampa é comum por \textit{default} em softwares como o MATLAB \cite{mathworks_iradon}, pois define bem as bordas, embora deixe alguns artefatos visuais (\hyperref[fig:reconstruction_back_ramp]{Figura \ref{fig:reconstruction_back_ramp}}) e pode ser representado matematicamente pela \hyperref[eq:alg_ret_prop_filt]{Equação \ref{eq:alg_ret_prop_filt}} que expõe ($r$) como resultado filtrado, ($(B^TB)^{-1}$) é a representação espacial do filtro rampa e ($W$) uma matriz suavizadora de ruídos de alta frequência \cite[p.~45]{vendruscolo2016}.
 
 \vspace{0.5em}
 \begin{equation}
